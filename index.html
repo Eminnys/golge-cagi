@@ -1108,6 +1108,31 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 
 
 
+
+/* ===== Katmanlı savaş arka planı (parallaks) ===== */
+.plx{position:absolute;inset:0;z-index:0;overflow:hidden}
+.plx .L{position:absolute;left:-4%;right:-4%;background-repeat:no-repeat;background-size:cover;background-position:center bottom;will-change:transform}
+.plx .l0{inset:0 -4%;animation:plx0 16s ease-in-out infinite alternate}
+.plx .l1{inset:0 -7%;animation:plx1 16s ease-in-out infinite alternate}
+.plx-front{position:absolute;inset:0 -10% -2%;z-index:6;pointer-events:none;background-repeat:no-repeat;background-size:cover;background-position:center bottom;animation:plx2 16s ease-in-out infinite alternate;filter:brightness(.8) saturate(.95)}
+@keyframes plx0{from{transform:translateX(-1.2%)}to{transform:translateX(1.2%)}}
+@keyframes plx1{from{transform:translateX(-3%)}to{transform:translateX(3%)}}
+@keyframes plx2{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+.leaves{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.leaves i{position:absolute;top:-6%;width:9px;height:6px;border-radius:60% 0;background:#c9762a;opacity:.85;animation:leaf linear infinite}
+.leaves i:nth-child(3n){background:#e0a33a}.leaves i:nth-child(4n){background:#9c4f1e}
+@keyframes leaf{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-8vw,30%) rotate(140deg)}50%{transform:translate(-4vw,60%) rotate(260deg)}100%{transform:translate(-22vw,520%) rotate(620deg)}}
+[data-gfx=low] .plx .L,[data-gfx=low] .plx-front{animation:none}[data-gfx=low] .leaves{display:none}
+/* ===== Boss girişi ===== */
+.bossin{position:absolute;inset:0;z-index:9;pointer-events:none;background:radial-gradient(circle at 76% 62%,transparent 13%,rgba(0,0,0,.88) 40%);animation:bossInBg 2.6s ease forwards}
+@keyframes bossInBg{0%{opacity:0}10%{opacity:1}82%{opacity:1}100%{opacity:0}}
+.bossin .bf{position:absolute;inset:0;background:radial-gradient(circle at 76% 60%,rgba(255,80,40,.9),rgba(160,0,0,.4) 60%);mix-blend-mode:screen;opacity:0;animation:bossF 2.6s forwards}
+@keyframes bossF{0%,30%{opacity:0}33%{opacity:1}44%{opacity:0}}
+.bossin .bt{position:absolute;left:4%;right:4%;top:12%;text-align:center;font:900 clamp(28px,8.5vw,62px) 'Cinzel',serif;color:#ffd8c8;text-shadow:0 0 30px rgba(255,30,10,.95),0 4px 4px #000;opacity:0;animation:bossT 2.6s ease forwards}
+.bossin .bt small{display:block;font:600 clamp(12px,3.4vw,18px) 'Cinzel',serif;letter-spacing:.35em;color:#ff9c80;margin-top:4px;text-transform:uppercase}
+@keyframes bossT{0%,28%{opacity:0;transform:scale(1.5);letter-spacing:.4em;filter:blur(6px)}38%{opacity:1;transform:none;letter-spacing:.06em;filter:none}84%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.stage.boss .intro{animation-delay:2.5s;opacity:0;animation-fill-mode:forwards}
+
 /* ===== Dereceli ekranı ===== */
 .rkscr{position:relative;min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 16px 40px;max-width:760px;margin:0 auto;color:#f3e4c4}
 .rkscr h2{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:30px;margin:4px 0 14px;color:#ffd98a;text-shadow:0 2px 8px #000}
@@ -3889,10 +3914,12 @@ const BF_SVG=`<svg class="bf" viewBox="0 0 800 340" preserveAspectRatio="xMidYMa
 <path class="flame" d="M672 204Q684 216 679 228Q676 234 672 234Q664 233 665 225Q665 216 672 204Z" fill="#ff8a2a"/><path class="flame" d="M672 214Q678 221 675 228Q672 230 669 228Q667 222 672 214Z" fill="#ffd36b"/>
 <path d="M0 340V300Q30 290 60 304Q80 296 96 310Q110 316 120 340Z" fill="#0b0705"/><path d="M800 340V296Q770 288 744 302Q722 294 706 310Q694 318 684 340Z" fill="#0b0705"/>
 </svg>`;
-function stageHTML(){const a=S.act||1;return `<div class="stage act${a}${B.boss?' boss':''}" id="stage">${ART.bg['a'+a]?`<div class="bgimg" style="background-image:url(${small(ART.bg['a'+a])})"></div>`:BF_SVG}<div class="fog"></div><canvas id="pc"></canvas>
+const LAYERS={};['a1'].forEach(a=>LAYERS[a]={l0:`assets/bg/${a}_l0.webp`,l1:`assets/bg/${a}_l1.webp`,l2:`assets/bg/${a}_l2.webp`});
+const LEAVES=()=>`<div class="leaves">${Array.from({length:GFX.lvl==='high'?10:5},(_,i)=>`<i style="left:${12+i*9}%;animation-duration:${7+i%4*1.6}s;animation-delay:${-i*1.7}s"></i>`).join('')}</div>`;
+function stageHTML(){const a=S.act||1,LY=LAYERS['a'+a];return `<div class="stage act${a}${B.boss?' boss':''}" id="stage">${LY?`<div class="plx"><div class="L l0" style="background-image:url(${LY.l0})"></div><div class="L l1" style="background-image:url(${LY.l1})"></div></div>${a===1?LEAVES():''}`:ART.bg['a'+a]?`<div class="bgimg" style="background-image:url(${small(ART.bg['a'+a])})"></div>`:BF_SVG}<div class="fog"></div><canvas id="pc"></canvas>
 <div class="shud">${[0,1].map(si=>{const f=B.f[si];return `<div class="sh s${si}">${sig(f.race)}<div class="bx"><div class="nm">${esc(f.name)}</div><div class="hpb"><i class="lag"></i><i class="cur"></i><b class="hpn"></b></div><div class="enb"><i></i></div></div></div>`}).join('<div class="vs">VS</div>')}</div>
 ${[0,1].map(si=>{const f=B.f[si],sp=SPR[f.race]&&!ART.chars[f.race];return `<div class="ch c${si}${sp?' spr-ch':''}${f.boss?' bossch':''}" id="ch${si}"${sp?` style="--ar:${SPR[f.race].ar}"`:''}><div class="chn">${esc(f.name)}</div><div class="chhp"><i></i></div><div class="chi">${charSVG(f.race,bestW(f.items))}</div>${petFigHTML(f,si)}<div class="chshd"></div></div>`}).join('')}
-<div class="vig"></div><div class="intro">${B.boss?BOSS[B.boss].n:'SAVAŞ!'}</div></div>`}
+${LY?`<div class="plx-front" style="background-image:url(${LY.l2})"></div>`:''}<div class="vig"></div><div class="intro">${B.boss?BOSS[B.boss].n:'SAVAŞ!'}</div></div>`}
 
 /* ---- Partikül sistemi ---- */
 const PS={p:[],ctx:null,w:0,h:0};
@@ -3985,6 +4012,12 @@ function deathAnim(){
     else{if(SA[si])saPlay(si,'victory',{loop:true});anim(p,[{transform:'translateY(0)'},{transform:'translateY(-20px)'},{transform:'translateY(0)'},{transform:'translateY(-10px)'},{transform:'translateY(0)'}],{duration:950,delay:300});const[x,y]=pt(si,.2);setTimeout(()=>burst(x,y,32,'#ffd866',{sp:170,g:120,m:1,life:.9}),300)}});
 }
 
+function bossIntro(){const st=$('#stage');if(!st||!B||!B.boss||REDUCED||speed>=3)return;const bs=BOSS[B.boss];
+  B.hsUntil=performance.now()+2600;
+  st.insertAdjacentHTML('beforeend',`<div class="bossin"><div class="bf"></div><div class="bt">${bs.n}<small>${bs.t||''}</small></div></div>`);
+  const c=$('#ch1');if(c&&c.animate){c.style.transformOrigin='50% 100%';c.animate([{transform:'translateX(55%) scale(1.2)',filter:'brightness(0)'},{transform:'translateX(0) scale(1.2)',filter:'brightness(.35)',offset:.3},{transform:'scale(1.25)',filter:'brightness(1.6) saturate(1.4)',offset:.36},{transform:'scale(1.15)',filter:'brightness(1.1)',offset:.8},{transform:'scale(1)',filter:'brightness(1)'}],{duration:2600,easing:'ease-out'})}
+  setTimeout(()=>{if(st.animate)st.animate([{translate:'0 0'},{translate:'-9px 6px'},{translate:'8px -5px'},{translate:'-6px 4px'},{translate:'3px -2px'},{translate:'0 0'}],{duration:480})},820);
+  setTimeout(()=>{const b=st.querySelector('.bossin');if(b)b.remove()},2700)}
 function startBattle(){
   S.undo=null;const boss=S.mode==='rank'?rankBoss():S.stage>=STAGES?ACTS[S.act-1].boss:null,nd=boss?null:curNode(),elite=!!(nd&&nd.t==='elite'),en=genEnemy(S.round,boss,elite),PM=pmods(true);S.buff=0;S.curse=0;save();
   B={boss,elite,f:[fighter('Sen',S.race,S.round,S.items,PM),fighter(en.name,en.race,S.round,en.list,en.M)],t:0,tick:0,fat:0,over:false,done:false,fast:false,log:[],lv:0,lr:-1,fx:[],vfx:[],fl:[],sh:new Set(),uf:new Set(),ev:[]};
@@ -3993,6 +4026,7 @@ function startBattle(){
   MUS.set(boss?'boss':'battle');
   document.body.classList.add('in-battle');
   if(boss)setTimeout(()=>SFX.play('boss'),200);
+  if(boss)setTimeout(bossIntro,20);
   B.f[0].cls=S.cls;B.f[0].perks=S.perks.slice();B.f[1].cls=en.cls;B.f[1].perks=en.perks;
   const R=RACES[S.race];
   const ar=$('#arena');
