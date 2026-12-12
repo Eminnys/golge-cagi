@@ -19,7 +19,7 @@ html,body{margin:0;height:100%;background:#0c0704;overflow:hidden;font-family:Ge
 .ctl button{font:inherit;font-size:14px;color:#f3e4c4;background:#3a2415;border:1px solid #a7783f;border-radius:8px;padding:8px 14px}
 </style></head><body>
 <canvas id="c"></canvas>
-<div class="hud"><div class="hp"><b>Sen · Ork</b><div class="bar"><i id="hp0"></i></div></div><div class="hp r"><b>Düşman · Ork</b><div class="bar"><i id="hp1"></i></div></div></div>
+<div class="hud"><div class="hp"><b>Sen · Ork Savaşçı</b><div class="bar"><i id="hp0"></i></div></div><div class="hp r"><b>Düşman · Ork</b><div class="bar"><i id="hp1"></i></div></div></div>
 <div id="msg"></div>
 <div class="ctl"><button id="slow">Ağır çekim</button><button id="again">Yeniden</button></div>
 <div id="load">Yükleniyor…</div>
@@ -69,18 +69,59 @@ function burst(p,col,n=26,crit=false){const g=new THREE.BufferGeometry(),a=new F
  const fl=new THREE.PointLight(col,crit?14:8,4);fl.position.copy(p);scene.add(fl);sparks.push({light:fl,t:0});}
 
 const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
-const gl=await L.loadAsync('./models/ork.glb');
+const gl=await L.loadAsync('./models/'+(new URLSearchParams(location.search).get('m')||'ork3')+'.glb');
 const fps=30,sub=(n,a,b)=>THREE.AnimationUtils.subclip(gl.animations.find(c=>c.name===n),n+a,Math.round(a*fps),Math.round(b*fps),fps);
 const CL={idle:sub('idle',0,15.3),atk:sub('chop',.9,3.3),hit:sub('hit_to_body_01',0,1.25),die:sub('fall',.2,2.6),win:sub('victory_celebration',.4,4.3)};
-const box=new THREE.Box3().setFromObject(gl.scene),H=box.max.y-box.min.y,S=1.9/H;
+const box=new THREE.Box3().setFromObject(gl.scene),H=box.max.y-box.min.y,S=1.6/H;
+
+// ---- Silah takma: silah modelini kemiğe bağlar ----
+const W={};
+async function loadWeapon(name){const g=await L.loadAsync('./models/'+name+'.glb');const m=g.scene;
+ // en uzun ekseni bul (PCA): sapı +Y yönüne çevir
+ const pts=[];m.updateMatrixWorld(true);m.traverse(o=>{if(o.isMesh){const a=o.geometry.attributes.position,v=new THREE.Vector3();for(let i=0;i<a.count;i+=Math.max(1,a.count/2000|0)){v.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld);pts.push(v.clone())}}});
+ const c=new THREE.Vector3();pts.forEach(p=>c.add(p));c.divideScalar(pts.length);
+ const cov=[[0,0,0],[0,0,0],[0,0,0]];for(const p of pts){const d=[p.x-c.x,p.y-c.y,p.z-c.z];for(let i=0;i<3;i++)for(let j=0;j<3;j++)cov[i][j]+=d[i]*d[j]}
+ let ax=new THREE.Vector3(.3,1,.2).normalize();for(let k=0;k<40;k++){ax=new THREE.Vector3(cov[0][0]*ax.x+cov[0][1]*ax.y+cov[0][2]*ax.z,cov[1][0]*ax.x+cov[1][1]*ax.y+cov[1][2]*ax.z,cov[2][0]*ax.x+cov[2][1]*ax.y+cov[2][2]*ax.z).normalize()}
+ // ağır uç (kafa) yukarı: merkezden uzak noktaların yayılımı fazla olan taraf
+ let sp=0,sn=0;for(const p of pts){const t=p.clone().sub(c).dot(ax),r=p.clone().sub(c).sub(ax.clone().multiplyScalar(t)).length();if(t>0)sp+=r;else sn+=r}if(sn>sp)ax.negate();
+ let lo=1e9,hi=-1e9;for(const p of pts){const t=p.clone().sub(c).dot(ax);lo=Math.min(lo,t);hi=Math.max(hi,t)}
+ const q=new THREE.Quaternion().setFromUnitVectors(ax,new THREE.Vector3(0,1,0));
+ const piv=new THREE.Group();const inner=new THREE.Group();inner.add(m);inner.quaternion.copy(q);
+ inner.position.copy(c.clone().applyQuaternion(q).multiplyScalar(-1));piv.add(inner);
+ return {obj:piv,len:hi-lo,lo};}
+function P(root,n){const b=root.getObjectByName(n);return b?b.getWorldPosition(new THREE.Vector3()):null}
+function attach(root,wp,kind,H){const w=wp.obj.clone(true);root.updateMatrixWorld(true);
+ const fwdFoot=P(root,'L_ToeBase').sub(P(root,'L_Foot'));fwdFoot.y=0;fwdFoot.normalize();
+ let bone,up,fwd,pos,size;
+ if(kind==='hand'){bone=root.getObjectByName('R_Hand');up=P(root,'R_Index1').sub(P(root,'R_Pinky1')).normalize();
+  fwd=P(root,'R_Mid1').sub(P(root,'R_Hand'));fwd.sub(up.clone().multiplyScalar(fwd.dot(up))).normalize();
+  pos=P(root,'R_Hand').lerp(P(root,'R_Mid1'),.55);size=H*.5;
+  const sc=size/wp.len;w.scale.setScalar(sc);
+  // tutma noktası: sapın alt %22'si
+  const gripT=wp.lo+wp.len*.22;w.children[0].position.y-=gripT;
+  const side=new THREE.Vector3().crossVectors(up,fwd).normalize();
+  const M=new THREE.Matrix4().makeBasis(side,up,fwd);w.quaternion.setFromRotationMatrix(M);w.position.copy(pos);
+ }else{bone=root.getObjectByName('L_Forearm');const a=P(root,'L_Hand').sub(P(root,'L_Forearm')).normalize();
+  let n=fwdFoot.clone();n.sub(a.clone().multiplyScalar(n.dot(a))).normalize();
+  pos=P(root,'L_Forearm').lerp(P(root,'L_Hand'),.6).add(n.clone().multiplyScalar(H*.035));size=H*.42;
+  w.scale.setScalar(size/wp.len);w.children[0].position.y-=wp.lo+wp.len*.5;
+  // kalkan modeli: düz yüz +X'e bakıyor (PCA sonrası Y uzun eksen) -> X ekseni dışa (n), Y kol boyunca
+  const up2=a.clone().cross(n).normalize();const M=new THREE.Matrix4().makeBasis(n,up2,a.clone().cross(up2).normalize().negate());
+  w.quaternion.setFromRotationMatrix(M);w.position.copy(pos);}
+ // dünya dönüşümünü kemiğin yerel uzayına çevir
+ w.updateMatrix();const inv=new THREE.Matrix4().copy(bone.matrixWorld).invert();const lm=inv.multiply(w.matrix);
+ lm.decompose(w.position,w.quaternion,w.scale);bone.add(w);
+ w.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});return w}
 
 function mk(side){const o=SU.clone(gl.scene);o.scale.setScalar(S);
  o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.frustumCulled=false;const mt=m.material;mt.metalness=Math.min(mt.metalness??0,.35);mt.roughness=Math.max(mt.roughness??1,.5);}});
- const home=new THREE.Vector3(side?1.25:-1.25,0,0);o.position.copy(home);o.rotation.y=side?Math.PI+.55:-.55;scene.add(o);
+ if(W.axe)attach(o,W.axe,'hand',1.6);if(W.shield)attach(o,W.shield,'arm',1.6);
+ const home=new THREE.Vector3(side?1.45:-1.45,0,0);o.position.copy(home);o.rotation.y=side?Math.PI+.42:-.42;scene.add(o);
  const mx=new THREE.AnimationMixer(o);const A={};for(const k in CL)A[k]=mx.clipAction(CL[k]);
  A.idle.play();A.idle.time=Math.random()*10;
  for(const k of['atk','hit','die','win']){A[k].setLoop(THREE.LoopOnce);A[k].clampWhenFinished=true}
  return {o,mx,A,home,side,hp:100,cur:A.idle,lunge:0,dead:false};}
+const Q=new URLSearchParams(location.search);if(Q.get('w')!=='0'){try{W.axe=await loadWeapon('axe');W.shield=await loadWeapon('woodshield')}catch(e){console.warn(e)}}
 const F=[mk(0),mk(1)];
 function play(f,k,fade=.12,speed=1){const a=f.A[k];if(f.cur===a&&k==='idle')return;a.reset();a.timeScale=speed;a.play();if(f.cur&&f.cur!==a)f.cur.crossFadeTo(a,fade,false);f.cur=a;
  if(k!=='idle'&&k!=='die'&&k!=='win'){const d=CL[k].duration/speed;setTimeout(()=>{if(!f.dead&&f.cur===a)play(f,'idle',.25)},d*1000-200)}}
@@ -88,11 +129,11 @@ function play(f,k,fade=.12,speed=1){const a=f.A[k];if(f.cur===a&&k==='idle')retu
 // kamera
 let shake=0,zoom=0,slow=1,hitstop=0;
 const camBase=new THREE.Vector3(0,1.9,7.4),look=new THREE.Vector3(0,1.0,0);
-function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=36;const half=2.55,vh=1.6;const dw=half/(Math.tan(THREE.MathUtils.degToRad(18))*cam.aspect),dh=vh/Math.tan(THREE.MathUtils.degToRad(18));camBase.z=Math.max(dw,dh,5.5);camBase.y=1.3+camBase.z*.09;look.y=w<h?1.6:1.0;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=36;const half=w<h?2.15:3.0,vh=1.5;const dw=half/(Math.tan(THREE.MathUtils.degToRad(18))*cam.aspect),dh=vh/Math.tan(THREE.MathUtils.degToRad(18));camBase.z=Math.max(dw,dh,5.5);camBase.y=1.3+camBase.z*.09;look.y=w<h?1.35:1.0;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 
 const hpEl=[document.getElementById('hp0'),document.getElementById('hp1')],msg=document.getElementById('msg');
 function toScreen(v){const p=v.clone().project(cam);return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight]}
-function num(f,txt,crit){const p=f.o.position.clone();p.y+=2.1;const[x,y]=toScreen(p);const d=document.createElement('div');d.className='dmg'+(crit?' crit':'');d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
+function num(f,txt,crit){const p=f.o.position.clone();p.y+=1.9;const[x,y]=toScreen(p);const d=document.createElement('div');d.className='dmg'+(crit?' crit':'');d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
 function say(t,ms=1600){msg.textContent=t;msg.style.opacity=1;setTimeout(()=>msg.style.opacity=0,ms)}
 
 let turn=0,busy=false,over=false;
@@ -114,7 +155,7 @@ const sb=document.getElementById('slow');sb.onclick=()=>{slow=slow===1?.35:1;sb.
 const clk=new THREE.Clock();let acc=0,tt=0;
 function loop(){requestAnimationFrame(loop);let dt=Math.min(clk.getDelta(),.05);tt+=dt;
  if(hitstop>0){hitstop-=dt;dt*=.05}dt*=slow;
- for(const f of F){f.mx.update(dt);const tgt=f.home.x+(f.lunge?(f.side?-.85:.85):0);f.o.position.x+=(tgt-f.o.position.x)*Math.min(1,dt*(f.lunge?7:5))}
+ for(const f of F){f.mx.update(dt);const tgt=f.home.x+(f.lunge?(f.side?-1.0:1.0):0);f.o.position.x+=(tgt-f.o.position.x)*Math.min(1,dt*(f.lunge?7:5))}
  acc+=dt;if(acc>1.15&&!busy&&!over){acc=0;attack()}
  const a=pg.attributes.position.array;for(let i=0;i<NP;i++){a[i*3+1]+=pv[i]*dt;a[i*3]+=Math.sin(tt+i)*dt*.15;if(a[i*3+1]>6.5)a[i*3+1]=0}pg.attributes.position.needsUpdate=true;
  for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.t+=dt;
