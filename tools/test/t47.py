@@ -4,7 +4,7 @@ src=open('/tmp/t46.py').read();exec(src[src.index('src='):src.index('tag=')])
 with sync_playwright() as p:
   b=p.chromium.launch()
   for name,kw in [('m',p.devices['iPhone 13']),('d',{'viewport':{'width':1280,'height':860}}),('t',{'viewport':{'width':1024,'height':700}})]:
-    ctx=b.new_context(**kw);pg=ctx.new_page()
+    ctx=b.new_context(**kw);ctx.add_init_script("localStorage.setItem('golge-dev','1')");pg=ctx.new_page()
     pg.goto('http://localhost:8765/index.html')
     pg.evaluate(f"localStorage.setItem('golge-canta-v3',{json.dumps(json.dumps(st))})");pg.reload();pg.click('[data-act=resume]');pg.wait_for_timeout(600)
     # herhangi bir küçük etiket/rozet ebeveyn kutusundan dışarı taşıyor mu?

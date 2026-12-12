@@ -1105,6 +1105,37 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .stage-flash{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at var(--fx,50%) 60%,rgba(255,226,140,.6),transparent 60%);animation:sflash .65s ease-out forwards}
 @keyframes sflash{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== Giriş ekranı ve ana menü ===== */
+.ttl,.mmenu{position:fixed;inset:0;z-index:5;overflow:hidden;color:#f3e4c4}
+.ttl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ttlZoom 30s ease-in-out infinite alternate}
+@keyframes ttlZoom{from{transform:scale(1.02)}to{transform:scale(1.1) translateY(-1.5%)}}
+.ttl::after,.mmenu::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(8,4,2,.55) 80%),linear-gradient(to bottom,rgba(8,4,2,.35),transparent 30%,transparent 55%,rgba(8,4,2,.85));pointer-events:none}
+.mmenu::after{background:radial-gradient(ellipse at 50% 30%,rgba(8,4,2,.2) 20%,rgba(8,4,2,.7) 85%),linear-gradient(to bottom,rgba(8,4,2,.45),rgba(8,4,2,.15) 30%,rgba(8,4,2,.75) 60%,rgba(8,4,2,.95))}
+.ttl-in,.mm-in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.ttl-logo{margin-top:9vh;text-align:center;animation:ttlIn 1.6s cubic-bezier(.2,.8,.3,1) both}
+.ttl-logo h1,.mm-logo h1{font-family:'Cinzel Decorative','Cinzel',Georgia,serif;font-size:clamp(46px,13vw,96px);line-height:1;margin:0;background:linear-gradient(#fff3c8,#e8bd58 45%,#9c6820);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #2a1608) drop-shadow(0 0 22px rgba(255,170,60,.45));letter-spacing:1px}
+.ttl-logo p,.mm-logo p{margin:6px 0 0;font-family:'Cinzel',Georgia,serif;letter-spacing:.42em;font-size:clamp(13px,3.6vw,20px);color:#f0c87a;text-shadow:0 2px 6px #000;text-transform:uppercase}
+@keyframes ttlIn{from{opacity:0;transform:translateY(-20px) scale(.92);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.ttl-tap{margin-top:auto;margin-bottom:9vh;font-family:'Cinzel',Georgia,serif;font-size:clamp(15px,4.2vw,22px);letter-spacing:.2em;color:#ffe3a6;text-shadow:0 0 12px rgba(255,170,60,.8),0 2px 4px #000;animation:ttlPulse 1.8s ease-in-out infinite;background:none;border:0;cursor:pointer}
+@keyframes ttlPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.ttl-ver{position:absolute;bottom:max(8px,env(safe-area-inset-bottom));right:12px;font-size:11px;opacity:.5;z-index:2}
+.emb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.emb i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb55a;box-shadow:0 0 8px 2px rgba(255,140,40,.8);animation:emb linear infinite;opacity:0}
+@keyframes emb{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-105vh);opacity:0}}
+.mm-logo{text-align:center;margin-top:4vh}
+.mm-logo h1{font-size:clamp(38px,10vw,72px)}
+.mm-btns{margin-top:auto;width:100%;max-width:380px;display:flex;flex-direction:column;gap:10px;animation:ttlIn .7s ease both}
+.mm-btns .btn{width:100%;font-size:17px;padding:14px 16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.mm-btns .btn.gold{font-size:19px;padding:16px}
+.mm-row{display:flex;gap:10px}.mm-row .btn{flex:1;font-size:15px}
+.mm-btns .daily{margin:0}.mm-btns .daily .btn.gold{background:linear-gradient(#5a3d8a,#3a2560);color:#f1e6ff;border-color:#9a7ad0;font-size:15px;padding:11px}
+.mm-gear{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;z-index:3;width:46px;height:46px;border-radius:50%;font-size:22px;padding:0;display:grid;place-items:center}
+.mm-set{position:absolute;top:calc(max(14px,env(safe-area-inset-top)) + 54px);right:14px;z-index:4;background:linear-gradient(#2c1b10,#1a0f08);border:1px solid #8a6a3a;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,.7);animation:ttlIn .25s ease both;min-width:220px}
+.mm-set .snd{display:flex;flex-direction:column;gap:8px}.mm-set .btn{width:100%}
+.hs-back{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:6;align-self:flex-start;margin:0 0 6px}
+@media (min-aspect-ratio:1/1){.mm-btns{max-width:420px}.ttl-logo{margin-top:7vh}}
+@media (prefers-reduced-motion:reduce){.ttl-bg,.emb i,.ttl-tap{animation:none}.ttl-tap{opacity:1}}
 </style>
 </head>
 <body>
@@ -2891,18 +2922,44 @@ function petBadge(o,b){const ps=o.ps||0,need=PET_T[ps],prev=ps?PET_T[ps-1]:0,pf=
 function petFigHTML(f,si){const ps=f.items.filter(it=>I[it.key].pet).slice(0,PET_MAX);if(!ps.length)return '';
   return `<div class="petc">${ps.map(it=>{const b=I[it.key];return `<div class="petf st${(it.pst??it.ps)||0}" data-pk="${it.idx}">${petArt(it.key,it.pst??it.ps)?`<img src="${petArt(it.key,it.pst??it.ps)}" alt="">`:`<span>${b.emo}</span>`}</div>`}).join('')}</div>`}
 function petJump(si,it){if(B.fast)return;const e=document.querySelector(`#ch${si} .petf[data-pk="${it.idx}"]`);if(!e)return;e.classList.remove('pj');void e.offsetWidth;e.classList.add('pj')}
+
+// ===== Ekran akışı: giriş -> ana menü -> ırk seçimi =====
+let MSCR=(()=>{try{return localStorage.getItem('golge-dev')==='1'?'race':'title'}catch(_){return 'title'}})(),MSET=false;
+const TTL_IMG=()=>`<picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/bg/title_h.webp"><img class="ttl-bg" src="assets/bg/title_v.webp" alt=""></picture>`;
+const EMB=()=>`<div class="emb">${Array.from({length:GFX.lvl==='low'?8:18},(_,i)=>`<i style="left:${(i*53)%100}%;--dx:${(i%2?1:-1)*(20+i*7%60)}px;animation-duration:${7+i%6}s;animation-delay:${-(i*1.3)%9}s"></i>`).join('')}</div>`;
+function renderTitle(){
+  $('#app').innerHTML=`<section class="ttl" data-act="title-go">${TTL_IMG()}${EMB()}<div class="ttl-in">
+    <div class="ttl-logo"><h1>Gölge Çağı</h1><p>Çanta Savaşları</p></div>
+    <button class="ttl-tap" data-act="title-go">Başlamak için dokun</button></div><span class="ttl-ver">v1.0</span></section>`;
+}
+function renderMenu(){
+  MUS.set('camp');shownGold=null;
+  const sv=load();
+  $('#app').innerHTML=`<section class="mmenu">${TTL_IMG()}${EMB()}
+    <button class="btn alt mm-gear" data-act="mset" title="Ayarlar">⚙️</button>
+    ${MSET?`<div class="mm-set">${sfxBtnHTML()}${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button></div>`:''}
+    <div class="mm-in"><div class="mm-logo"><h1>Gölge Çağı</h1><p>Çanta Savaşları</p></div>
+    <div class="mm-btns">
+      ${sv?`<button class="btn gold" data-act="resume">▶ ${sv.mode==='rank'?`Dereceliye devam · ${RACES[sv.race].n}, 🏆 ${sv.tr||0}`:sv.mode==='daily'?`Günlük Sefere devam · ${RACES[sv.race].n}`:`Sefere devam · ${RACES[sv.race].n}, Bölüm ${sv.act||1}`}</button>`:''}
+      <button class="btn ${sv?'':'gold'}" data-act="mplay">⚔️ ${sv?'Yeni Sefer':'Sefere Çık'}</button>
+      <button class="btn" data-act="mplay"><span>🏆 Dereceli</span>${leagueTag(rkMeta().p)}</button>
+      ${dailyHTML()}
+      <div class="mm-row"><button class="btn alt" data-act="meta">🏛️ Mabet · 💠 ${META.souls}</button><button class="btn alt" data-act="kodeks">📖 Kodeks</button></div>
+    </div></div></section>`;
+}
 function renderStart(){
+  if(MSCR==='title'){renderTitle();return}
+  if(MSCR==='menu'){renderMenu();return}
   MUS.set('camp');
   shownGold=null;
   const sv=load(),k=pickR,R=RACES[k],sy=SOY[k];
   const ex=Object.values(I).filter(b=>b.r===k&&!b.craft),cr=CRAFT_KEYS.filter(c=>I[c].r===k).length;
   $('#app').innerHTML=`<section class="start hs" style="--rc:${R.col}">
-    <div class="start-top">${sfxBtnHTML()}</div>
+    <button class="btn alt hs-back" data-act="tomenu">← Ana Menü</button>
     <h1 class="hero-title">Gölge Çağı</h1><p class="hs-k">Çanta Savaşları</p>
     ${sv?`<div class="resume"><button class="btn gold" data-act="resume">${sv.mode==='rank'?`Dereceliye devam et — ${RACES[sv.race].n}, 🏆 ${sv.tr||0}`:sv.mode==='daily'?`Günlük Sefere devam et — ${RACES[sv.race].n}`:`Sefere devam et — ${RACES[sv.race].n}, Bölüm ${sv.act||1}`}</button></div>`:''}
-    <div class="hs-meta"><button class="btn alt" data-act="meta">🏛️ Ata Mabedi · 💠 ${META.souls}</button><button class="btn alt" data-act="kodeks">📖 Kodeks · ${kxCounts().i}/${kxCounts().it}</button>${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button>
+    <div class="hs-meta">
       ${META.darkMax>0?`<div class="dark"><span>Karanlık</span>${Array.from({length:META.darkMax+1},(_,n)=>`<button class="dk ${(META.dark||0)===n?'on':''}" data-dark="${n}" title="${DARK[n]}">${n}</button>`).join('')}</div><div class="dkd">${META.dark?`Karanlık ${META.dark}: ${DARK.slice(1,META.dark+1).join(' · ')}`:'Normal zorluk'}</div>`:''}</div>
-    ${dailyHTML()}
     <div class="hs-tabs" role="tablist">${Object.entries(RACES).map(([rk,r])=>`<button class="hs-tab ${rk===k?'on':''}" data-pick="${rk}" role="tab" aria-selected="${rk===k}" style="--rc:${r.col}">${sig(rk)}<span${r.n.length>6?' class="lng"':''}>${r.n}</span></button>`).join('')}</div>
     <div class="hs-main">
       <div class="hs-stage ${ART.portraits[k]?'por':''}"><div class="hs-light"></div>${ART.portraits[k]?`<div class="hs-por"><img src="${ART.portraits[k]}" alt="${R.n} portresi"></div>`:`<div class="hs-char">${charSVG(k,bestW(R.start))}</div><div class="hs-ped"></div>`}</div>
@@ -3405,6 +3462,10 @@ app.addEventListener('click',e=>{
   const a=e.target.closest('[data-act]');if(!a)return;
   const act=a.dataset.act;
   if(S&&S.items&&['buy','buyupg','reroll','bmreroll','craft','merge'].includes(act))snap({buy:'Satın alma',buyupg:'Satın alma',reroll:'Yenileme',bmreroll:'Yenileme',craft:'Dövme',merge:'Birleştirme'}[act]);
+  if(act==='title-go'){MSCR='menu';SFX.play('coin');try{MUS.set('camp')}catch(_){}renderStart();return}
+  if(act==='mset'){MSET=!MSET;renderStart();return}
+  if(act==='mplay'){MSCR='race';MSET=false;SFX.play('rotate');renderStart();scrollTo(0,0);return}
+  if(act==='tomenu'){MSCR='menu';SFX.play('rotate');renderStart();return}
   if(act==='undo'){doUndo();return}
   if(act==='card'){showCard();return}
   if(act==='lock'){if(sel&&sel.t==='shop'&&S.shop[sel.i]){S.shop[sel.i].lock=!S.shop[sel.i].lock;save();SFX.play('rotate');renderCamp();toast(S.shop[sel.i].lock?'🔒 Kilitlendi: yenilemede kaybolmaz':'🔓 Kilit açıldı')}return}
@@ -3417,7 +3478,7 @@ app.addEventListener('click',e=>{
   else if(act==='install')showInstall();
   else if(act==='tutor'){try{localStorage.removeItem(TUT_KEY)}catch(_){}toast('Öğretici bir sonraki yeni seferde açılacak.')}
   else if(act==='queue')showQ();
-  else if(act==='new'){S=null;try{localStorage.removeItem(KEY)}catch(_){}renderStart()}
+  else if(act==='new'){S=null;try{localStorage.removeItem(KEY)}catch(_){}if(MSCR==='title')MSCR='menu';renderStart()}
   else if(act==='reroll'){const rc=rrCost();if(S.gold<rc)return;S.gold-=rc;S.freeRR=false;rollShop();shopFood();S.rr=(S.rr||0)+1;S.rrTot=(S.rrTot||0)+1;S.items.forEach(o=>{if(o.key==='gdice'&&(o.gx||0)<40){o.gx=(o.gx||0)+1;popItem&&setTimeout(()=>popItem(o.uid),50)}});if(sel&&sel.t==='shop')sel=null;save();SFX.play('coin');renderCamp()}
   else if(act==='bmreroll'){if(S.gold<2)return;S.gold-=2;rollBM();S.bmFresh=false;if(sel&&sel.t==='bm')sel=null;save();SFX.play('bm');renderCamp()}
   else if(act==='buy'||act==='buyupg'){

@@ -23,7 +23,7 @@ def jclick(pg, sel):
 with sync_playwright() as p:
     b = p.chromium.launch()
     ctx = b.new_context(**p.devices['iPhone 13'])
-    ctx.add_init_script("localStorage.setItem('golge-tut','1')")
+    ctx.add_init_script("localStorage.setItem('golge-tut','1');localStorage.setItem('golge-dev','1')")
     pg = ctx.new_page()
     pg.on('pageerror', lambda e: iss('JS', e))
     pg.goto('http://localhost:8790/index.html'); pg.wait_for_timeout(400)
