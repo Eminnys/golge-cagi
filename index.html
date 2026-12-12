@@ -1404,7 +1404,7 @@ const ART={items:{},chars:{},portraits:{},perks:{},cls:{},events:{},meta:{},bg:{
 /*ART:meta*/['perk'].forEach(k=>ART.meta[k]=`assets/meta/${k}.webp`);
 /*ART:ult*/['human','elf','dwarf','orc','wolf','lich','troll','dragon'].forEach(k=>ART.ult[k]=`assets/ult/${k}.webp`);
 ['human','elf','dwarf','orc','wolf','lich','troll','dragon'].forEach(r=>ART.portraits[r]=`assets/portraits/${r}.webp`);
-['merchant','chest','gamble','knight','spring','smith','bandit','rune','bard','shrine','cells','gold','pup','caravan'].forEach(k=>ART.events[k]=`assets/events/${k}.webp`);
+['merchant','chest','gamble','knight','spring','smith','bandit','rune','bard','shrine','cells','gold','pup','caravan','campfire'].forEach(k=>ART.events[k]=`assets/events/${k}.webp`);
 ['life','gold','hp','bag','xp','reroll'].forEach(k=>ART.meta[k]=`assets/meta/${k}.webp`);
 ['a1','a2','a3'].forEach(k=>ART.bg[k]=`assets/bg/${k}.webp`);
 ['knight','paladin','commander','ranger','druid','dancer','smith','runelord','berserker'].forEach(k=>ART.cls[k]=`assets/cls/${k}.webp`);
@@ -2445,7 +2445,7 @@ function showQ(){
     <button class="btn alt alt-later" data-loot="skip">Hiçbirini alma (+5 altın)</button></div>`;
   }else if(q.t==='rest'){
     const canLife=S.lives<S.maxLives,up=S.items.filter(o=>(o.lv||1)<4);
-    h=`<div class="alt-in evt"><p class="alt-k">Yolun ortasında</p><div class="ev-pic campfire"><span class="emo">🔥</span></div><h2>Kamp Ateşi</h2><p class="alt-sub">Ateşin başında bir gece. Nasıl değerlendireceksin?</p>
+    h=`<div class="alt-in evt"><p class="alt-k">Yolun ortasında</p><div class="ev-pic campfire">${art('events','campfire','🔥')}</div><h2>Kamp Ateşi</h2><p class="alt-sub">Ateşin başında bir gece. Nasıl değerlendireceksin?</p>
     <div class="ev-ch"><button class="btn gold" data-rest="life" ${canLife?'':'disabled'}>❤️ Dinlen: +1 can hakkı${canLife?'':' (dolu)'}</button>
     <button class="btn gold" data-rest="forge" ${up.length?'':'disabled'}>⚒️ Bile: rastgele bir eşya +1 seviye</button>
     <button class="btn alt" data-rest="train">📖 Antrenman: +6 deneyim</button></div></div>`;
