@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gölge Çağı — 3D Savaş Denemesi</title>
+<style>
+html,body{margin:0;height:100%;background:#0c0704;overflow:hidden;font-family:Georgia,serif;color:#f3e4c4}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hud{position:fixed;left:0;right:0;top:max(10px,env(safe-area-inset-top));display:flex;justify-content:space-between;gap:10px;padding:0 12px;pointer-events:none}
+.hp{flex:1;max-width:44%}.hp b{display:block;font-size:14px;text-shadow:0 1px 2px #000}
+.bar{height:12px;border-radius:7px;background:#2a1710;border:1px solid #6b4a2c;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(#7be06a,#3b9a2f);transition:width .25s}
+.hp.r{text-align:right}.hp.r .bar i{background:linear-gradient(#ff7a6a,#b8302a);margin-left:auto}
+.dmg{position:fixed;font-weight:bold;font-size:26px;color:#ffd166;text-shadow:0 2px 3px #000,0 0 8px #000;pointer-events:none;transform:translate(-50%,-50%);animation:up .9s ease-out forwards}
+.dmg.crit{font-size:36px;color:#ff6b4a}
+@keyframes up{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-60%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-160%) scale(1)}}
+#msg{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;color:#ffd98a;text-shadow:0 3px 6px #000;opacity:0;transition:opacity .4s;pointer-events:none;letter-spacing:2px}
+#load{position:fixed;inset:0;display:grid;place-items:center;font-size:18px;background:#0c0704}
+.ctl{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.ctl button{font:inherit;font-size:14px;color:#f3e4c4;background:#3a2415;border:1px solid #a7783f;border-radius:8px;padding:8px 14px}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="hud"><div class="hp"><b>Sen · Ork</b><div class="bar"><i id="hp0"></i></div></div><div class="hp r"><b>Düşman · Ork</b><div class="bar"><i id="hp1"></i></div></div></div>
+<div id="msg"></div>
+<div class="ctl"><button id="slow">Ağır çekim</button><button id="again">Yeniden</button></div>
+<div id="load">Yükleniyor…</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from './lib/addons/GLTFLoader.js';
+import {MeshoptDecoder} from './lib/addons/meshopt_decoder.module.js';
+import * as SU from './lib/addons/SkeletonUtils.js';
+import {OutlineEffect} from './lib/addons/OutlineEffect.js';
+
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.35;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const OE=new OutlineEffect(R,{defaultThickness:.0045,defaultColor:[.08,.05,.03],defaultAlpha:1});
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(30,1,.1,100);
+
+// arka plan: boyalı resim, uzak düzlem
+const tl=new THREE.TextureLoader();
+const bgTex=tl.load('./bg.webp');bgTex.colorSpace=THREE.SRGBColorSpace;
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(36,20.25),new THREE.MeshBasicMaterial({map:bgTex,fog:false,depthWrite:false}));bg.position.set(0,1.2,-7);bg.renderOrder=-1;scene.add(bg);
+// zemin
+const gtex=tl.load('./bg.webp');gtex.colorSpace=THREE.SRGBColorSpace;gtex.offset.set(.2,0);gtex.repeat.set(.6,.25);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,14),new THREE.ShadowMaterial({opacity:.5,color:0x1a0c04}));
+ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+// ışıklar
+scene.add(new THREE.HemisphereLight(0xffe7c4,0x3b2414,1.6));
+const sun=new THREE.DirectionalLight(0xffc98a,3.2);sun.position.set(-4,7,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-2,near:1,far:20});scene.add(sun);
+const rim=new THREE.DirectionalLight(0xff9a50,2.4);rim.position.set(3,3,-5);scene.add(rim);
+const front=new THREE.DirectionalLight(0xbfd0ff,.7);front.position.set(0,2,8);scene.add(front);
+
+// kıvılcım/kor parçacıkları
+const NP=90,pg=new THREE.BufferGeometry(),pp=new Float32Array(NP*3),pv=[];
+for(let i=0;i<NP;i++){pp[i*3]=(Math.random()-.5)*14;pp[i*3+1]=Math.random()*6;pp[i*3+2]=-Math.random()*7+1;pv.push(.2+Math.random()*.5)}
+pg.setAttribute('position',new THREE.BufferAttribute(pp,3));
+const dot=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,220,150,.8)');g.addColorStop(1,'rgba(255,150,50,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const embers=new THREE.Points(pg,new THREE.PointsMaterial({map:dot,color:0xffa040,size:.09,transparent:true,opacity:.8,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(embers);
+// vuruş kıvılcımları
+const sparks=[];
+function burst(p,col,n=26,crit=false){const g=new THREE.BufferGeometry(),a=new Float32Array(n*3),v=[];
+ for(let i=0;i<n;i++){a.set([p.x,p.y,p.z],i*3);v.push(new THREE.Vector3((Math.random()-.3)*(crit?7:4.5),Math.random()*4+1,(Math.random()-.5)*3))}
+ g.setAttribute('position',new THREE.BufferAttribute(a,3));
+ const m=new THREE.Points(g,new THREE.PointsMaterial({map:dot,color:col,size:crit?.3:.2,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(m);sparks.push({m,v,t:0});
+ const fl=new THREE.PointLight(col,crit?14:8,4);fl.position.copy(p);scene.add(fl);sparks.push({light:fl,t:0});}
+
+const L=new GLTFLoader();L.setMeshoptDecoder(MeshoptDecoder);
+const gl=await L.loadAsync('./models/ork.glb');
+const fps=30,sub=(n,a,b)=>THREE.AnimationUtils.subclip(gl.animations.find(c=>c.name===n),n+a,Math.round(a*fps),Math.round(b*fps),fps);
+const CL={idle:sub('idle',0,15.3),atk:sub('chop',.9,3.3),hit:sub('hit_to_body_01',0,1.25),die:sub('fall',.2,2.6),win:sub('victory_celebration',.4,4.3)};
+const box=new THREE.Box3().setFromObject(gl.scene),H=box.max.y-box.min.y,S=1.9/H;
+
+function mk(side){const o=SU.clone(gl.scene);o.scale.setScalar(S);
+ o.traverse(m=>{if(m.isMesh){m.castShadow=true;m.frustumCulled=false;const mt=m.material;mt.metalness=Math.min(mt.metalness??0,.35);mt.roughness=Math.max(mt.roughness??1,.5);}});
+ const home=new THREE.Vector3(side?1.25:-1.25,0,0);o.position.copy(home);o.rotation.y=side?Math.PI+.55:-.55;scene.add(o);
+ const mx=new THREE.AnimationMixer(o);const A={};for(const k in CL)A[k]=mx.clipAction(CL[k]);
+ A.idle.play();A.idle.time=Math.random()*10;
+ for(const k of['atk','hit','die','win']){A[k].setLoop(THREE.LoopOnce);A[k].clampWhenFinished=true}
+ return {o,mx,A,home,side,hp:100,cur:A.idle,lunge:0,dead:false};}
+const F=[mk(0),mk(1)];
+function play(f,k,fade=.12,speed=1){const a=f.A[k];if(f.cur===a&&k==='idle')return;a.reset();a.timeScale=speed;a.play();if(f.cur&&f.cur!==a)f.cur.crossFadeTo(a,fade,false);f.cur=a;
+ if(k!=='idle'&&k!=='die'&&k!=='win'){const d=CL[k].duration/speed;setTimeout(()=>{if(!f.dead&&f.cur===a)play(f,'idle',.25)},d*1000-200)}}
+
+// kamera
+let shake=0,zoom=0,slow=1,hitstop=0;
+const camBase=new THREE.Vector3(0,1.9,7.4),look=new THREE.Vector3(0,1.0,0);
+function resize(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=36;const half=2.55,vh=1.6;const dw=half/(Math.tan(THREE.MathUtils.degToRad(18))*cam.aspect),dh=vh/Math.tan(THREE.MathUtils.degToRad(18));camBase.z=Math.max(dw,dh,5.5);camBase.y=1.3+camBase.z*.09;look.y=w<h?1.6:1.0;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+
+const hpEl=[document.getElementById('hp0'),document.getElementById('hp1')],msg=document.getElementById('msg');
+function toScreen(v){const p=v.clone().project(cam);return[(p.x+1)/2*innerWidth,(1-p.y)/2*innerHeight]}
+function num(f,txt,crit){const p=f.o.position.clone();p.y+=2.1;const[x,y]=toScreen(p);const d=document.createElement('div');d.className='dmg'+(crit?' crit':'');d.textContent=txt;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),950)}
+function say(t,ms=1600){msg.textContent=t;msg.style.opacity=1;setTimeout(()=>msg.style.opacity=0,ms)}
+
+let turn=0,busy=false,over=false;
+function attack(){if(over||busy)return;busy=true;const a=F[turn],d=F[1-turn];const sp=1.35;
+ play(a,'atk',.12,sp);a.lunge=1;
+ const impact=(1.15/sp)*1000;
+ setTimeout(()=>{const crit=Math.random()<.22,dm=Math.round((crit?24:11)+Math.random()*7);d.hp=Math.max(0,d.hp-dm);
+  hpEl[1-turn].style.width=d.hp+'%';const p=d.o.position.clone();p.y+=1.2;p.x+=d.side?-.25:.25;
+  burst(p,crit?0xffd06a:0xffa050,crit?40:24,crit);num(d,crit?'KRİTİK −'+dm:'−'+dm,crit);
+  shake=crit?.22:.1;hitstop=crit?.12:.05;if(crit)zoom=1;
+  if(d.hp<=0){d.dead=true;play(d,'die',.1);over=true;setTimeout(()=>{play(a,'win',.3);say(turn===0?'ZAFER!':'YENİLGİ')},900);setTimeout(reset,6500)}
+  else play(d,'hit',.06,1.15);
+ },impact);
+ setTimeout(()=>{a.lunge=0;busy=false;turn=1-turn},(CL.atk.duration/sp)*1000+150);}
+function reset(){for(const f of F){f.hp=100;f.dead=false;f.cur.stop();f.cur=null;f.A.idle.reset().play();f.cur=f.A.idle;f.o.position.copy(f.home)}hpEl.forEach(e=>e.style.width='100%');over=false;busy=false;turn=0;say('SAVAŞ!',900)}
+document.getElementById('again').onclick=reset;
+const sb=document.getElementById('slow');sb.onclick=()=>{slow=slow===1?.35:1;sb.textContent=slow===1?'Ağır çekim':'Normal hız'};
+
+const clk=new THREE.Clock();let acc=0,tt=0;
+function loop(){requestAnimationFrame(loop);let dt=Math.min(clk.getDelta(),.05);tt+=dt;
+ if(hitstop>0){hitstop-=dt;dt*=.05}dt*=slow;
+ for(const f of F){f.mx.update(dt);const tgt=f.home.x+(f.lunge?(f.side?-.85:.85):0);f.o.position.x+=(tgt-f.o.position.x)*Math.min(1,dt*(f.lunge?7:5))}
+ acc+=dt;if(acc>1.15&&!busy&&!over){acc=0;attack()}
+ const a=pg.attributes.position.array;for(let i=0;i<NP;i++){a[i*3+1]+=pv[i]*dt;a[i*3]+=Math.sin(tt+i)*dt*.15;if(a[i*3+1]>6.5)a[i*3+1]=0}pg.attributes.position.needsUpdate=true;
+ for(let i=sparks.length-1;i>=0;i--){const s=sparks[i];s.t+=dt;
+  if(s.light){s.light.intensity*=Math.pow(.02,dt);if(s.t>.5){scene.remove(s.light);sparks.splice(i,1)}continue}
+  const ar=s.m.geometry.attributes.position.array;s.v.forEach((v,j)=>{v.y-=9*dt;ar[j*3]+=v.x*dt;ar[j*3+1]+=v.y*dt;ar[j*3+2]+=v.z*dt});s.m.geometry.attributes.position.needsUpdate=true;s.m.material.opacity=1-s.t/.7;
+  if(s.t>.7){scene.remove(s.m);s.m.geometry.dispose();sparks.splice(i,1)}}
+ zoom*=Math.pow(.15,dt);shake*=Math.pow(.02,dt);
+ const sway=Math.sin(tt*.35)*.35;
+ cam.position.set(camBase.x+sway+(Math.random()-.5)*shake,camBase.y+(Math.random()-.5)*shake-zoom*.25,camBase.z-zoom*1.6);
+ cam.lookAt(look.x+sway*.3,look.y,look.z);bg.position.x=-sway*.6;
+ OE.render(scene,cam);}
+document.getElementById('load').remove();say('SAVAŞ!',900);loop();
+</script></body></html>
