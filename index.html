@@ -1106,6 +1106,60 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 @keyframes sflash{from{opacity:1}to{opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+
+
+/* ===== Dereceli ekranı ===== */
+.rkscr{position:relative;min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 16px 40px;max-width:760px;margin:0 auto;color:#f3e4c4}
+.rkscr h2{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:30px;margin:4px 0 14px;color:#ffd98a;text-shadow:0 2px 8px #000}
+.rk-card{position:relative;border-radius:20px;padding:22px 18px;text-align:center;background:linear-gradient(160deg,rgba(40,22,12,.92),rgba(16,9,5,.95));border:2px solid var(--lc);box-shadow:0 0 30px color-mix(in srgb,var(--lc) 40%,transparent),inset 0 0 40px rgba(0,0,0,.6);overflow:hidden}
+.rk-card::before{content:"";position:absolute;left:50%;top:-40%;width:140%;height:140%;transform:translateX(-50%);background:conic-gradient(from 0deg,transparent,color-mix(in srgb,var(--lc) 30%,transparent),transparent 30%);animation:rkSpin 9s linear infinite;opacity:.6}
+@keyframes rkSpin{to{transform:translateX(-50%) rotate(360deg)}}
+.rk-card>*{position:relative}
+.rk-emb{font-size:72px;line-height:1;filter:drop-shadow(0 0 18px var(--lc));animation:rkBob 3s ease-in-out infinite}
+@keyframes rkBob{50%{transform:translateY(-6px) scale(1.04)}}
+.rk-name{font-family:'Cinzel',Georgia,serif;font-size:28px;color:var(--lc);margin:6px 0 2px;text-shadow:0 2px 6px #000}
+.rk-lp{font-size:15px;opacity:.85}
+.rk-bar{height:12px;border-radius:7px;background:#1a0e07;border:1px solid #5a3e22;margin:12px auto 6px;max-width:420px;overflow:hidden}
+.rk-bar i{display:block;height:100%;background:linear-gradient(90deg,color-mix(in srgb,var(--lc) 60%,#000),var(--lc));box-shadow:0 0 10px var(--lc)}
+.rk-stats{display:flex;justify-content:center;gap:22px;margin-top:10px;font-size:14px}.rk-stats b{display:block;font-size:22px;color:#ffd98a}
+.rk-ladder{display:flex;justify-content:space-between;gap:4px;margin:16px 0;padding:10px 8px;border-radius:14px;background:rgba(14,8,4,.75);border:1px solid #4a3420}
+.rk-ladder div{flex:1;text-align:center;font-size:11px;opacity:.45;transition:.3s}.rk-ladder div i{display:block;font-size:24px;font-style:normal}
+.rk-ladder div.on{opacity:1;transform:scale(1.15);color:var(--lc);text-shadow:0 0 8px var(--lc)}.rk-ladder div.done{opacity:.85}
+.rk-pick{margin-top:6px}.rk-pick>b{display:block;text-align:center;margin-bottom:10px;font-family:'Cinzel',Georgia,serif;font-size:17px;color:#ffd98a}
+.rk-races{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.rk-race{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;background:linear-gradient(#2c1b10,#160c06);border:2px solid color-mix(in srgb,var(--rc) 60%,#3a2a1a);color:#f3e4c4;font:inherit;font-size:13px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.rk-race:hover,.rk-race:active{transform:translateY(-3px);box-shadow:0 6px 18px color-mix(in srgb,var(--rc) 50%,transparent)}
+.rk-race .sig{width:54px;height:54px}
+.rk-rules{font-size:13px;opacity:.8;text-align:center;margin-top:14px;line-height:1.5}
+@media (max-width:420px){.rk-races{grid-template-columns:repeat(3,1fr)}}
+
+/* ===== Ambiyans ===== */
+.amb{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;--cx:50%;--cy:41%;--sx:50%;--sy:12%}
+@media (min-aspect-ratio:1/1){.amb{--cx:63%;--cy:33%;--sx:66%;--sy:10%}}
+.amb .flash{position:absolute;inset:0;background:radial-gradient(ellipse 60% 40% at var(--sx) var(--sy),rgba(220,190,255,.55),rgba(160,110,255,.18) 45%,transparent 70%);mix-blend-mode:screen;opacity:0;animation:ambFlash 11s infinite}
+@keyframes ambFlash{0%,62%,100%{opacity:0}63%{opacity:.9}64%{opacity:.15}65.5%{opacity:.75}68%{opacity:0}84%{opacity:0}84.6%{opacity:.5}86%{opacity:0}}
+.amb .eyes{position:absolute;inset:0;background:radial-gradient(ellipse 22% 7% at var(--sx) calc(var(--sy) - 1%),rgba(255,40,30,.35),transparent 70%);mix-blend-mode:screen;animation:ambEyes 5.5s ease-in-out infinite}
+@keyframes ambEyes{0%,100%{opacity:.25}50%{opacity:.9}}
+.amb .castle{position:absolute;inset:0;background:radial-gradient(circle 9vmax at var(--cx) var(--cy),rgba(255,120,40,.32),transparent 70%);mix-blend-mode:screen;animation:ambFlick 2.3s steps(1) infinite}
+@keyframes ambFlick{0%{opacity:.7}17%{opacity:.95}31%{opacity:.6}48%{opacity:.85}63%{opacity:.7}79%{opacity:1}91%{opacity:.75}}
+.amb .fog{position:absolute;left:-50%;width:200%;height:42%;bottom:-6%;background:radial-gradient(ellipse 18% 40% at 20% 60%,rgba(200,170,200,.16),transparent 70%),radial-gradient(ellipse 22% 35% at 55% 55%,rgba(220,190,210,.13),transparent 70%),radial-gradient(ellipse 16% 30% at 85% 65%,rgba(200,170,200,.15),transparent 70%);filter:blur(6px);animation:ambFog 38s linear infinite}
+.amb .fog.f2{bottom:8%;height:30%;opacity:.7;animation-duration:60s;animation-direction:reverse}
+@keyframes ambFog{from{transform:translateX(0)}to{transform:translateX(25%)}}
+.amb .bird{position:absolute;width:26px;height:10px;top:22%;left:-40px;opacity:.75;animation:ambBird 26s linear infinite}
+.amb .bird svg{width:100%;height:100%;animation:ambFlap .5s ease-in-out infinite alternate;transform-origin:50% 60%}
+.amb .bird.b2{top:27%;width:18px;animation-delay:-9s;animation-duration:31s}.amb .bird.b3{top:18%;width:14px;animation-delay:-17s;animation-duration:36s}
+@keyframes ambBird{0%{transform:translate(0,0)}50%{transform:translate(55vw,-4vh)}100%{transform:translate(112vw,2vh)}}
+@keyframes ambFlap{from{transform:scaleY(1)}to{transform:scaleY(-.4)}}
+[data-gfx=low] .amb .fog,[data-gfx=low] .amb .bird{display:none}
+@media (prefers-reduced-motion:reduce){.amb *{animation:none!important;opacity:.4}}
+/* ırk seçim ekranı arka planı */
+.hs-bgw{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hs-bgw img{width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.95);animation:ttlZoom 40s ease-in-out infinite alternate}
+.hs-bgw::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,6,3,.55),rgba(10,6,3,.25) 30%,rgba(10,6,3,.8))}
+.hs-bgw .rglow{position:absolute;left:50%;top:38%;width:90vmax;height:90vmax;transform:translate(-50%,-50%);background:radial-gradient(circle,color-mix(in srgb,var(--rc) 45%,transparent),transparent 55%);mix-blend-mode:screen;z-index:1;animation:rGlow 4s ease-in-out infinite;transition:background .6s}
+@keyframes rGlow{0%,100%{opacity:.55}50%{opacity:.9}}
+.hs-bgw .emb{z-index:2}.hs-bgw .emb i{background:#ffe7b0;width:3px;height:3px;box-shadow:0 0 6px 1px rgba(255,220,150,.6)}
+
 /* ===== Giriş ekranı ve ana menü ===== */
 .ttl,.mmenu{position:fixed;inset:0;z-index:5;overflow:hidden;color:#f3e4c4}
 .ttl-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ttlZoom 30s ease-in-out infinite alternate}
@@ -2927,22 +2981,38 @@ function petJump(si,it){if(B.fast)return;const e=document.querySelector(`#ch${si
 let MSCR=(()=>{try{return localStorage.getItem('golge-dev')==='1'?'race':'title'}catch(_){return 'title'}})(),MSET=false;
 const TTL_IMG=()=>`<picture><source media="(min-aspect-ratio: 1/1)" srcset="assets/bg/title_h.webp"><img class="ttl-bg" src="assets/bg/title_v.webp" alt=""></picture>`;
 const EMB=()=>`<div class="emb">${Array.from({length:GFX.lvl==='low'?8:18},(_,i)=>`<i style="left:${(i*53)%100}%;--dx:${(i%2?1:-1)*(20+i*7%60)}px;animation-duration:${7+i%6}s;animation-delay:${-(i*1.3)%9}s"></i>`).join('')}</div>`;
+const BIRD='<svg viewBox="0 0 26 10"><path d="M0 2 Q7 0 13 7 Q19 0 26 2 Q19 3 13 9 Q7 3 0 2Z" fill="#120806"/></svg>';
+const AMB=()=>`<div class="amb"><div class="castle"></div><div class="eyes"></div><div class="flash"></div><div class="fog"></div><div class="fog f2"></div><div class="bird">${BIRD}</div><div class="bird b2">${BIRD}</div><div class="bird b3">${BIRD}</div></div>`;
+function renderRankScr(){
+  MUS.set('camp');shownGold=null;
+  const m=rkMeta(),li=leagueOf(m.p),L=LEAGUES[li],nx=LEAGUES[li+1],pct=nx?Math.round((m.p-L[1])/(nx[1]-L[1])*100):100;
+  $('#app').innerHTML=`<section class="rkscr" style="--lc:${L[3]}"><div class="hs-bgw" style="--rc:${L[3]}"><img src="assets/bg/hall.webp" alt=""><div class="rglow"></div>${EMB()}</div>
+    <button class="btn alt hs-back" data-act="tomenu">← Ana Menü</button>
+    <h2>🏆 Dereceli</h2>
+    <div class="rk-card"><div class="rk-emb">${L[2]}</div><div class="rk-name">${L[0]} Ligi</div><div class="rk-lp">${m.p} LP${nx?` · ${nx[0]} için ${nx[1]-m.p} LP`:' · En yüksek lig!'}</div>
+      <div class="rk-bar"><i style="width:${pct}%"></i></div>
+      <div class="rk-stats"><span><b>${m.best||0}</b>En iyi seri</span><span><b>${m.runs||0}</b>Koşu</span></div></div>
+    <div class="rk-ladder">${LEAGUES.map((l,i)=>`<div class="${i===li?'on':i<li?'done':''}" style="--lc:${l[3]}"><i>${l[2]}</i>${l[0]}</div>`).join('')}</div>
+    <div class="rk-pick"><b>Irkını seç ve başla</b><div class="rk-races">${Object.entries(RACES).map(([rk,r])=>`<button class="rk-race" data-rank="${rk}" style="--rc:${r.col}">${sig(rk)}<span>${r.n}</span></button>`).join('')}</div></div>
+    <p class="rk-rules">Haritasız ilerlersin: her zafer bir 🏆 kupa. Her 5 kupada bir boss gelir. 10 kupada <b>Sonsuz Mod</b>'a geçebilirsin. Ligin yükseldikçe rakiplerin de güçlenir ve daha akıllı çanta kurar.</p>
+  </section>`;
+}
 function renderTitle(){
-  $('#app').innerHTML=`<section class="ttl" data-act="title-go">${TTL_IMG()}${EMB()}<div class="ttl-in">
+  $('#app').innerHTML=`<section class="ttl" data-act="title-go">${TTL_IMG()}${AMB()}${EMB()}<div class="ttl-in">
     <div class="ttl-logo"><h1>Gölge Çağı</h1><p>Çanta Savaşları</p></div>
     <button class="ttl-tap" data-act="title-go">Başlamak için dokun</button></div><span class="ttl-ver">v1.0</span></section>`;
 }
 function renderMenu(){
   MUS.set('camp');shownGold=null;
   const sv=load();
-  $('#app').innerHTML=`<section class="mmenu">${TTL_IMG()}${EMB()}
+  $('#app').innerHTML=`<section class="mmenu">${TTL_IMG()}${AMB()}${EMB()}
     <button class="btn alt mm-gear" data-act="mset" title="Ayarlar">⚙️</button>
     ${MSET?`<div class="mm-set">${sfxBtnHTML()}${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button></div>`:''}
     <div class="mm-in"><div class="mm-logo"><h1>Gölge Çağı</h1><p>Çanta Savaşları</p></div>
     <div class="mm-btns">
       ${sv?`<button class="btn gold" data-act="resume">▶ ${sv.mode==='rank'?`Dereceliye devam · ${RACES[sv.race].n}, 🏆 ${sv.tr||0}`:sv.mode==='daily'?`Günlük Sefere devam · ${RACES[sv.race].n}`:`Sefere devam · ${RACES[sv.race].n}, Bölüm ${sv.act||1}`}</button>`:''}
       <button class="btn ${sv?'':'gold'}" data-act="mplay">⚔️ ${sv?'Yeni Sefer':'Sefere Çık'}</button>
-      <button class="btn" data-act="mplay"><span>🏆 Dereceli</span>${leagueTag(rkMeta().p)}</button>
+      <button class="btn" data-act="mrank"><span>🏆 Dereceli</span>${leagueTag(rkMeta().p)}</button>
       ${dailyHTML()}
       <div class="mm-row"><button class="btn alt" data-act="meta">🏛️ Mabet · 💠 ${META.souls}</button><button class="btn alt" data-act="kodeks">📖 Kodeks</button></div>
     </div></div></section>`;
@@ -2950,12 +3020,13 @@ function renderMenu(){
 function renderStart(){
   if(MSCR==='title'){renderTitle();return}
   if(MSCR==='menu'){renderMenu();return}
+  if(MSCR==='rank'){renderRankScr();return}
   MUS.set('camp');
   shownGold=null;
   const sv=load(),k=pickR,R=RACES[k],sy=SOY[k];
   const ex=Object.values(I).filter(b=>b.r===k&&!b.craft),cr=CRAFT_KEYS.filter(c=>I[c].r===k).length;
   $('#app').innerHTML=`<section class="start hs" style="--rc:${R.col}">
-    <button class="btn alt hs-back" data-act="tomenu">← Ana Menü</button>
+    <div class="hs-bgw"><img src="assets/bg/hall.webp" alt=""><div class="rglow"></div>${EMB()}</div><button class="btn alt hs-back" data-act="tomenu">← Ana Menü</button>
     <h1 class="hero-title">Gölge Çağı</h1><p class="hs-k">Çanta Savaşları</p>
     ${sv?`<div class="resume"><button class="btn gold" data-act="resume">${sv.mode==='rank'?`Dereceliye devam et — ${RACES[sv.race].n}, 🏆 ${sv.tr||0}`:sv.mode==='daily'?`Günlük Sefere devam et — ${RACES[sv.race].n}`:`Sefere devam et — ${RACES[sv.race].n}, Bölüm ${sv.act||1}`}</button></div>`:''}
     <div class="hs-meta">
@@ -3465,6 +3536,7 @@ app.addEventListener('click',e=>{
   if(act==='title-go'){MSCR='menu';SFX.play('coin');try{MUS.set('camp')}catch(_){}renderStart();return}
   if(act==='mset'){MSET=!MSET;renderStart();return}
   if(act==='mplay'){MSCR='race';MSET=false;SFX.play('rotate');renderStart();scrollTo(0,0);return}
+  if(act==='mrank'){MSCR='rank';MSET=false;SFX.play('rotate');renderStart();scrollTo(0,0);return}
   if(act==='tomenu'){MSCR='menu';SFX.play('rotate');renderStart();return}
   if(act==='undo'){doUndo();return}
   if(act==='card'){showCard();return}
