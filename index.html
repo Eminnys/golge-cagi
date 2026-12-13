@@ -1330,6 +1330,21 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .scene .shop .card .pic::before{display:none}
 .m-img{transform-origin:50% 100%;animation:mBreath 3.2s ease-in-out infinite}
 @keyframes mBreath{50%{transform:scale(1.012,.99) translateY(1px)}}
+
+/* ---- Kese, sandık, satış sandığı çizimleri ---- */
+.bagp{background:linear-gradient(rgba(60,35,15,.12),rgba(30,15,5,.25)),url(assets/props/bagtex.webp) center/cover!important;border:3px solid #4a2b14!important;box-shadow:inset 0 0 0 2px rgba(180,120,60,.35),inset 0 0 18px rgba(0,0,0,.55),0 4px 8px rgba(0,0,0,.55)!important}
+.bagp.rb{background:linear-gradient(rgba(110,60,25,.30),rgba(60,30,10,.35)),url(assets/props/bagtex.webp) center/cover!important;border-color:#5a3418!important}
+.bagp.bfx{border-color:color-mix(in srgb,var(--q) 60%,#4a2b14)!important}
+.bagp::after{background-image:linear-gradient(90deg,rgba(40,20,5,.22) 1px,transparent 1px),linear-gradient(rgba(40,20,5,.22) 1px,transparent 1px)!important}
+.bagp .bgic{font-size:13px;background:rgba(30,16,6,.7);border-radius:6px;padding:0 3px}
+.card .pic img.art-img[src*="bag_icon"]{filter:drop-shadow(0 4px 5px rgba(0,0,0,.8))}
+.scene .crate{background:linear-gradient(rgba(20,10,4,.15),rgba(20,10,4,.3)),url(assets/props/cratetex.webp) center/cover!important;border:3px solid #2a1a0d}
+.scene .crate .lbl b,.scene .crate .lbl small{text-shadow:0 1px 3px #000,0 0 6px #000}
+.scene .crate #g-box{background-color:rgba(20,12,6,.55)!important}
+.scene .sell{background:none!important;border:none!important;box-shadow:none!important;min-height:0!important;padding:0;gap:0}
+.scene .sell .sell-img{width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));pointer-events:none;transition:transform .15s}
+.scene .sell span{font-weight:800;color:#ffe39a;text-shadow:0 1px 3px #000;margin-top:-6px}
+.scene .sell.hot .sell-img{transform:scale(1.12) rotate(-3deg);filter:drop-shadow(0 0 14px rgba(255,210,90,.9))}
 /* bilgi baloncuğu */
 .info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
 .info-pop .info{margin:0}
@@ -1730,7 +1745,7 @@ const SOY={
 /* ---- GÖRSEL YUVALARI ----
    Hazırlanan görseller assets/ klasörüne konup buraya yazılınca kod çizimleri yerine onlar kullanılır.
    Örnek: ART.items.longbow='assets/items/longbow.png'; ART.chars.elf='assets/chars/elf.png'; ART.portraits.elf='assets/portraits/elf.png' */
-const ART={items:{},chars:{},portraits:{},perks:{},cls:{},events:{},meta:{},bg:{},ult:{},npc:{merchant:'assets/npc/merchant.webp'}};
+const ART={items:{},chars:{},portraits:{},perks:{},cls:{},events:{},meta:{},bg:{},ult:{},npc:{merchant:'assets/npc/merchant.webp',smuggler:'assets/npc/smuggler.webp'}};
 /*ART:perks*/['g_hp','g_dmg','g_spd','g_crit','g_block','g_heal','g_regen','g_thorn','g_start','g_ls','g_poison','g_burn','g_dodge','g_dr','g_en','g_enr','g_ult','g_first','g_exec','g_refl','g_dbl','g_rev','g_gold','g_int','g_xp','h_banner','h_treasury','h_oath','h_blade','e_eagle','e_wind','e_grove','e_star','d_stone','d_smith','d_anvil','d_mount','o_thirst','o_fury','o_cry','o_tribe'].forEach(k=>ART.perks[k]=`assets/perks/${k}.webp`);
 /*ART:cls*/['barbarian','shaman','warlord','alpha','moonshaman','shadowhunter'].forEach(k=>ART.cls[k]=`assets/cls/${k}.webp`);
 /*ART:meta*/['perk'].forEach(k=>ART.meta[k]=`assets/meta/${k}.webp`);
@@ -2019,7 +2034,7 @@ const BAGP={
   bag_venom:{n:'Zehir Kesesi',w:2,h:2,q:3,c:8,emo:'🧪',fx:{tag:'weapon',poison:1},fd:'İçindeki silahlar vuruşta +1 zehir bırakır.'},
   bag_swift:{n:'Rüzgâr Heybesi',w:3,h:2,q:3,c:10,emo:'🌪️',fx:{tag:'cd',spd:12},fd:'İçindeki eşyalar %12 hızlı çalışır.'}
 };
-for(const k in BAGP){const g=BAGP[k];I[k]={k,n:g.n,q:g.q,c:g.c,t:['bag'],w:g.w,h:g.h,emo:g.emo,r:g.r,d:g.fd,bagp:g,craft:!!g.rb}}
+for(const k in BAGP){const g=BAGP[k];if(!g.rb)ART.items[k]='assets/props/bag_icon.webp';I[k]={k,n:g.n,q:g.q,c:g.c,t:['bag'],w:g.w,h:g.h,emo:g.emo,r:g.r,d:g.fd,bagp:g,craft:!!g.rb}}
 const isBagK=k=>!!(I[k]&&I[k].bagp);
 const bagDim=g=>{const d=BAGP[g.key];return g.rot?[d.h,d.w]:[d.w,d.h]};
 function syncBag(){if(!S||!S.bags)return;const a=[];for(const g of S.bags){const[w,h]=bagDim(g);for(let y=g.y;y<g.y+h;y++)for(let x=g.x;x<g.x+w;x++)a.push(x+','+y)}S.bag=a}
@@ -3581,7 +3596,7 @@ function renderCamp(){
           ${b.r?`<span class="race-tag" style="--rc:${RACES[b.r].col}">${RACES[b.r].n}</span>`:''}
         </button>`;
       }).join('')}${[0,1].map(r=>`<i class="shelf" style="--r:${r}"></i>`).join('')}</div>
-      <div class="merchant"><div class="sell" id="sell"><span class="sell-ic">💰</span><span>Satmak için<br>buraya sürükle</span></div><div class="m-say">${merchSay(isBM)}</div>${merchFig(isBM)}</div>
+      <div class="merchant"><div class="sell" id="sell"><img class="sell-img" src="assets/props/sellchest.webp" alt="" draggable="false"><span>Sat</span></div><div class="m-say">${merchSay(isBM)}</div>${merchFig(isBM)}</div>
     </section>
   </main>${sel?`<div class="info-pop" role="dialog"><button class="ip-x" data-act="desel" aria-label="Kapat">✕</button>${sel.t==='bag'?(S.bags.find(g=>g.uid===sel.uid)?bagInfoHTML(S.bags.find(g=>g.uid===sel.uid)):''):infoHTML(st)}</div>`:''}${MAPO&&S.map&&S.stage<STAGES&&S.mode!=='rank'?`<div class="map-ov"><div class="map-in"><div class="map-hd"><b>Yol Haritası</b><button class="btn alt" data-act="mapx">✕</button></div>${mapHTML()}<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button></div></div>`:''}`;
   if(FALLS.length)requestAnimationFrame(playFalls);
