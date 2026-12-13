@@ -2843,7 +2843,7 @@ function toast(t){const el=$('#toast');if($('#ovl.on')){setTimeout(()=>toast(t),
 
 function shopBag(old){if(!S.bags)return;if(old&&old[5]&&old[5].lock){S.shop[5]=old[5];return}
   const ks=Object.keys(BAGP).filter(k=>!BAGP[k].rb&&(BAGP[k].q<3||S.round>=5)&&bagSpot(k));
-  if(ks.length&&Math.random()<(S.round<=4?1:.6)){const w=ks.map(k=>BAGP[k].q===1?(S.round<=3?3:1.5):BAGP[k].q===2?2:1);let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t,k=ks[0];for(let n=0;n<ks.length;n++){r-=w[n];if(r<=0){k=ks[n];break}}S.shop[5]={k,p:BAGP[k].c,sale:false};return}
+  if(ks.length&&Math.random()<(S.round===1?.6:S.round<=4?.3:.22)){const w=ks.map(k=>BAGP[k].q===1?(S.round<=3?3:1.5):BAGP[k].q===2?1.2:.45);let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t,k=ks[0];for(let n=0;n<ks.length;n++){r-=w[n];if(r<=0){k=ks[n];break}}S.shop[5]={k,p:BAGP[k].c,sale:false};return}
   const it=pick(S.race,S.round+SHOP_B[S.shopLv||1],null,false,S.shopLv||1);S.shop[5]={k:it.k,p:it.c,sale:false}}
 function rollShop(){
   const up=(S.dark||0)>=5?1:0,old=S.shop||[],rb=SHOP_B[S.shopLv||1];PICK_NOPET=old.some(x=>x&&x.lock&&I[x.k]&&I[x.k].pet);S.shop=Array.from({length:5},(_,i)=>{if(old[i]&&old[i].lock)return old[i];const it=pick(S.race,S.round+rb,null,false,S.shopLv||1);if(I[it.k].pet)PICK_NOPET=true;const sale=Math.random()<.14;return{k:it.k,p:Math.max(1,Math.ceil(((sale?Math.ceil(it.c/2):it.c)+up)*((S.shopLv||1)>=7?.85:1))),sale}});PICK_NOPET=false;shopBag(old);
@@ -3465,7 +3465,7 @@ const HELP_UL=()=>`<ul>
         <li><b>Uyumlar:</b> Aynı türden eşyalar (mitik, menzilli, kalkan, zehirli…) çantada birbirini besler. 2 ve 4 eşyada güçlü bonuslar açılır; dükkân kartlarındaki simgeler hangi uyuma katkı yaptığını gösterir.</li>
         <li><b>Boss:</b> Üçüncü boss Kızıl Ejder'i yenen destanı tamamlar.</li>
         <li><b>Seviye & Yetenekler:</b> Her savaş deneyim kazandırır. Seviye atlayınca yetenek kartı seçersin; sınıfın ve kartların seni farklı bir kahramana dönüştürür.</li>
-        <li><b>Çanta ve keseler:</b> Irkının başlangıç çantasıyla başlarsın. Tüccarın son rafında <b>keseler</b> satılır; aldığın kese çantana eklenir. Keseyi boş bir yerinden tutup sürükleyince içindeki eşyalar da gelir. Bazı keseler içindekilere bonus verir (hız, blok, yanma...).</li>
+        <li><b>Çanta ve keseler:</b> Irkının başlangıç çantasıyla başlarsın. Tüccarın son rafında bazen <b>kese</b> çıkar (nadir, kaçırma!); aldığın kese çantana eklenir. Keseyi boş bir yerinden tutup sürükleyince içindeki eşyalar da gelir. Bazı keseler içindekilere bonus verir (hız, blok, yanma...).</li>
         <li><b>Yolculuk olayları:</b> Savaşlar arasında tüccarlar, lanetli sandıklar, zar masaları çıkar. Seçimlerin risklidir.</li>
         <li><b>Ata Mabedi:</b> Sefer bitince ruh taşı kazanırsın; kalıcı güçler ve Karanlık zorluk seviyeleri açarsın.</li>
         ${unl('altar')?`<li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>`:''}
