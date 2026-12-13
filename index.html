@@ -1163,7 +1163,8 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .ar.bb .fs{display:contents}
 .ar.bb .fc{display:contents}
 .ar.bb .mg{z-index:2;align-self:start;margin:0;border:3px solid #3a2414;border-radius:10px;background-color:rgba(70,44,24,.88);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 18px rgba(0,0,0,.5)}
-.ar.bb #fc0 .mg{grid-area:bag0;justify-self:start}.ar.bb #fc1 .mg{grid-area:bag1;justify-self:end}
+.ar.bb #fc0 .mg{grid-area:bag0;justify-self:start}
+.ar.bb #fc1 .mg{background:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),linear-gradient(90deg,rgba(0,0,0,.3) 1px,transparent 1px) 0 0/var(--m) var(--m),linear-gradient(rgba(0,0,0,.3) 1px,transparent 1px) 0 0/var(--m) var(--m),linear-gradient(160deg,#6e4425,#4a2b15)}.ar.bb #fc1 .mg{grid-area:bag1;justify-self:end}
 .ar.bb .pan{z-index:2;align-self:end;width:clamp(170px,19vw,280px);background:linear-gradient(180deg,#e9d6ae,#c9a86e);color:#2a1808;border:2px solid #3a2414;border-radius:6px 6px 12px 12px;padding:0 10px 8px;box-shadow:0 10px 24px rgba(0,0,0,.7)}
 .ar.bb #fc0 .pan{grid-area:pan0}.ar.bb #fc1 .pan{grid-area:pan1}
 .ar.bb .pan .hd{margin:0 -10px 6px;padding:5px 10px;background:linear-gradient(180deg,#a3241c,#6e130e);border-radius:4px 4px 0 0;color:#fff2d8}
@@ -1287,6 +1288,26 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
   .scene .sell{width:74px;min-height:66px;font-size:10px;margin-bottom:4px}.scene .sell .sell-ic{font-size:22px}
   .info-pop{max-height:86vh;width:min(520px,70vw)}
 }
+
+/* ---- Keseler ---- */
+.grid.bagmode,#g-pack:has(.bagp){background:rgba(10,6,3,.28)!important;background-image:radial-gradient(circle,rgba(255,220,170,.12) 1px,transparent 1.5px)!important;background-size:var(--c) var(--c)!important}
+.bagp{position:absolute;z-index:0;border-radius:8px;box-sizing:border-box;cursor:grab;touch-action:none;
+  background:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),linear-gradient(160deg,#7a4e2b,#5a3519 60%,#432612);
+  border:2px solid #24140a;box-shadow:inset 0 0 0 3px rgba(255,214,160,.10),inset 0 0 14px rgba(0,0,0,.55),0 3px 6px rgba(0,0,0,.5);
+  background-size:auto,auto}
+.bagp::before{content:'';position:absolute;inset:4px;border:1.5px dashed rgba(240,200,140,.38);border-radius:5px;pointer-events:none}
+.bagp::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;background-image:linear-gradient(90deg,rgba(0,0,0,.28) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.28) 1px,transparent 1px);background-size:var(--c) var(--c)}
+.bagp.rb{background:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),linear-gradient(160deg,#8a5a30,#6a4020 60%,#4c2c14)}
+.bagp.bfx{border-color:color-mix(in srgb,var(--q) 55%,#24140a)}
+.bagp.sel{outline:2px solid var(--gold);outline-offset:1px}
+.bagp .bgic{position:absolute;right:3px;bottom:2px;font-size:14px;opacity:.9;filter:drop-shadow(0 1px 2px #000);pointer-events:none;z-index:1}
+.bagp.bmove,.it.bmove{z-index:30!important;transition:none;opacity:.92;cursor:grabbing}
+#bghost{position:absolute;z-index:1;border-radius:8px;pointer-events:none;border:2px dashed}
+#bghost.ok{border-color:#7be382;background:rgba(123,227,130,.15)}#bghost.bad{border-color:#e05348;background:rgba(224,83,72,.15)}
+.bag-tip{font-size:13.5px;color:#5a3d1c}
+/* savaşta oyuncu keseleri */
+.mg .bagp{cursor:default;border-width:1.5px}.mg .bagp::after{background-size:var(--m) var(--m)}
+.mg:has(.bagp){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
 /* bilgi baloncuğu */
 .info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
 .info-pop .info{margin:0}
@@ -1957,6 +1978,39 @@ Object.assign(I,{
 });
 I.dragonheart.n='Ejder Yumurtası';I.shamanmask.n='Şaman Tılsımı';I.frostheart.n='Buzul Kolyesi';I.runestone.n='Rün Madalyonu';I.hammer.n='Cüce Gürzü';
 for(const k in I){const b=I[k];b.k=k;b.w=b.w||1;b.h=b.h||1}
+/* ---- Çanta parçaları (keseler): taşınabilir, içindekilere bonus verir ---- */
+const BAGP={
+  bag_human:{n:'Kraliyet Heybesi',r:'human',rb:1,w:5,h:3,q:2,c:0,emo:'🎒',fx:{tag:'shield',block:2},fd:'İçindeki kalkanlar +2 blok verir.'},
+  bag_elf:{n:'Yaprak Heybesi',r:'elf',rb:1,w:5,h:3,q:2,c:0,emo:'🍃',fx:{tag:'ranged',spd:12},fd:'İçindeki menzilli silahlar %12 hızlı.'},
+  bag_dwarf:{n:'Cüce Sandığı',r:'dwarf',rb:1,w:5,h:3,q:2,c:0,emo:'🧰',fx:{tag:'weapon',dmg:1},fd:'İçindeki silahlar +1 hasar vurur.'},
+  bag_orc:{n:'Kanlı Torba',r:'orc',rb:1,w:5,h:3,q:2,c:0,emo:'🩸',fx:{tag:'weapon',dmgp:10},fd:'İçindeki silahlar %10 daha güçlü.'},
+  bag_wolf:{n:'Av Torbası',r:'wolf',rb:1,w:5,h:3,q:2,c:0,emo:'🐺',fx:{tag:'heal',hp:25},fd:'İçindeki yiyecek ve iksirler %25 fazla iyileştirir.'},
+  bag_all:{n:'Sınırsız Çanta',rb:1,w:7,h:5,q:1,c:0,emo:'🎒',fd:'Bugünün kuralı: çanta tamamen açık.'},
+  bag_belt:{n:'Bel Kesesi',w:2,h:1,q:1,c:2,emo:'👝',fd:'Küçük ve ucuz. 2 hücre yer açar.'},
+  bag_pouch:{n:'Deri Kese',w:2,h:2,q:1,c:3,emo:'👝',fd:'4 hücre yer açar.'},
+  bag_long:{n:'Uzun Kese',w:1,h:3,q:1,c:3,emo:'🧺',fd:'3 hücre yer açar. Uzun eşyalar için.'},
+  bag_big:{n:'Büyük Heybe',w:3,h:2,q:2,c:6,emo:'🎒',fd:'6 hücre yer açar.'},
+  bag_quick:{n:'Avcı Kesesi',w:2,h:2,q:2,c:6,emo:'🏹',fx:{tag:'cd',spd:10},fd:'İçindeki eşyalar %10 hızlı çalışır.'},
+  bag_iron:{n:'Zırhlı Kese',w:2,h:2,q:2,c:6,emo:'🛡️',fx:{tag:'block',block:2},fd:'İçindeki kalkan ve zırhlar +2 blok verir.'},
+  bag_heal:{n:'Şifacı Kesesi',w:1,h:2,q:2,c:5,emo:'🌿',fx:{tag:'heal',hp:30},fd:'İçindeki yiyecek ve iksirler %30 fazla iyileştirir.'},
+  bag_fire:{n:'Kor Kesesi',w:2,h:2,q:3,c:8,emo:'🔥',fx:{tag:'weapon',burn:1},fd:'İçindeki silahlar vuruşta +1 yanma bırakır.'},
+  bag_venom:{n:'Zehir Kesesi',w:2,h:2,q:3,c:8,emo:'🧪',fx:{tag:'weapon',poison:1},fd:'İçindeki silahlar vuruşta +1 zehir bırakır.'},
+  bag_swift:{n:'Rüzgâr Heybesi',w:3,h:2,q:3,c:10,emo:'🌪️',fx:{tag:'cd',spd:12},fd:'İçindeki eşyalar %12 hızlı çalışır.'}
+};
+for(const k in BAGP){const g=BAGP[k];I[k]={k,n:g.n,q:g.q,c:g.c,t:['bag'],w:g.w,h:g.h,emo:g.emo,r:g.r,d:g.fd,bagp:g,craft:!!g.rb}}
+const isBagK=k=>!!(I[k]&&I[k].bagp);
+const bagDim=g=>{const d=BAGP[g.key];return g.rot?[d.h,d.w]:[d.w,d.h]};
+function syncBag(){if(!S||!S.bags)return;const a=[];for(const g of S.bags){const[w,h]=bagDim(g);for(let y=g.y;y<g.y+h;y++)for(let x=g.x;x<g.x+w;x++)a.push(x+','+y)}S.bag=a}
+function bagFree(x,y,w,h,exUid){if(x<0||y<0||x+w>PW||y+h>PH)return false;for(const g of S.bags){if(g.uid===exUid)continue;const[gw,gh]=bagDim(g);if(x<g.x+gw&&g.x<x+w&&y<g.y+gh&&g.y<y+h)return false}return true}
+function bagSpot(k){const d=BAGP[k];for(const rot of d.w===d.h?[0]:[0,1]){const w=rot?d.h:d.w,h=rot?d.w:d.h;
+  // önce mevcut keselere bitişik yer ara
+  let best=null;for(let y=0;y+h<=PH;y++)for(let x=0;x+w<=PW;x++)if(bagFree(x,y,w,h)){const tch=S.bags.some(g=>{const[gw,gh]=bagDim(g);return (x<=g.x+gw&&g.x<=x+w&&y<=g.y+gh&&g.y<=y+h)});if(tch)return{x,y,rot};if(!best)best={x,y,rot}}
+  if(best)return best}return null}
+const bagOfItem=o=>{if(!S||!S.bags||o.where!=='pack')return null;const[w,h]=dim(o);for(const g of S.bags){const[gw,gh]=bagDim(g);if(o.x>=g.x&&o.y>=g.y&&o.x+w<=g.x+gw&&o.y+h<=g.y+gh)return g}return null};
+const bagItems=g=>{const[gw,gh]=bagDim(g);return S.items.filter(o=>{if(o.where!=='pack')return false;const[w,h]=dim(o);return o.x<g.x+gw&&g.x<o.x+w&&o.y<g.y+gh&&g.y<o.y+h})};
+function bagFxOk(fx,b,s){if(!fx)return false;switch(fx.tag){case 'cd':return !!s.cd;case 'heal':return !!(b.heal||b.once);case 'block':return !!b.block;case 'shield':return !!b.block&&b.t.includes('shield');case 'weapon':return !!b.dmg;case 'ranged':return !!b.dmg&&b.t.includes('ranged');default:return b.t.includes(fx.tag)}}
+function bagHTML(cs){if(!S||!S.bags)return '';return S.bags.map(g=>{const d=BAGP[g.key],[w,h]=bagDim(g),sl=sel&&sel.t==='bag'&&sel.uid===g.uid;return `<div class="bagp q${d.q} ${d.rb?'rb':''} ${d.fx?'bfx':''} ${sl?'sel':''}" data-bag="${g.uid}" style="left:${g.x*cs}px;top:${g.y*cs}px;width:${w*cs}px;height:${h*cs}px;--q:${Q[d.q].c}" title="${d.n}: ${d.fd}">${d.fx?`<span class="bgic">${d.emo}</span>`:''}</div>`}).join('')}
+
 
 /* ---- Örs Tarifleri: iki farklı eşya yan yana -> yeni eşya ---- */
 const RECIPES=[
@@ -2208,6 +2262,7 @@ function calc(list,race,M){
     }
     if(per){s.dmg+=sc(b.per.dmg,lm)*per;s.src.push(per+' komşu kalkan')}
     for(const[u,l]of UYA)if(u.ap(s,b,l))s.src.push(u.ic+' '+u.n);
+    if(!list.en&&S&&list===S.items&&S.bags){const g=bagOfItem(o),fx=g&&BAGP[g.key].fx;if(fx&&bagFxOk(fx,b,s)){for(const st of['dmg','block','spd','dmgp','hp','burn','poison'])if(fx[st])s[st]+=fx[st];s.src.push(BAGP[g.key].emo+' '+BAGP[g.key].n)}}
     if(R.rspd&&b.t.includes('ranged'))s.spd+=R.rspd;
     if(gspd&&s.cd){s.spd+=gspd;s.src.push('Zaman Kırığı')}
     if(gdmgp&&b.dmg){s.dmgp+=gdmgp;s.src.push('Kan Ayı')}
@@ -2258,7 +2313,7 @@ const SHOP_QM=[null,[1,1,1,1,1,0],[.6,1,1.15,1.25,1.35,0],[.3,.75,1.25,1.6,1.9,0
 let PICK_NOPET=false;
 function pick(race,round,maxc,isBM=false,slv=0){
   const pool=Object.values(I).filter(i=>{
-    if(i.craft||i.fate)return false;
+    if(i.craft||i.fate||i.bagp)return false;
     if(i.pet&&(PICK_NOPET||(slv&&!unl('pet'))))return false;
     if(i.pet&&petCount()>=PET_MAX&&!(S&&S.items.some(o=>o.key===i.k)))return false;
     if(i.pet&&i.pet.ms&&(!S||(S.shopLv||1)<i.pet.ms))return false;
@@ -2294,7 +2349,7 @@ function bestPlace(list,k){
 }
 
 // Erken turlar daha kolay (dereceli hariç); ilk seferlerde biraz daha
-const EZ=r=>(S&&S.mode==='rank')?1:Math.min(1,.5+r*.06)*((META.runs||0)<3?.82:1);
+const EZ=r=>(S&&S.mode==='rank')?1:Math.min(1,.45+r*.06)*((META.runs||0)<3?.82:1);
 function genEnemy(round,boss,elite){
   const race=boss||rnd(Object.keys(RACES)),list=[];list.en=1;let uid=1;
   const li=S&&S.mode==='rank'?leagueOf(rkMeta().p):0,slv=li?Math.min(7,1+li):0;list.li=li;
@@ -2568,7 +2623,7 @@ const META_UP=[
   {id:'life',n:'Ek Can Hakkı',ic:'❤️',d:'Seferlere +1 can hakkıyla başla.',cost:[30,70]},
   {id:'gold',n:'Ata Hazinesi',ic:'💰',d:'Seferlere +3 altınla başla.',cost:[15,30,50]},
   {id:'hp',n:'Kahraman Kanı',ic:'🩸',d:'Azami can +%5.',cost:[20,40,70]},
-  {id:'bag',n:'Geniş Çanta',ic:'🎒',d:'Çantan 2 hücre daha geniş başlar.',cost:[25,55]},
+  {id:'bag',n:'Geniş Çanta',ic:'🎒',d:'Sefere fazladan bir kese ile başlarsın (1: Deri Kese, 2: + Bel Kesesi).',cost:[25,55]},
   {id:'xp',n:'Bilge Ozan',ic:'📖',d:'+%20 deneyim kazan.',cost:[20,45]},
   {id:'reroll',n:'Tüccar Dostu',ic:'⚖️',d:'Her turun ilk dükkân yenilemesi bedava.',cost:[35]},
   {id:'perk',n:'Kader Dokunuşu',ic:'🃏',d:'Seviye atlayınca 3 yerine 4 kart arasından seç.',cost:[60]}
@@ -2603,7 +2658,7 @@ const cellOpen=(x,y)=>{const b=bagSet();return !b||b.has(x+','+y)};
 function rectOpen(list,where,x,y,w,h){if(where!=='pack'||list.en)return true;const b=bagSet();if(!b)return true;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(!b.has(i+','+j))return false;return true}
 const cellCost=()=>S.freeCells>0?0:3+(S.bought||0);
 const canOpen=(x,y)=>!cellOpen(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const a=x+dx,b=y+dy;return a>=0&&b>=0&&a<PW&&b<PH&&cellOpen(a,b)});
-function lockHTML(){const b=bagSet();if(!b)return '';let h='';for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=x+','+y;if(b.has(k))continue;const can=canOpen(x,y),arm=armCell===k,c=cellCost();
+function lockHTML(){if(S&&S.bags)return bagHTML(C);const b=bagSet();if(!b)return '';let h='';for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=x+','+y;if(b.has(k))continue;const can=canOpen(x,y),arm=armCell===k,c=cellCost();
   h+=`<div class="lk ${can?'can':''} ${arm?'arm':''}" data-cell="${k}" style="left:${x*C}px;top:${y*C}px;width:${C}px;height:${C}px">${can?(arm?`<b>Aç<br>${c?c+' altın':'Bedava'}</b>`:'<i>＋</i>'):'<i>🔒</i>'}</div>`}return h}
 
 /* ---- Eşya verme ---- */
@@ -2785,8 +2840,13 @@ const save=()=>{try{ensureQuests();checkQuests()}catch(_){}try{localStorage.setI
 const load=()=>{try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&v.race&&RACES[v.race]&&Array.isArray(v.items))return v}catch(_){}return null};
 function toast(t){const el=$('#toast');if($('#ovl.on')){setTimeout(()=>toast(t),600);return}el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2600)}
 
+
+function shopBag(old){if(!S.bags)return;if(old&&old[5]&&old[5].lock){S.shop[5]=old[5];return}
+  const ks=Object.keys(BAGP).filter(k=>!BAGP[k].rb&&(BAGP[k].q<3||S.round>=5)&&bagSpot(k));
+  if(ks.length&&Math.random()<(S.round<=4?1:.6)){const w=ks.map(k=>BAGP[k].q===1?(S.round<=3?3:1.5):BAGP[k].q===2?2:1);let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t,k=ks[0];for(let n=0;n<ks.length;n++){r-=w[n];if(r<=0){k=ks[n];break}}S.shop[5]={k,p:BAGP[k].c,sale:false};return}
+  const it=pick(S.race,S.round+SHOP_B[S.shopLv||1],null,false,S.shopLv||1);S.shop[5]={k:it.k,p:it.c,sale:false}}
 function rollShop(){
-  const up=(S.dark||0)>=5?1:0,old=S.shop||[],rb=SHOP_B[S.shopLv||1];PICK_NOPET=old.some(x=>x&&x.lock&&I[x.k]&&I[x.k].pet);S.shop=Array.from({length:5},(_,i)=>{if(old[i]&&old[i].lock)return old[i];const it=pick(S.race,S.round+rb,null,false,S.shopLv||1);if(I[it.k].pet)PICK_NOPET=true;const sale=Math.random()<.14;return{k:it.k,p:Math.max(1,Math.ceil(((sale?Math.ceil(it.c/2):it.c)+up)*((S.shopLv||1)>=7?.85:1))),sale}});PICK_NOPET=false;
+  const up=(S.dark||0)>=5?1:0,old=S.shop||[],rb=SHOP_B[S.shopLv||1];PICK_NOPET=old.some(x=>x&&x.lock&&I[x.k]&&I[x.k].pet);S.shop=Array.from({length:5},(_,i)=>{if(old[i]&&old[i].lock)return old[i];const it=pick(S.race,S.round+rb,null,false,S.shopLv||1);if(I[it.k].pet)PICK_NOPET=true;const sale=Math.random()<.14;return{k:it.k,p:Math.max(1,Math.ceil(((sale?Math.ceil(it.c/2):it.c)+up)*((S.shopLv||1)>=7?.85:1))),sale}});PICK_NOPET=false;shopBag(old);
 }
 function shopFood(){if(!S.items.some(o=>I[o.key].pet&&(o.ps||0)<2))return;if(S.shop.some(x=>x&&isFood(x.k)))return;if(Math.random()>.7)return;
   const fr=S.shop.map((x,i)=>i).filter(i=>!S.shop[i].lock);if(!fr.length)return;const i=rnd(fr),w=RW(S.round+SHOP_B[S.shopLv||1]);
@@ -2799,7 +2859,8 @@ function rollBM(){
 }
 function newRun(race){
   const d=META.dark||0,ml=5+(META.up.life||0)-(d>=3?1:0);
-  S={race,cls:pickC[race]||CLASSES[race][0].id,round:1,act:1,stage:1,lvl:1,xp:0,perks:[],q:[],dark:d,gold:12+3*(META.up.gold||0),lives:ml,maxLives:ml,wins:0,bossKills:0,uid:1,items:[],shop:[],bm:[],bmFresh:false,bmUnlocked:false,hist:[],bag:BAG0(),freeCells:0,bought:0,freeRR:!!META.up.reroll,map:genMap(),pos:null,pick:null,trail:[]};armCell=null;
+  S={race,cls:pickC[race]||CLASSES[race][0].id,round:1,act:1,stage:1,lvl:1,xp:0,perks:[],q:[],dark:d,gold:12+3*(META.up.gold||0),lives:ml,maxLives:ml,wins:0,bossKills:0,uid:1,items:[],shop:[],bm:[],bmFresh:false,bmUnlocked:false,hist:[],bag:[],bags:[],freeCells:0,bought:0,freeRR:!!META.up.reroll,map:genMap(),pos:null,pick:null,trail:[]};armCell=null;
+  S.bags=[{uid:S.uid++,key:BAGP['bag_'+race]?'bag_'+race:'bag_pouch',x:0,y:0,rot:0}];if(META.up.bag)S.bags.push({uid:S.uid++,key:'bag_pouch',x:5,y:0,rot:0});if(META.up.bag>=2)S.bags.push({uid:S.uid++,key:'bag_belt',x:5,y:2,rot:0});syncBag();
   for(const k of RACES[race].start){const p=findSpot(S.items,'pack',k);if(p)S.items.push({uid:S.uid++,key:k,lv:1,...p,where:'pack'})}
   rollShop();rollBM();shopTab='shop';sel=null;save();SFX.play('coin');renderCamp();
 }
@@ -3049,7 +3110,7 @@ function dailyHTML(){const D=dailyInfo(),R=DRULES[D.rule],m=dMeta(),sv=load(),li
 function newDaily(){const D=dailyInfo(),m=dMeta();if(m.d===D.d){toast(m.done?'Bugünün seferini zaten tamamladın.':'Bugünkü denemen zaten başladı.');return}
   const old=pickC[D.race];pickC[D.race]=D.cls;const dk=META.dark;META.dark=0;newRun(D.race);META.dark=dk;pickC[D.race]=old;
   S.mode='daily';S.day=D.d;S.rule=D.rule;S.cls=D.cls;S.dark=0;S.map=genMap();S.pos=null;S.pick=null;S.trail=[];
-  if(DRULES[D.rule].bag){S.bag=[];for(let y=0;y<PH;y++)for(let x=0;x<PW;x++)S.bag.push(x+','+y)}
+  if(DRULES[D.rule].bag){S.bags=[{uid:S.uid++,key:'bag_all',x:0,y:0,rot:0}];syncBag()}
   META.daily={d:D.d,done:false,s:0,best:m.best||0};saveMeta();rollShop();save();renderCamp();toast(`📅 ${DRULES[D.rule].ic} ${DRULES[D.rule].n}: ${DRULES[D.rule].d}`)}
 
 const RUNES={
@@ -3404,7 +3465,7 @@ const HELP_UL=()=>`<ul>
         <li><b>Uyumlar:</b> Aynı türden eşyalar (mitik, menzilli, kalkan, zehirli…) çantada birbirini besler. 2 ve 4 eşyada güçlü bonuslar açılır; dükkân kartlarındaki simgeler hangi uyuma katkı yaptığını gösterir.</li>
         <li><b>Boss:</b> Üçüncü boss Kızıl Ejder'i yenen destanı tamamlar.</li>
         <li><b>Seviye & Yetenekler:</b> Her savaş deneyim kazandırır. Seviye atlayınca yetenek kartı seçersin; sınıfın ve kartların seni farklı bir kahramana dönüştürür.</li>
-        <li><b>Çanta:</b> Çantan küçük başlar. ＋ işaretli kilitli hücreye iki kez dokunarak altınla genişlet.</li>
+        <li><b>Çanta ve keseler:</b> Irkının başlangıç çantasıyla başlarsın. Tüccarın son rafında <b>keseler</b> satılır; aldığın kese çantana eklenir. Keseyi boş bir yerinden tutup sürükleyince içindeki eşyalar da gelir. Bazı keseler içindekilere bonus verir (hız, blok, yanma...).</li>
         <li><b>Yolculuk olayları:</b> Savaşlar arasında tüccarlar, lanetli sandıklar, zar masaları çıkar. Seçimlerin risklidir.</li>
         <li><b>Ata Mabedi:</b> Sefer bitince ruh taşı kazanırsın; kalıcı güçler ve Karanlık zorluk seviyeleri açarsın.</li>
         ${unl('altar')?`<li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>`:''}
@@ -3447,7 +3508,7 @@ function renderCamp(){
     <section class="bag">${rivetsHTML}
       <div class="lbl"><b>🎒 Sefer Çantası</b><small>savaşa giren eşyalar</small></div>
       <div class="grid" id="g-pack" style="width:${PW*C}px;height:${PH*C}px">${lockHTML()}${items('pack')}${linksSVG()}</div>
-      ${S.round<=3?`<div class="bag-hint">Sürükle: Taşı · Üstüne Bırak: Birleştir / Yer Değiştir · R veya Sağ Tık: Döndür${bagSet()?` · <b>＋</b> işaretli kilitli hücreye iki kez dokunarak çantanı genişlet (${cellCost()?cellCost()+' altın':'bedava'})`:''}</div>`:''}
+      ${S.round<=3?`<div class="bag-hint">Eşyayı sürükle: taşı · Aynısının üstüne bırak: birleştir · R / sağ tık: döndür · <b>Keseyi boş yerinden tutup sürükle</b>: içindekilerle birlikte taşınır. Yeni keseler tüccarda.</div>`:''}
     </section>
     <section class="hero">
       <div class="hero-fig" style="--rc:${R.col}">${heroFig()}</div>
@@ -3494,7 +3555,7 @@ function renderCamp(){
       }).join('')}</div>
       <div class="merchant"><div class="sell" id="sell"><span class="sell-ic">💰</span><span>Satmak için<br>buraya sürükle</span></div><div class="m-say">${merchSay(isBM)}</div>${merchFig(isBM)}</div>
     </section>
-  </main>${sel?`<div class="info-pop" role="dialog"><button class="ip-x" data-act="desel" aria-label="Kapat">✕</button>${infoHTML(st)}</div>`:''}${MAPO&&S.map&&S.stage<STAGES&&S.mode!=='rank'?`<div class="map-ov"><div class="map-in"><div class="map-hd"><b>Yol Haritası</b><button class="btn alt" data-act="mapx">✕</button></div>${mapHTML()}<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button></div></div>`:''}`;
+  </main>${sel?`<div class="info-pop" role="dialog"><button class="ip-x" data-act="desel" aria-label="Kapat">✕</button>${sel.t==='bag'?(S.bags.find(g=>g.uid===sel.uid)?bagInfoHTML(S.bags.find(g=>g.uid===sel.uid)):''):infoHTML(st)}</div>`:''}${MAPO&&S.map&&S.stage<STAGES&&S.mode!=='rank'?`<div class="map-ov"><div class="map-in"><div class="map-hd"><b>Yol Haritası</b><button class="btn alt" data-act="mapx">✕</button></div>${mapHTML()}<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button></div></div>`:''}`;
 
 }
 
@@ -3649,6 +3710,7 @@ function cleanupDrag(){
 
 app.addEventListener('pointerdown',e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(!drag&&!bdrag&&S&&S.bags){const be=e.target.closest('.bagp');if(be&&!e.target.closest('.it')){e.preventDefault();bagDown(e,be);return}}
   const el=e.target.closest('.it');if(!el||drag)return;
   e.preventDefault();
   const uid=+el.dataset.uid,o=S.items.find(x=>x.uid===uid);if(!o)return;
@@ -3700,7 +3762,40 @@ window.addEventListener('pointerup',e=>{
   const du=d.uid;cleanupDrag();renderCamp();popItem(du);
 });
 
-window.addEventListener('pointercancel',()=>{if(drag){cleanupDrag();renderCamp()}});
+
+/* ---- Kese sürükleme: kese taşınınca içindeki eşyalar da gelir ---- */
+let bdrag=null;
+function bagDown(e,be){const g=S.bags.find(x=>x.uid===+be.dataset.bag);if(!g)return;const gr=$('#g-pack').getBoundingClientRect();
+  const inside=S.items.filter(o=>{if(o.where!=='pack')return false;const[w,h]=dim(o),[gw,gh]=bagDim(g);return o.x>=g.x&&o.y>=g.y&&o.x+w<=g.x+gw&&o.y+h<=g.y+gh});
+  bdrag={g,be,id:e.pointerId,sx:e.clientX,sy:e.clientY,moving:false,gr,inside,els:[be,...inside.map(o=>document.querySelector(`#g-pack [data-uid="${o.uid}"]`)).filter(Boolean)]}}
+function bagTarget(d=bdrag){dx=Math.round((d.lx-d.sx)/C),dy=Math.round((d.ly-d.sy)/C),[w,h]=bagDim(d.g);return{x:d.g.x+dx,y:d.g.y+dy,ok:bagFree(d.g.x+dx,d.g.y+dy,w,h,d.g.uid)}}
+window.addEventListener('pointermove',e=>{const d=bdrag;if(!d||e.pointerId!==d.id)return;d.lx=e.clientX;d.ly=e.clientY;
+  if(!d.moving){if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<6)return;d.moving=true;d.els.forEach(x=>x.classList.add('bmove'));SFX.play('pickup')}
+  const tx=e.clientX-d.sx,ty=e.clientY-d.sy;d.els.forEach(x=>x.style.transform=`translate(${tx}px,${ty}px)`);
+  const t=bagTarget();let gh=$('#bghost');if(!gh){gh=document.createElement('div');gh.id='bghost';$('#g-pack').appendChild(gh)}const[w,h]=bagDim(d.g);
+  Object.assign(gh.style,{left:t.x*C+'px',top:t.y*C+'px',width:w*C+'px',height:h*C+'px'});gh.className=t.ok?'ok':'bad';
+  const sl=$('#sell');if(sl){const r=sl.getBoundingClientRect();sl.classList.toggle('hot',e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom)}});
+window.addEventListener('pointerup',e=>{const d=bdrag;if(!d||e.pointerId!==d.id)return;bdrag=null;
+  if(!d.moving){const now=performance.now();if(lastTap.uid===-100-d.g.uid&&now-lastTap.t<340){lastTap={uid:-1,t:0};rotateBag(d.g)}else{lastTap={uid:-100-d.g.uid,t:now};sel={t:'bag',uid:d.g.uid};renderCamp()}return}
+  const sl=$('#sell');if(sl){const r=sl.getBoundingClientRect();if(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom){sellBag(d.g);return}}
+  const t=bagTarget(d);
+  if(t.ok&&(t.x!==d.g.x||t.y!==d.g.y)){snap('Kese taşıma');const dx=t.x-d.g.x,dy=t.y-d.g.y,[gw,gh]=bagDim(d.g);
+    // kesenin üstüne taşan (yarısı dışarıda) eşyalar sandığa iner
+    const strad=bagItems(d.g).filter(o=>!d.inside.includes(o));
+    for(const o of strad){const q=findSpot(S.items,'box',o.key,o);if(!q){doUndo();toast('Kesenin kenarına taşan eşya var ve sandıkta yer yok.');return}Object.assign(o,q,{where:'box'})}
+    d.g.x=t.x;d.g.y=t.y;for(const o of d.inside){o.x+=dx;o.y+=dy}syncBag();save();SFX.play('drop');if(strad.length)toast('Kenara taşan eşya sandığa kondu')}
+  else if(!t.ok){SFX.play('error');toast('Kese oraya sığmıyor')}
+  renderCamp()});
+function rotateBag(g){const d=BAGP[g.key];if(d.w===d.h)return;if(bagItems(g).length){SFX.play('error');toast('Döndürmek için önce keseyi boşalt');return}
+  const nr=g.rot?0:1,w=nr?d.h:d.w,h=nr?d.w:d.h;if(!bagFree(g.x,g.y,w,h,g.uid)){SFX.play('error');toast('Döndürmek için yer yok');return}
+  snap('Kese döndürme');g.rot=nr;syncBag();save();SFX.play('rotate');renderCamp()}
+function sellBag(g){const d=BAGP[g.key];if(d.rb){SFX.play('error');toast('Başlangıç çantası satılamaz');renderCamp();return}
+  if(bagItems(g).length){SFX.play('error');toast('Önce kesenin içini boşalt');renderCamp();return}
+  snap('Kese satışı');const v=Math.max(1,Math.floor(d.c/2));S.gold+=v;S.bags=S.bags.filter(x=>x!==g);syncBag();sel=null;save();SFX.play('coin');renderCamp();toast(`${d.n} satıldı: +${v} altın`)}
+function bagInfoHTML(g){const d=BAGP[g.key],[w,h]=bagDim(g),n=bagItems(g).length;return `<div class="info"><div class="ihd"><div class="ipic" style="font-size:40px">${d.emo}</div><div><h3>${d.n}</h3><small>${w}×${h} kese · ${Q[d.q].n||''}</small></div></div>
+  <p>${d.fd}</p><p class="bag-tip">Keseyi boş bir yerinden tutup sürükle: <b>içindeki eşyalar da onunla gelir</b>.${d.w!==d.h?' Boşken iki kez dokunursan döner.':''}</p>
+  ${d.rb?'<p class="bag-tip">Irkının başlangıç çantası; satılamaz.</p>':`<div class="acts"><button class="btn alt" data-act="bagsell" ${n?'disabled':''}>Sat — ${Math.max(1,Math.floor(d.c/2))} altın${n?' (önce boşalt)':''}</button></div>`}</div>`}
+window.addEventListener('pointercancel',()=>{if(drag){cleanupDrag();renderCamp()}if(bdrag){bdrag=null;renderCamp()}});
 window.addEventListener('contextmenu',e=>{if(drag&&drag.moving){e.preventDefault();rotateDuringDrag()}});
 window.addEventListener('keydown',e=>{
   if(!S&&$('.hs')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){const ks=Object.keys(RACES),i=ks.indexOf(pickR);pickR=ks[(i+(e.key==='ArrowRight'?1:ks.length-1))%ks.length];renderStart();return}
@@ -3782,6 +3877,8 @@ app.addEventListener('click',e=>{
       const target=findLv1(sh.k);if(!target)return;
       S.gold-=sh.p;list[sel.i]=null;performMerge(target,null);sel=null;renderCamp();return;
     }
+    if(isBagK(sh.k)){const q=bagSpot(sh.k);if(!q){SFX.play('error');toast('Çantanın yanında bu kese için yer yok.');return}
+      S.bags.push({uid:S.uid++,key:sh.k,...q});syncBag();S.gold-=sh.p;list[sel.i]=null;sel=null;save();SFX.play('coin');renderCamp();toast(`🎒 ${I[sh.k].n} çantana eklendi`);return}
     const p=findSpot(S.items,'pack',sh.k);const where=p?'pack':'box';const q=p||findSpot(S.items,'box',sh.k);
     if(!q){SFX.play('error');toast('Çantada da sandıkta da yer yok. Önce bir şey sat.');return}
     const cardEl=document.querySelector(`[data-${isBM?'bm':'shop'}="${sel.i}"] .pic`),from=cardEl&&cardEl.getBoundingClientRect();
@@ -3805,6 +3902,7 @@ app.addEventListener('click',e=>{
   else if(act==='mapo'){MAPO=true;renderCamp()}
   else if(act==='mapx'){MAPO=false;renderCamp()}
   else if(act==='desel'){sel=null;renderCamp()}
+  else if(act==='bagsell'){const g=sel&&sel.t==='bag'&&S.bags.find(x=>x.uid===sel.uid);if(g)sellBag(g)}
   else if(act==='help'){const el=ovl();el.innerHTML=`<div class="book"><div class="book-hd"><h2>Nasıl oynanır?</h2><button class="btn alt" data-close>Kapat</button></div><div class="help-ul">${HELP_UL()}</div></div>`;el.classList.add('on');el.scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('ovl-open')}
   else if(act==='altar')showAltar();
   else if(act==='fight'){MAPO=false;goNode()}
@@ -4020,7 +4118,7 @@ function fcHTML(si,m){
     <div class="bar"><i></i><b></b></div>
     <div class="ebar" id="eb${si}"><i></i><b></b></div>
     <div class="bd"><span class="bk"></span><span class="ps"></span><span class="br"></span><span class="frz"></span><span class="th"></span><span class="st"></span><span class="rg"></span><span class="bf"></span></div></div>
-    <div class="mg" style="width:${PW*m}px;height:${PH*m}px">${f.items.map(o=>{const b=I[o.key],[w,h]=dim(o),lv=o.lv||1;return `<div class="mi q${b.q} lv${lv} ${tyOf(b)}" data-i="${o.idx}" style="left:${o.x*m}px;top:${o.y*m}px;width:${w*m}px;height:${h*m}px;--q:${Q[b.q].c};--qg:${Q[b.q].g}" title="${b.n} ${lvTxt(lv)}"><div class="fr"></div>${o.s&&o.s.cd?'<i class="cdf"></i>':''}${lv>1?`<span class="lv-badge lv-${lv}">${lvTxt(lv)}</span>`:''}<div class="ico" style="width:${b.w*m}px;height:${b.h*m}px;transform:translate(-50%,-50%) rotate(${o.rot?90:0}deg)">${oicon(o,1)}</div></div>`}).join('')}</div>
+    <div class="mg" style="width:${PW*m}px;height:${PH*m}px">${si===0&&S&&S.bags&&!B.fast?bagHTML(m).replace(/data-bag="\d+"/g,''):''}${f.items.map(o=>{const b=I[o.key],[w,h]=dim(o),lv=o.lv||1;return `<div class="mi q${b.q} lv${lv} ${tyOf(b)}" data-i="${o.idx}" style="left:${o.x*m}px;top:${o.y*m}px;width:${w*m}px;height:${h*m}px;--q:${Q[b.q].c};--qg:${Q[b.q].g}" title="${b.n} ${lvTxt(lv)}"><div class="fr"></div>${o.s&&o.s.cd?'<i class="cdf"></i>':''}${lv>1?`<span class="lv-badge lv-${lv}">${lvTxt(lv)}</span>`:''}<div class="ico" style="width:${b.w*m}px;height:${b.h*m}px;transform:translate(-50%,-50%) rotate(${o.rot?90:0}deg)">${oicon(o,1)}</div></div>`}).join('')}</div>
   </div>`;
 }
 
