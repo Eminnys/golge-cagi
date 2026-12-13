@@ -1345,6 +1345,16 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .scene .sell .sell-img{width:100%;height:auto;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));pointer-events:none;transition:transform .15s}
 .scene .sell span{font-weight:800;color:#ffe39a;text-shadow:0 1px 3px #000;margin-top:-6px}
 .scene .sell.hot .sell-img{transform:scale(1.12) rotate(-3deg);filter:drop-shadow(0 0 14px rgba(255,210,90,.9))}
+
+/* ---- Irk çantası çizimleri ---- */
+.bagp.bk-bag_human{background:url(assets/props/rbag_human.webp) center/100% 100% no-repeat!important;border:none!important;box-shadow:0 6px 12px rgba(0,0,0,.55)!important}
+.bagp.bk-bag_elf{background:url(assets/props/rbag_elf.webp) center/100% 100% no-repeat!important;border:none!important;box-shadow:0 6px 12px rgba(0,0,0,.55)!important}
+.bagp.bk-bag_dwarf{background:url(assets/props/rbag_dwarf.webp) center/100% 100% no-repeat!important;border:none!important;box-shadow:0 6px 12px rgba(0,0,0,.55)!important}
+.bagp.bk-bag_orc{background:url(assets/props/rbag_orc.webp) center/100% 100% no-repeat!important;border:none!important;box-shadow:0 6px 12px rgba(0,0,0,.55)!important}
+.bagp.bk-bag_wolf{background:url(assets/props/rbag_wolf.webp) center/100% 100% no-repeat!important;border:none!important;box-shadow:0 6px 12px rgba(0,0,0,.55)!important}
+.bagp[class*='bk-bag_human'],.bagp[class*='bk-bag_elf'],.bagp[class*='bk-bag_dwarf'],.bagp[class*='bk-bag_orc'],.bagp[class*='bk-bag_wolf']{border-radius:12px}
+.bagp[class*='bk-bag_human']::before,.bagp[class*='bk-bag_elf']::before,.bagp[class*='bk-bag_dwarf']::before,.bagp[class*='bk-bag_orc']::before,.bagp[class*='bk-bag_wolf']::before{display:none}
+.bagp[class*='bk-bag_human']::after,.bagp[class*='bk-bag_elf']::after,.bagp[class*='bk-bag_dwarf']::after,.bagp[class*='bk-bag_orc']::after,.bagp[class*='bk-bag_wolf']::after{background-image:linear-gradient(90deg,rgba(255,240,210,.13) 1px,transparent 1px),linear-gradient(rgba(255,240,210,.13) 1px,transparent 1px)!important;inset:0}
 /* bilgi baloncuğu */
 .info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
 .info-pop .info{margin:0}
@@ -2017,11 +2027,11 @@ I.dragonheart.n='Ejder Yumurtası';I.shamanmask.n='Şaman Tılsımı';I.frosthea
 for(const k in I){const b=I[k];b.k=k;b.w=b.w||1;b.h=b.h||1}
 /* ---- Çanta parçaları (keseler): taşınabilir, içindekilere bonus verir ---- */
 const BAGP={
-  bag_human:{n:'Kraliyet Heybesi',r:'human',rb:1,w:5,h:4,q:2,c:0,emo:'🎒',fx:{tag:'shield',block:2},fd:'İçindeki kalkanlar +2 blok verir.'},
-  bag_elf:{n:'Yaprak Heybesi',r:'elf',rb:1,w:5,h:4,q:2,c:0,emo:'🍃',fx:{tag:'ranged',spd:12},fd:'İçindeki menzilli silahlar %12 hızlı.'},
-  bag_dwarf:{n:'Cüce Sandığı',r:'dwarf',rb:1,w:5,h:4,q:2,c:0,emo:'🧰',fx:{tag:'weapon',dmg:1},fd:'İçindeki silahlar +1 hasar vurur.'},
-  bag_orc:{n:'Kanlı Torba',r:'orc',rb:1,w:5,h:4,q:2,c:0,emo:'🩸',fx:{tag:'weapon',dmgp:10},fd:'İçindeki silahlar %10 daha güçlü.'},
-  bag_wolf:{n:'Av Torbası',r:'wolf',rb:1,w:5,h:4,q:2,c:0,emo:'🐺',fx:{tag:'heal',hp:25},fd:'İçindeki yiyecek ve iksirler %25 fazla iyileştirir.'},
+  bag_human:{n:'Kraliyet Heybesi',r:'human',rb:1,w:6,h:4,q:2,c:0,emo:'🎒',fx:{tag:'shield',block:2},fd:'İçindeki kalkanlar +2 blok verir.'},
+  bag_elf:{n:'Yaprak Heybesi',r:'elf',rb:1,w:6,h:4,q:2,c:0,emo:'🍃',fx:{tag:'ranged',spd:12},fd:'İçindeki menzilli silahlar %12 hızlı.'},
+  bag_dwarf:{n:'Cüce Sandığı',r:'dwarf',rb:1,w:6,h:4,q:2,c:0,emo:'🧰',fx:{tag:'weapon',dmg:1},fd:'İçindeki silahlar +1 hasar vurur.'},
+  bag_orc:{n:'Kanlı Torba',r:'orc',rb:1,w:6,h:4,q:2,c:0,emo:'🩸',fx:{tag:'weapon',dmgp:10},fd:'İçindeki silahlar %10 daha güçlü.'},
+  bag_wolf:{n:'Av Torbası',r:'wolf',rb:1,w:6,h:4,q:2,c:0,emo:'🐺',fx:{tag:'heal',hp:25},fd:'İçindeki yiyecek ve iksirler %25 fazla iyileştirir.'},
   bag_all:{n:'Sınırsız Çanta',rb:1,w:7,h:5,q:1,c:0,emo:'🎒',fd:'Bugünün kuralı: çanta tamamen açık.'},
   bag_belt:{n:'Bel Kesesi',w:2,h:1,q:1,c:2,emo:'👝',fd:'Küçük ve ucuz. 2 hücre yer açar.'},
   bag_pouch:{n:'Deri Kese',w:2,h:2,q:1,c:3,emo:'👝',fd:'4 hücre yer açar.'},
@@ -2046,7 +2056,7 @@ function bagSpot(k,bags=S.bags){const d=BAGP[k];let best=null;for(const rot of d
 const bagOfItem=(o,bags=S&&S.bags)=>{if(!bags||o.where!=='pack')return null;const[w,h]=dim(o);for(const g of bags){const[gw,gh]=bagDim(g);if(o.x>=g.x&&o.y>=g.y&&o.x+w<=g.x+gw&&o.y+h<=g.y+gh)return g}return null};
 const bagItems=g=>{const[gw,gh]=bagDim(g);return S.items.filter(o=>{if(o.where!=='pack')return false;const[w,h]=dim(o);return o.x<g.x+gw&&g.x<o.x+w&&o.y<g.y+gh&&g.y<o.y+h})};
 function bagFxOk(fx,b,s){if(!fx)return false;switch(fx.tag){case 'cd':return !!s.cd;case 'heal':return !!(b.heal||b.once);case 'block':return !!b.block;case 'shield':return !!b.block&&b.t.includes('shield');case 'weapon':return !!b.dmg;case 'ranged':return !!b.dmg&&b.t.includes('ranged');default:return b.t.includes(fx.tag)}}
-function bagHTML(cs,bags=S&&S.bags){if(!bags)return '';return bags.map(g=>{const d=BAGP[g.key],[w,h]=bagDim(g),sl=sel&&sel.t==='bag'&&sel.uid===g.uid;return `<div class="bagp q${d.q} ${d.rb?'rb':''} ${d.fx?'bfx':''} ${sl?'sel':''}" data-bag="${g.uid}" style="left:${g.x*cs}px;top:${g.y*cs}px;width:${w*cs}px;height:${h*cs}px;--q:${Q[d.q].c}" title="${d.n}: ${d.fd}">${d.fx?`<span class="bgic">${d.emo}</span>`:''}</div>`}).join('')}
+function bagHTML(cs,bags=S&&S.bags){if(!bags)return '';return bags.map(g=>{const d=BAGP[g.key],[w,h]=bagDim(g),sl=sel&&sel.t==='bag'&&sel.uid===g.uid;return `<div class="bagp bk-${g.key} q${d.q} ${d.rb?'rb':''} ${d.fx?'bfx':''} ${sl?'sel':''}" data-bag="${g.uid}" style="left:${g.x*cs}px;top:${g.y*cs}px;width:${w*cs}px;height:${h*cs}px;--q:${Q[d.q].c}" title="${d.n}: ${d.fd}">${d.fx?`<span class="bgic">${d.emo}</span>`:''}</div>`}).join('')}
 
 
 /* ---- Örs Tarifleri: iki farklı eşya yan yana -> yeni eşya ---- */
