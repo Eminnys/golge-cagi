@@ -1355,6 +1355,30 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .bagp[class*='bk-bag_human'],.bagp[class*='bk-bag_elf'],.bagp[class*='bk-bag_dwarf'],.bagp[class*='bk-bag_orc'],.bagp[class*='bk-bag_wolf']{border-radius:12px}
 .bagp[class*='bk-bag_human']::before,.bagp[class*='bk-bag_elf']::before,.bagp[class*='bk-bag_dwarf']::before,.bagp[class*='bk-bag_orc']::before,.bagp[class*='bk-bag_wolf']::before{display:none}
 .bagp[class*='bk-bag_human']::after,.bagp[class*='bk-bag_elf']::after,.bagp[class*='bk-bag_dwarf']::after,.bagp[class*='bk-bag_orc']::after,.bagp[class*='bk-bag_wolf']::after{background-image:linear-gradient(90deg,rgba(255,240,210,.13) 1px,transparent 1px),linear-gradient(rgba(255,240,210,.13) 1px,transparent 1px)!important;inset:0}
+
+/* ---- 24 kare duruş animasyonu (insan) ---- */
+.idl{position:absolute;inset:0;background-size:600% 400%;background-repeat:no-repeat;animation:idl24 1.7s step-end infinite}
+@keyframes idl24{0.000%{background-position:0% 0.000%}4.167%{background-position:20% 0.000%}8.333%{background-position:40% 0.000%}12.500%{background-position:60% 0.000%}16.667%{background-position:80% 0.000%}20.833%{background-position:100% 0.000%}25.000%{background-position:0% 33.333%}29.167%{background-position:20% 33.333%}33.333%{background-position:40% 33.333%}37.500%{background-position:60% 33.333%}41.667%{background-position:80% 33.333%}45.833%{background-position:100% 33.333%}50.000%{background-position:0% 66.667%}54.167%{background-position:20% 66.667%}58.333%{background-position:40% 66.667%}62.500%{background-position:60% 66.667%}66.667%{background-position:80% 66.667%}70.833%{background-position:100% 66.667%}75.000%{background-position:0% 100.000%}79.167%{background-position:20% 100.000%}83.333%{background-position:40% 100.000%}87.500%{background-position:60% 100.000%}91.667%{background-position:80% 100.000%}95.833%{background-position:100% 100.000%}100%{background-position:0% 0%}}
+.ch.c1 .idl{animation-delay:-.85s}
+.hero-fig .idl{inset:0 10%}
+.ar.bb .ch.spr-ch:has(.idl){height:34%;bottom:10%}
+@media (orientation:portrait){.ar.bb .ch.spr-ch:has(.idl){height:17%;bottom:24%}}
+.ghost-drop{position:absolute;pointer-events:none;z-index:4;border-left:2px dashed rgba(123,227,130,.55);border-right:2px dashed rgba(123,227,130,.55);background:linear-gradient(rgba(123,227,130,0),rgba(123,227,130,.12));box-sizing:border-box}
+
+/* ---- Tüccar keseleri çizimleri ---- */
+.bagp.bk-bag_swift{background:url(assets/props/bag_swift.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_venom{background:url(assets/props/bag_venom.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_fire{background:url(assets/props/bag_fire.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_heal{background:url(assets/props/bag_heal.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_iron{background:url(assets/props/bag_iron.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_quick{background:url(assets/props/bag_quick.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_big{background:url(assets/props/bag_big.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_long{background:url(assets/props/bag_long.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_pouch{background:url(assets/props/bag_pouch.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_belt{background:url(assets/props/bag_belt.webp) center/100% 100% no-repeat!important}
+.bagp.bk-bag_swift,.bagp.bk-bag_venom,.bagp.bk-bag_fire,.bagp.bk-bag_heal,.bagp.bk-bag_iron,.bagp.bk-bag_quick,.bagp.bk-bag_big,.bagp.bk-bag_long,.bagp.bk-bag_pouch,.bagp.bk-bag_belt{border:none!important;box-shadow:0 5px 10px rgba(0,0,0,.5)!important;border-radius:14px}
+.bagp.bk-bag_swift::before,.bagp.bk-bag_venom::before,.bagp.bk-bag_fire::before,.bagp.bk-bag_heal::before,.bagp.bk-bag_iron::before,.bagp.bk-bag_quick::before,.bagp.bk-bag_big::before,.bagp.bk-bag_long::before,.bagp.bk-bag_pouch::before,.bagp.bk-bag_belt::before{display:none}
+.bagp.bk-bag_swift::after,.bagp.bk-bag_venom::after,.bagp.bk-bag_fire::after,.bagp.bk-bag_heal::after,.bagp.bk-bag_iron::after,.bagp.bk-bag_quick::after,.bagp.bk-bag_big::after,.bagp.bk-bag_long::after,.bagp.bk-bag_pouch::after,.bagp.bk-bag_belt::after{inset:0!important;background-image:linear-gradient(90deg,rgba(255,240,210,.12) 1px,transparent 1px),linear-gradient(rgba(255,240,210,.12) 1px,transparent 1px)!important}
 /* bilgi baloncuğu */
 .info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
 .info-pop .info{margin:0}
@@ -2044,7 +2068,7 @@ const BAGP={
   bag_venom:{n:'Zehir Kesesi',w:2,h:2,q:3,c:8,emo:'🧪',fx:{tag:'weapon',poison:1},fd:'İçindeki silahlar vuruşta +1 zehir bırakır.'},
   bag_swift:{n:'Rüzgâr Heybesi',w:3,h:2,q:3,c:10,emo:'🌪️',fx:{tag:'cd',spd:12},fd:'İçindeki eşyalar %12 hızlı çalışır.'}
 };
-for(const k in BAGP){const g=BAGP[k];if(!g.rb)ART.items[k]='assets/props/bag_icon.webp';I[k]={k,n:g.n,q:g.q,c:g.c,t:['bag'],w:g.w,h:g.h,emo:g.emo,r:g.r,d:g.fd,bagp:g,craft:!!g.rb}}
+for(const k in BAGP){const g=BAGP[k];if(!g.rb&&k!=='bag_all')ART.items[k]=`assets/props/${k}.webp`;I[k]={k,n:g.n,q:g.q,c:g.c,t:['bag'],w:g.w,h:g.h,emo:g.emo,r:g.r,d:g.fd,bagp:g,craft:!!g.rb}}
 const isBagK=k=>!!(I[k]&&I[k].bagp);
 const bagDim=g=>{const d=BAGP[g.key];return g.rot?[d.h,d.w]:[d.w,d.h]};
 function syncBag(){if(!S||!S.bags)return;const a=[];for(const g of S.bags){const[w,h]=bagDim(g);for(let y=g.y;y<g.y+h;y++)for(let x=g.x;x<g.x+w;x++)a.push(x+','+y)}S.bag=a}
@@ -3523,7 +3547,7 @@ const HELP_UL=()=>`<ul>
         ${unl('altar')?`<li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>`:''}
         <li><b>Özel Yetenek:</b> Savaşta enerji %100 olunca <b>Boşluk</b> tuşuna bas veya <b>Oto-Yetenek</b>'i aç!</li>
       </ul>`;
-function heroFig(){const r=S.race;if(SPR[r]&&!ART.chars[r])return `<div class="hfs" style="background-image:url(${small(SPR[r].src)})"></div>`;return charSVG(r)}
+function heroFig(){const r=S.race;if(IDL24[r])return `<div class="idl" style="background-image:url(${IDL24[r].src})"></div>`;if(SPR[r]&&!ART.chars[r])return `<div class="hfs" style="background-image:url(${small(SPR[r].src)})"></div>`;return charSVG(r)}
 const MSAY=['Hoş geldin yolcu! Bir göz at.','Taze mallar, uygun fiyat!','Yeşil parlayan eşya tarifine uyar.','Aynısından ikinci al, birleştir!','Paran yetmiyorsa yenile, belki şans döner.'];
 function merchSay(bm){if(bm)return 'Pssst… bu mallar gölgelerden geldi.';if(S.round===1)return MSAY[0];return MSAY[(S.round+(S.shopLv||1))%MSAY.length]}
 function merchFig(bm){const u=ART.npc&&ART.npc[bm?'smuggler':'merchant'];return u?`<img class="m-img" src="${u}" alt="Tüccar">`:`<div class="m-ph">${bm?'🕵️':'🧔'}</div>`}
@@ -3662,7 +3686,7 @@ function checkPlacement(o,t,rot){
 }
 
 function updateGhost(clientX,clientY){
-  document.querySelectorAll('.ghost').forEach(g=>g.remove());
+  document.querySelectorAll('.ghost,.ghost-drop').forEach(g=>g.remove());
   const sellEl=$('#sell'),t=getDropTarget(clientX,clientY);
   if(sellEl)sellEl.classList.toggle('hot',!!(t&&t.sell));
   if(!t||t.sell)return;
@@ -3677,8 +3701,10 @@ function updateGhost(clientX,clientY){
     g.innerHTML=`<span class="ghost-lbl">⚒️ BİRLEŞTİR (${lvTxt((o.lv||1)+1)})</span>`;
     Object.assign(g.style,{left:res.merge.x*C+'px',top:res.merge.y*C+'px',width:mw*C+'px',height:mh*C+'px'});
   }else{
-    g.className='ghost'+(res.ok?(res.swap?' swap':''):' bad');
-    Object.assign(g.style,{left:t.x*C+'px',top:t.y*C+'px',width:w*C+'px',height:h*C+'px'});
+    g.className='ghost'+(res.ok?(res.swap?' swap':''):' bad');let gy=t.y;
+    if(GRAV&&res.ok&&!res.swap){while(fits(S.items,t.where,t.x,gy+1,w,h,o.uid))gy++}
+    Object.assign(g.style,{left:t.x*C+'px',top:gy*C+'px',width:w*C+'px',height:h*C+'px'});
+    if(gy>t.y){const ln=document.createElement('div');ln.className='ghost-drop';Object.assign(ln.style,{left:t.x*C+'px',top:t.y*C+'px',width:w*C+'px',height:(gy-t.y)*C+'px'});$('#g-'+t.where).appendChild(ln)}
   }
   $('#g-'+t.where).appendChild(g);
 }
@@ -3757,7 +3783,7 @@ function cleanupDrag(){
   clearHints();
   if(drag&&drag.clone)drag.clone.remove();
   if(drag&&drag.el)drag.el.classList.remove('dragging-src');
-  document.querySelectorAll('.ghost').forEach(g=>g.remove());
+  document.querySelectorAll('.ghost,.ghost-drop').forEach(g=>g.remove());
   const sellEl=$('#sell');if(sellEl)sellEl.classList.remove('hot');
   drag=null;
 }
@@ -4224,6 +4250,7 @@ function weaponSVG(k,hd){
   return `<g transform="translate(${hd[0]},${hd[1]}) rotate(${rng?0:28})"><svg x="${-w/2}" y="${rng?-h/2:-h*.88}" width="${w}" height="${h}" viewBox="0 0 ${W} ${H}" overflow="visible">${body}</svg></g>`;
 }
 /* ---- Sprite animasyonları (4 satır x 6 kare: bekleme, saldırı, darbe, zafer) ---- */
+const IDL24={human:{src:'assets/chars/human_idle24.webp',ar:104/142}};
 const SPR={human:{src:'assets/chars/human.webp',ar:1.047},wolf:{src:'assets/chars/wolf.webp',ar:.857},wolfB:{src:'assets/chars/wolfB.webp',ar:.93},orc:{src:'assets/chars/orc.webp',ar:.86},elf:{src:'assets/chars/elf.webp',ar:.887},dwarf:{src:'assets/chars/dwarf.webp',ar:.863},lich:{src:'assets/chars/lich.webp',ar:.91},troll:{src:'assets/chars/troll.webp',ar:.917},dragon:{src:'assets/chars/dragon.webp',ar:.883}};
 const SROW={idle:0,attack:1,hurt:2,victory:3},SFPS={idle:7,attack:15,hurt:13,victory:8};
 const SA={};
@@ -4239,6 +4266,7 @@ function saStep(dt){for(const si of[0,1]){const a=SA[si];if(!a)continue;const k=
   while(a.t>=1){a.t-=1;if(a.holdAt>=0&&a.f>=a.holdAt){a.f=a.holdAt;break}a.f++;if(a.f>5){if(a.loop)a.f=0;else{a.anim='idle';a.f=0;a.loop=true}}}saDraw(si)}}
 
 function charSVG(r,wk){
+  if(IDL24[r])return `<div class="pose"><div class="sprw"><div class="idl" style="background-image:url(${IDL24[r].src})"></div></div></div>`;
   if(SPR[r]&&!ART.chars[r]){const u=small(SPR[r].src);return `<div class="pose"><div class="sprw"><div class="spr" style="background-image:url(${u})"></div><div class="spr spr2" style="background-image:url(${u})"></div></div></div>`}
   if(ART.chars[r])return `<div class="pose"><img src="${ART.chars[r]}" alt=""></div>`;
   const BR=BOSS[r]||RACES[r],c=CHAR[r]||CHAR[BR.base];
@@ -4282,7 +4310,7 @@ const LAYERS={};['a1'].forEach(a=>LAYERS[a]={l0:`assets/bg/${a}_l0.webp`,l1:`ass
 const LEAVES=()=>`<div class="leaves">${Array.from({length:GFX.lvl==='high'?10:5},(_,i)=>`<i style="left:${12+i*9}%;animation-duration:${7+i%4*1.6}s;animation-delay:${-i*1.7}s"></i>`).join('')}</div>`;
 function stageHTML(){const a=S.act||1,LY=LAYERS['a'+a];return `<div class="stage act${a}${B.boss?' boss':''}" id="stage">${LY?`<div class="plx"><div class="L l0" style="background-image:url(${LY.l0})"></div><div class="L l1" style="background-image:url(${LY.l1})"></div></div>${a===1?LEAVES():''}`:ART.bg['a'+a]?`<div class="bgimg" style="background-image:url(${small(ART.bg['a'+a])})"></div>`:BF_SVG}<div class="fog"></div><canvas id="pc"></canvas>
 <div class="shud">${[0,1].map(si=>{const f=B.f[si];return `<div class="sh s${si}">${sig(f.race)}<div class="bx"><div class="nm">${esc(f.name)}</div><div class="hpb"><i class="lag"></i><i class="cur"></i><b class="hpn"></b></div><div class="enb"><i></i></div></div></div>`}).join('<div class="vs">VS</div>')}</div>
-${[0,1].map(si=>{const f=B.f[si],sp=SPR[f.race]&&!ART.chars[f.race];return `<div class="ch c${si}${sp?' spr-ch':''}${f.boss?' bossch':''}" id="ch${si}"${sp?` style="--ar:${SPR[f.race].ar}"`:''}><div class="chn">${esc(f.name)}</div><div class="chhp"><i></i></div><div class="chi">${charSVG(f.race,bestW(f.items))}</div>${petFigHTML(f,si)}<div class="chshd"></div></div>`}).join('')}
+${[0,1].map(si=>{const f=B.f[si],sp=(IDL24[f.race]||SPR[f.race])&&!ART.chars[f.race];return `<div class="ch c${si}${sp?' spr-ch':''}${f.boss?' bossch':''}" id="ch${si}"${sp?` style="--ar:${(IDL24[f.race]||SPR[f.race]).ar}"`:''}><div class="chn">${esc(f.name)}</div><div class="chhp"><i></i></div><div class="chi">${charSVG(f.race,bestW(f.items))}</div>${petFigHTML(f,si)}<div class="chshd"></div></div>`}).join('')}
 ${LY?`<div class="plx-front" style="background-image:url(${LY.l2})"></div>`:''}<div class="vig"></div><div class="intro">${B.boss?BOSS[B.boss].n:'SAVAŞ!'}</div></div>`}
 
 /* ---- Partikül sistemi ---- */
