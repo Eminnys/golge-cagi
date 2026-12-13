@@ -1133,6 +1133,12 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 @keyframes bossT{0%,28%{opacity:0;transform:scale(1.5);letter-spacing:.4em;filter:blur(6px)}38%{opacity:1;transform:none;letter-spacing:.06em;filter:none}84%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
 .stage.boss .intro{animation-delay:2.5s;opacity:0;animation-fill-mode:forwards}
 
+
+.card.recglow{box-shadow:0 0 0 2px #46d27a,0 0 18px rgba(70,210,122,.55)!important;animation:recG 1.6s ease-in-out infinite}
+@keyframes recG{50%{box-shadow:0 0 0 2px #7dffb0,0 0 26px rgba(70,210,122,.85)}}
+.card .rec-tag{background:#1f7a43!important;color:#eafff0!important}
+.newach.unl{color:#9fe8ff;border-color:#3a8aa8}
+.snd.mini .sfx-btn{min-width:40px;padding:6px 9px!important;font-size:16px}
 /* ===== Dereceli ekranı ===== */
 .rkscr{position:relative;min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 16px 40px;max-width:760px;margin:0 auto;color:#f3e4c4}
 .rkscr h2{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:30px;margin:4px 0 14px;color:#ffd98a;text-shadow:0 2px 8px #000}
@@ -2080,7 +2086,7 @@ let PICK_NOPET=false;
 function pick(race,round,maxc,isBM=false,slv=0){
   const pool=Object.values(I).filter(i=>{
     if(i.craft||i.fate)return false;
-    if(i.pet&&PICK_NOPET)return false;
+    if(i.pet&&(PICK_NOPET||(slv&&!unl('pet'))))return false;
     if(i.pet&&petCount()>=PET_MAX&&!(S&&S.items.some(o=>o.key===i.k)))return false;
     if(i.pet&&i.pet.ms&&(!S||(S.shopLv||1)<i.pet.ms))return false;
     if(i.k==='egg'&&(!S||(S.shopLv||1)<3))return false;
@@ -2088,7 +2094,7 @@ function pick(race,round,maxc,isBM=false,slv=0){
     return !i.bm&&(!i.r||i.r===race)&&(maxc==null||i.c<=maxc);
   });
   const w=isBM?BM_W(round):RW(round);
-  const qm=slv?SHOP_QM[slv]:null,er=slv?Math.max(1,round-SHOP_B[slv]+slv-1):99,eq=[1,1,1,Math.min(1,Math.max(.1,(er-1)/9)),Math.min(1,Math.max(0,(er-3)/10)),1];let tot=0;const pfull=petCount()>=PET_MAX;const ws=pool.map(i=>{const x=(w[i.q-1]||0)*(qm?qm[i.q-1]:1)*eq[i.q-1]*(i.pet&&pfull?.6:1);tot+=x;return x});
+  const qm=slv?SHOP_QM[slv]:null,er=slv?Math.max(1,round-SHOP_B[slv]+slv-1):99,eq=[1,1,1,Math.min(1,Math.max(.1,(er-1)/9)),Math.min(1,Math.max(0,(er-3)/10)),1];let tot=0;const pfull=petCount()>=PET_MAX;const ws=pool.map(i=>{const x=(w[i.q-1]||0)*(qm?qm[i.q-1]:1)*eq[i.q-1]*(i.pet&&pfull?.6:1)*(slv&&recFor(i.k)?2.6:1);tot+=x;return x});
   if(!tot)return pool[0]||null;
   let r=Math.random()*tot;
   for(let j=0;j<pool.length;j++){r-=ws[j];if(r<0)return pool[j]}
@@ -2114,6 +2120,8 @@ function bestPlace(list,k){
   return best;
 }
 
+// Erken turlar daha kolay (dereceli hariç); ilk seferlerde biraz daha
+const EZ=r=>(S&&S.mode==='rank')?1:Math.min(1,.5+r*.06)*((META.runs||0)<3?.82:1);
 function genEnemy(round,boss,elite){
   const race=boss||rnd(Object.keys(RACES)),list=[];list.en=1;let uid=1;
   const li=S&&S.mode==='rank'?leagueOf(rkMeta().p):0,slv=li?Math.min(7,1+li):0;list.li=li;
@@ -2125,8 +2133,8 @@ function genEnemy(round,boss,elite){
   };
   (RC(race).start||[]).forEach(add);
   if(!boss&&round>=3&&Math.random()<Math.min(.6,.1+round*.035)){const pool=Object.keys(I).filter(k=>I[k].pet&&(!I[k].pet.ms||round>=9+I[k].pet.ms*2));const pk=rnd(pool),p=bestPlace(list,pk);if(p)list.push({uid:uid++,key:pk,lv:1,...p,where:'pack'})}
-  if(boss||elite||(round>=5&&Math.random()<(round>=9?.85:.5))){const fk=rnd(FATE_KEYS.filter(k=>k!=='goldidol'));const p=bestPlace(list,fk);if(p)list.push({uid:uid++,key:fk,lv:1,...p,where:'pack'})}
-  let budget=Math.round((10+(round-1)*12)*(.85+Math.random()*.25)*(boss?1.3:elite?(round<9?1.15:1.3):1)*(1+li*.07)),n=0;
+  if(boss||elite||(unl('altar')&&round>=5&&Math.random()<(round>=9?.85:.5))){const fk=rnd(FATE_KEYS.filter(k=>k!=='goldidol'));const p=bestPlace(list,fk);if(p)list.push({uid:uid++,key:fk,lv:1,...p,where:'pack'})}
+  let budget=Math.round((10+(round-1)*12)*(.85+Math.random()*.25)*(boss?1.3:elite?(round<9?1.15:1.3):1)*(1+li*.07)*EZ(round)),n=0;
   if(li>=2&&!boss&&round>=4&&Math.random()<Math.min(.75,li*.13)){const sets=[...new Set(Object.values(I).filter(b=>b.set).map(b=>b.set))],sid=rnd(sets),pcs=Object.keys(I).filter(k=>I[k].set===sid);
     for(const k of pcs){if(I[k].c<=budget+4&&add(k))budget-=I[k].c}}
   const theme=li?rnd(UYUM.filter(u=>!['tamer','merc'].includes(u.id)&&!Object.values(I).some(b=>b.set===u.id))):null;
@@ -2146,7 +2154,8 @@ function genEnemy(round,boss,elite){
   if(S&&S.mode==='rank'&&S.endless){try{const pv=v=>v.d+v.bl*.6+v.h*.8,P0=pv(bScore(S.items)),E0=Math.max(1,pv(bScore(list))),gap=Math.min(4,P0/E0)*(1+Math.max(0,(S.tr||0)-10)*.03);if(gap>1){const k=gap-1;ex.hpp=(ex.hpp||0)+Math.round(k*70);ex.dmgp=(ex.dmgp||0)+Math.round(k*55)}}catch(_){}}
   if(li)list.forEach(o=>{if(!I[o.key].pet&&!I[o.key].fate&&Math.random()<li*.06)o.lv=Math.min(3,(o.lv||1)+(Math.random()<li*.04?2:1))});
   list.forEach(o=>{if(I[o.key].pet){o.pst=Math.min(2,(round>=11?2:round>=6?1:0)+(li>=3?1:0));if(o.pst>=2)o.tal=rnd(Object.keys(TAL))}});
-  if(round>=Math.max(3,6-li))list.forEach(o=>{const rr=runesFor(I[o.key]);if(rr.length&&Math.random()<Math.min(.7,.08+round*.015+li*.05))o.ru=rnd(rr)});
+  if(!unl('pet')){for(let i=list.length-1;i>=0;i--)if(I[list[i].key].pet)list.splice(i,1)}
+  if(unl('rune')&&round>=Math.max(3,6-li))list.forEach(o=>{const rr=runesFor(I[o.key]);if(rr.length&&Math.random()<Math.min(.7,.08+round*.015+li*.05))o.ru=rnd(rr)});
   const M=addFx(modsOf(perks,cls,ex),boss?BOSS[boss].fx:null);
   return{name:boss?BOSS[boss].n:(elite?'Elit ':'')+rnd(NAMES[race]),race,list,M,cls,perks};
 }
@@ -2376,7 +2385,10 @@ function modsOf(ids,cls,extra){const M={};(ids||[]).forEach(id=>PERK[id]&&addFx(
 
 /* ---- Kalıcı ilerleme ---- */
 const META_KEY='golge-meta';
-const META0=()=>({souls:0,up:{},dark:0,darkMax:0,ach:[],runs:0});
+const META0=()=>({souls:0,up:{},dark:0,darkMax:0,ach:[],runs:0,allOpen:false});
+// Kademeli açılan sistemler: kaç sefer bitirince açılır
+const UNL={bm:[2,'🌑 Karaborsa'],altar:[2,'✦ Kader Sunağı'],quest:[2,'📜 Sefer Görevleri'],pet:[3,'🐾 Yoldaşlar'],rune:[3,'✨ Rün Büyüsü']};
+const unl=f=>!UNL[f]||META.allOpen||(META.runs||0)>=UNL[f][0];
 let META=(()=>{try{return Object.assign(META0(),JSON.parse(localStorage.getItem(META_KEY))||{})}catch(_){return META0()}})();
 const saveMeta=()=>{try{localStorage.setItem(META_KEY,JSON.stringify(META))}catch(_){}};
 const META_UP=[
@@ -2510,7 +2522,7 @@ function mapHTML(){
 function goLabel(n){return !n?'⚔️ Savaşa Çık':{fight:'⚔️ Savaşa Çık',elite:'💀 Elit Düşmana Saldır',event:'❓ Bilinmeze İlerle',rest:'🔥 Kamp Ateşine Git',treasure:'💰 Hazineye İlerle'}[n.t]||'⚔️ İlerle'}
 function afterNode(){
   S.altarDone=S.altarDone||[];const ak='a'+S.act;
-  if(S.stage===4&&!S.altarDone.includes(ak)){S.altarDone.push(ak);S.altar=fateOffer()}
+  if(S.stage===4&&!S.altarDone.includes(ak)&&unl('altar')){S.altarDone.push(ak);S.altar=fateOffer()}
 }
 function stepMap(t){S.trail=S.trail||[];S.trail[S.stage-1]=S.pick;S.pos=S.pick;S.pick=null;S.stage++;afterNode()}
 function lootPick(n){const out=[];for(let k=0;k<12&&out.length<n;k++){const it=pick(S.race,S.round+4+k%3,null,true)||pick(S.race,S.round+3);if(it&&!out.includes(it.k))out.push(it.k)}return out}
@@ -2587,7 +2599,7 @@ function buyMeta(id){const u=META_UP.find(x=>x.id===id),lv=META.up[id]||0,c=u.co
 function finishRun(){
   const v=S.end==='victory';let s=S.wins*2+(S.bossKills||0)*10+(S.act-1)*5+(v?25:0)+S.lvl;
   s=Math.round(s*(1+.25*(S.dark||0)));const na=checkAch();na.forEach(a=>s+=a.s);
-  S.souls=s;S.newAch=na.map(a=>a.n);META.souls+=s;META.runs++;
+  S.souls=s;S.newAch=na.map(a=>a.n);META.souls+=s;META.runs++;S.newUnl=META.allOpen?[]:Object.values(UNL).filter(u=>u[0]===META.runs).map(u=>u[1]);
   if(S.mode==='rank'){const R=rkMeta(),tr=S.tr||0,old=R.p,dl=tr*10-30+(S.endless?Math.max(0,tr-10)*5:0);R.p=Math.max(0,R.p+dl);R.best=Math.max(R.best||0,tr);R.runs=(R.runs||0)+1;S.rpOld=old;S.rpNew=R.p}
   if(S.mode==='daily'){const sc=dailyScore(),m=dMeta();META.daily={d:S.day,done:true,s:sc,best:Math.max(m.best||0,sc)};S.dsc=sc}
   if(v&&S.mode!=='rank'&&(S.dark||0)>=META.darkMax)META.darkMax=Math.min(DARK.length-1,(S.dark||0)+1);
@@ -2643,7 +2655,7 @@ function craftList(){
     if(!recOK(r))return;
     for(const A of pk){
       if(A.key!==r.a||used.has(A.uid))continue;
-      const Bx=pk.find(B=>B.key===r.b&&!used.has(B.uid)&&adj(A,B));
+      const Bx=pk.find(B=>B.key===r.b&&!used.has(B.uid));
       if(Bx){res.push({ri,A,B:Bx});used.add(A.uid);used.add(Bx.uid);break}
     }
   });
@@ -2671,7 +2683,7 @@ function performCraft(ri,au,bu){
 }
 function recipeHTML(k){
   const rel=RECIPES.filter(r=>recOK(r)&&(r.a===k||r.b===k));if(!rel.length)return '';
-  return `<div class="recipes"><b>Örs tarifleri</b><ul>${rel.map(r=>{const ot=r.a===k?r.b:r.a,kn=DISC.has(r.r);return `<li><span class="mini-ic" style="--q:${Q[I[ot].q].c}">${icon(ot,1)}</span>${I[ot].n}${owns(ot)?' <span class="own">✓ sende var</span>':''} → <span class="mini-ic" style="--q:${Q[I[r.r].q].c}">${kn?icon(r.r,1):'?'}</span><b>${kn?I[r.r].n:'???'}</b></li>`}).join('')}</ul><small>İki malzemeyi çantada yan yana koy, yeşil ⚒ çıkınca dövüştür.</small></div>`;
+  return `<div class="recipes"><b>Örs tarifleri</b><ul>${rel.map(r=>{const ot=r.a===k?r.b:r.a,kn=true;return `<li><span class="mini-ic" style="--q:${Q[I[ot].q].c}">${icon(ot,1)}</span>${I[ot].n}${owns(ot)?' <span class="own">✓ sende var</span>':''} → <span class="mini-ic" style="--q:${Q[I[r.r].q].c}">${kn?icon(r.r,1):'?'}</span><b>${kn?I[r.r].n:'???'}</b></li>`}).join('')}</ul><small>İki malzeme de çantadaysa eşyaya dokun ve <b>⚒ Döv</b>'e bas.</small></div>`;
 }
 function craftBtns(o){
   if(!o||o.where!=='pack')return '';
@@ -2682,8 +2694,8 @@ function closeOvl(){const el=$('#ovl');if(el){el.classList.remove('on');el.inner
 function showBook(){
   const list=RECIPES.filter(recOK);
   const el=ovl();el.innerHTML=`<div class="book"><div class="book-hd"><h2>Tarif Kitabı</h2><button class="btn alt" data-close>Kapat</button></div>
-  <p class="book-sub">İki malzemeyi çantada yan yana koy, sonra eşyaya dokunup <b>Döv</b>'e bas. Keşfettiğin ${list.filter(r=>DISC.has(r.r)).length} / ${list.length} tarif.</p>
-  <div class="rec-list">${list.map(r=>{const kn=DISC.has(r.r),ri=(k,u)=>`<span class="ri ${u?'unk':''}" style="--q:${Q[I[k].q].c}">${icon(k)}</span>`;
+  <p class="book-sub">İki malzeme de çantadayken eşyaya dokunup <b>⚒ Döv</b>'e bas. ✓ = sende var. Keşfettiğin ${list.filter(r=>DISC.has(r.r)).length} / ${list.length} tarif.</p>
+  <div class="rec-list">${list.map(r=>{const kn=true,ri=(k,u)=>`<span class="ri ${u?'unk':''}" style="--q:${Q[I[k].q].c}">${icon(k)}</span>`;
     return `<div class="rec">${ri(r.a)}<span class="op">+</span>${ri(r.b)}<span class="op">=</span>${ri(r.r,!kn)}<div class="rn"><b>${kn?I[r.r].n:'Bilinmeyen eşya'}</b><br><small>${I[r.a].n}${owns(r.a)?' <span class="own">✓</span>':''} + ${I[r.b].n}${owns(r.b)?' <span class="own">✓</span>':''}</small>${kn?`<br><small>${I[r.r].d}</small>`:''}</div></div>`}).join('')}</div></div>`;
   el.classList.add('on');el.scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('ovl-open');SFX.play('rotate');
 }
@@ -2937,7 +2949,7 @@ const QUESTS={
   set3:{n:'Bir seti tamamla (3 parça)',g:s=>[Math.max(0,...[...new Set(Object.values(I).filter(b=>b.set).map(b=>b.set))].map(id=>new Set(s.items.filter(o=>o.where==='pack'&&I[o.key].set===id).map(o=>o.key)).size)),3],r:'+12 altın',f:()=>{S.gold+=12}},
   lvl5:{n:'5. seviyeye ulaş',g:s=>[s.lvl,5],r:'Pandora’nın Kutusu',f:()=>grant('pandora')}
 };
-function ensureQuests(){if(!S||S.qs)return;S.qs=shuffle(Object.keys(QUESTS)).slice(0,3);S.qd={}}
+function ensureQuests(){if(!S||S.qs||!unl('quest'))return;S.qs=shuffle(Object.keys(QUESTS)).slice(0,3);S.qd={}}
 function checkQuests(){if(!S||!S.qs)return;for(const id of S.qs){if(S.qd[id])continue;const Qd=QUESTS[id];if(!Qd)continue;const[a,b]=Qd.g(S);if(a>=b){S.qd[id]=1;const m=Qd.f();setTimeout(()=>{toast(`📜 Görev tamam: ${Qd.n}! Ödül: ${Qd.r}${typeof m==='string'?' — '+m:''}`);SFX.play('fate')},300)}}}
 function questHTML(){if(!S||!S.qs)return '';return `<div class="quests"><b>📜 Sefer Görevleri</b>${S.qs.map(id=>{const Qd=QUESTS[id];if(!Qd)return '';const[a,b]=Qd.g(S),d=!!S.qd[id];return `<div class="qrow ${d?'done':''}"><span>${d?'✅':'◻️'} ${Qd.n}</span><small>${d?'Tamamlandı':`${Math.min(a,b)}/${b} · ${Qd.r}`}</small><i style="width:${Math.min(100,a/b*100)}%"></i></div>`}).join('')}</div>`}
 function feedPets(){return genItems()}
@@ -3034,7 +3046,7 @@ function renderMenu(){
   const sv=load();
   $('#app').innerHTML=`<section class="mmenu">${TTL_IMG()}${AMB()}${EMB()}
     <button class="btn alt mm-gear" data-act="mset" title="Ayarlar">⚙️</button>
-    ${MSET?`<div class="mm-set">${sfxBtnHTML()}${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button></div>`:''}
+    ${MSET?`<div class="mm-set">${sfxBtnHTML()}${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button><button class="btn alt" data-act="allopen">${META.allOpen?'🔓 Tüm sistemler açık':'🔒 Sistemler kademeli açılır'}</button></div>`:''}
     <div class="mm-in"><div class="mm-logo"><h1>Gölge Çağı</h1><p>Çanta Savaşları</p></div>
     <div class="mm-btns">
       ${sv?`<button class="btn gold" data-act="resume">▶ ${sv.mode==='rank'?`Dereceliye devam · ${RACES[sv.race].n}, 🏆 ${sv.tr||0}`:sv.mode==='daily'?`Günlük Sefere devam · ${RACES[sv.race].n}`:`Sefere devam · ${RACES[sv.race].n}, Bölüm ${sv.act||1}`}</button>`:''}
@@ -3112,7 +3124,7 @@ function auraText(b,lv=1){
 
 function infoHTML(st){
   const R=RACES[S.race];
-  if(!sel)return `<div class="info"><h3>Sefer Parşömeni</h3><p>Aynı eşyadan iki taneyi üst üste sürükleyerek <b>Örste Birleştir (+1, +2, +3)</b>. Farklı eşyaları <b>örs tarifleriyle</b> yepyeni eşyalara dövebilirsin: iki malzemeyi yan yana koy, yeşil ⚒ çıkınca dövüştür.</p><p>Sefer <b>3 bölümdür</b>; her bölümün sonunda bir <b>boss</b> bekler. Her bölümün 4. savaşından önce <b>Kader Sunağı</b> belirir. Savaştıkça deneyim kazanır, seviye atlayınca <b>yetenek kartı</b> seçersin.</p><div class="aura aura-ult">${ultIc(S.race,'ulti-l')}<div><b>${R.n} Özel Yeteneği — ${R.ult.n}:</b> ${R.ult.d}</div></div></div>`;
+  if(!sel)return `<div class="info"><h3>Sefer Parşömeni</h3><p><b>1.</b> Tüccardan eşya al, çantaya sürükle. <b>2.</b> <b>Savaşa Çık</b> — çantadaki eşyalar kendi kendine dövüşür.</p><p><b>Aynı eşyadan 2 tane</b> = üst üste sürükle, <b>+1</b>'e yükselir. Dükkânda <b style="color:#46d27a">yeşil parlayan</b> kart, elindeki bir eşyayla <b>tarif</b> oluşturur: ikisi de çantadayken eşyaya dokunup <b>⚒ Döv</b>'e bas.</p><p>Sefer <b>3 bölümdür</b>, her bölüm sonunda bir <b>boss</b> var.${unl('altar')?' Her bölümün 4. savaşından önce <b>Kader Sunağı</b> belirir.':' Yeni sistemler sen oynadıkça açılır.'}</p><div class="aura aura-ult">${ultIc(S.race,'ulti-l')}<div><b>${R.n} Özel Yeteneği — ${R.ult.n}:</b> ${R.ult.d}</div></div></div>`;
   let k,o=null,s,price=null,lv=1,isShop=sel.t==='shop'||sel.t==='bm';
   if(isShop){
     const list=sel.t==='bm'?S.bm:S.shop;
@@ -3173,7 +3185,7 @@ function infoHTML(st){
     const sellVal=Math.max(1,Math.floor(b.c*lv/2));
     if(twin)acts+=`<button class="btn merge-btn" data-act="merge">⚒️ Birleştir & Yükselt (${lvTxt(lv+1)})</button>`;
     if(b.pet&&(o.ps||0)<2)acts+=`<button class="btn feed-btn" data-act="feed">🍖 Besle</button>`;
-    if(runesFor(b).length)acts+=`<button class="btn rune-btn" data-act="ench" ${S.gold<runeCost(b)?'disabled':''}>✨ ${o.ru?'Rünü değiştir':'Rünle büyüle'} — ${runeCost(b)} altın</button>`;
+    if(runesFor(b).length&&unl('rune'))acts+=`<button class="btn rune-btn" data-act="ench" ${S.gold<runeCost(b)?'disabled':''}>✨ ${o.ru?'Rünü değiştir':'Rünle büyüle'} — ${runeCost(b)} altın</button>`;
     acts+=`<button class="btn alt" data-act="rot" ${baseDim(o)[0]===baseDim(o)[1]?'disabled':''}>Döndür</button><button class="btn alt" data-act="move">${o.where==='pack'?'Sandığa koy':'Çantaya al'}</button><button class="btn" data-act="sell">Sat (+${sellVal})</button>`;
   }
 
@@ -3235,14 +3247,14 @@ function renderCamp(){
     <div class="stat gold-st"><small>Altın</small><b>${COIN}<span id="goldN">${shownGold==null?S.gold:shownGold}</span></b></div>
     <div class="stat"><small>Savaş canı</small><b>${playerMax()}</b></div>
     ${S.hist.length?`<div class="hist" aria-label="Geçmiş savaşlar">${S.hist.map(r=>`<i class="${r}"></i>`).join('')}</div>`:''}
-    ${sfxBtnHTML()}<button class="btn alt menu-btn" data-gomenu="ask" title="Ana menü">🏠 Menü</button>
+    <span class="snd mini"><button class="btn alt sfx-btn" data-act="mute" title="Ses">${SFX.isMuted()?'🔇':'🔊'}</button><button class="btn alt sfx-btn" data-act="music" title="Müzik">${MUS.isOff()?'🎵̸':'🎵'}</button></span><button class="btn alt menu-btn" data-gomenu="ask" title="Ana menü">🏠 Menü</button>
     ${actBarHTML()}
   </header>
   <main class="camp">
     <section class="bag">${rivetsHTML}
       <div class="lbl"><b>Sefer Çantası</b><small>savaşa giren eşyalar</small></div>
       <div class="grid" id="g-pack" style="width:${PW*C}px;height:${PH*C}px">${lockHTML()}${items('pack')}${linksSVG()}</div>
-      <div class="bag-hint">Sürükle: Taşı · Üstüne Bırak: Birleştir / Yer Değiştir · R veya Sağ Tık: Döndür${bagSet()?` · <b>＋</b> işaretli kilitli hücreye iki kez dokunarak çantanı genişlet (${cellCost()?cellCost()+' altın':'bedava'})`:''}</div>
+      ${S.round<=3?`<div class="bag-hint">Sürükle: Taşı · Üstüne Bırak: Birleştir / Yer Değiştir · R veya Sağ Tık: Döndür${bagSet()?` · <b>＋</b> işaretli kilitli hücreye iki kez dokunarak çantanı genişlet (${cellCost()?cellCost()+' altın':'bedava'})`:''}</div>`:''}
       <div class="sum">${summary(st)}</div>
       ${soyHTML()}
       ${uyumHTML()}${questHTML()}
@@ -3253,9 +3265,9 @@ function renderCamp(){
       <div class="shd">
         <div class="shop-tabs">
           <button class="tab-btn ${!isBM?'active':''}" data-tab="shop">⚖️ Tüccar</button>
-          ${S.round>=4
+          ${S.round>=4&&unl('bm')
             ?`<button class="tab-btn bm-tab ${isBM?'active':''}" data-tab="bm">🌑 Karaborsa${S.bmFresh&&!isBM?'<span class="new-dot">YENİ</span>':''}</button>`
-            :`<button class="tab-btn locked" disabled title="4. Turda açılır">🔒 Karaborsa (4. Turda)</button>`
+            :unl('bm')?`<button class="tab-btn locked" disabled title="4. Turda açılır">🔒 Karaborsa (4. Turda)</button>`:''
           }
         </div>
         ${S.undo?`<button class="btn alt undo-btn" data-act="undo" title="Son işlemi geri al">↶ ${S.undo.label}</button>`:''}
@@ -3266,8 +3278,8 @@ function renderCamp(){
       <div class="shop">${stock.map((sh,i)=>{
         if(!sh)return `<div class="card sold"><div class="pic"></div><span class="nm">Satıldı</span></div>`;
         const b=I[sh.k],canUpg=!!findLv1(sh.k),canRec=recFor(sh.k);
-        return `<button class="card q${b.q} ${sel&&sel.t===(isBM?'bm':'shop')&&sel.i===i?'sel':''}" data-${isBM?'bm':'shop'}="${i}" style="--q:${Q[b.q].c};--qg:${Q[b.q].g}">
-          ${sh.sale||canUpg||canRec||sh.lock?`<span class="ctags">${sh.lock?'<span class="lock-tag" title="Kilitli">🔒</span>':''}${sh.sale?'<span class="sale">İndirim</span>':''}${canUpg?'<span class="upg-tag" title="Yükseltilebilir">⚒️<span class="tx"> Yükselt</span></span>':''}${canRec?'<span class="rec-tag" title="Tarif malzemesi">📜<span class="tx"> Tarif</span></span>':''}</span>`:''}
+        return `<button class="card q${b.q} ${canRec?'recglow':''} ${sel&&sel.t===(isBM?'bm':'shop')&&sel.i===i?'sel':''}" data-${isBM?'bm':'shop'}="${i}" style="--q:${Q[b.q].c};--qg:${Q[b.q].g}">
+          ${sh.sale||canUpg||canRec||sh.lock?`<span class="ctags">${sh.lock?'<span class="lock-tag" title="Kilitli">🔒</span>':''}${sh.sale?'<span class="sale">İndirim</span>':''}${canUpg?'<span class="upg-tag" title="Yükseltilebilir">⚒️<span class="tx"> Yükselt</span></span>':''}${canRec?`<span class="rec-tag" title="Tarif malzemesi">⚒<span class="tx"> ${(()=>{const r=RECIPES.find(r=>recOK(r)&&((r.a===sh.k&&owns(r.b))||(r.b===sh.k&&owns(r.a))));return r?I[r.r].n:'Tarif'})()}</span></span>`:''}</span>`:''}
           <div class="pic">${icon(sh.k)}</div>
           <span class="nm">${b.n}</span>
           <span class="pr">${sh.sale?`<s>${b.c}</s>`:''}${COIN}${sh.p}</span>
@@ -3282,8 +3294,8 @@ function renderCamp(){
       <div class="bookrow"><button class="btn alt" data-act="book">📜 Tarif Kitabı · ${RECIPES.filter(recOK).filter(r=>DISC.has(r.r)).length}/${RECIPES.filter(recOK).length}</button><button class="btn alt" data-act="kodeks">📖 Kodeks · ${kxCounts().i}/${kxCounts().it}</button></div>
       <details class="help"><summary>Nasıl oynanır?</summary><ul>
         <li><b>Örs & Birleştirme:</b> Aynı eşyadan 2 taneyi üst üste sürükleyerek <b>+1, +2, +3</b> seviyesine yükselt! Tüccardaki eşya sende varsa direkt <b>Satın Al & Yükselt</b> yapabilirsin.</li>
-        <li><b>Karaborsa:</b> 4. turdan itibaren açılır; yüksek nadirlikte <b>Mitik</b> ve <b>Lanetli</b> eşyalar sunar.</li>
-        <li><b>Örs Tarifleri:</b> Farklı iki eşyayı (örn. Kısa Kılıç + Bileği Taşı) çantada <b>yan yana</b> koy; yeşil ⚒ çıkınca eşyaya dokunup <b>Döv</b>'e bas. Yeni ve çok daha güçlü bir eşya doğar.</li>
+        <li><b>Karaborsa:</b> ${unl('bm')?'4. turdan itibaren açılır':'2 sefer bitirince, ardından 4. turdan itibaren açılır'}; yüksek nadirlikte <b>Mitik</b> ve <b>Lanetli</b> eşyalar sunar.</li>
+        <li><b>Örs Tarifleri:</b> Farklı iki eşyayı (örn. Kısa Kılıç + Bileği Taşı) çantaya koy; yeşil ⚒ çıkınca eşyaya dokunup <b>Döv</b>'e bas. Dükkânda yeşil parlayan eşyalar elindeki bir eşyayla tarif oluşturur. Yeni ve çok daha güçlü bir eşya doğar.</li>
         <li><b>Yol haritası:</b> Her bölüm dallanan bir haritadır. Her durakta yolunu sen seçersin: savaş, elit düşman, bilinmez olaylar, kamp ateşi ya da hazine. Haritanın sonunda boss bekler; boss'u yenemezsen geçemezsin.</li>
         <li><b>Uyumlar:</b> Aynı türden eşyalar (mitik, menzilli, kalkan, zehirli…) çantada birbirini besler. 2 ve 4 eşyada güçlü bonuslar açılır; dükkân kartlarındaki simgeler hangi uyuma katkı yaptığını gösterir.</li>
         <li><b>Boss:</b> Üçüncü boss Kızıl Ejder'i yenen destanı tamamlar.</li>
@@ -3291,7 +3303,7 @@ function renderCamp(){
         <li><b>Çanta:</b> Çantan küçük başlar. ＋ işaretli kilitli hücreye iki kez dokunarak altınla genişlet.</li>
         <li><b>Yolculuk olayları:</b> Savaşlar arasında tüccarlar, lanetli sandıklar, zar masaları çıkar. Seçimlerin risklidir.</li>
         <li><b>Ata Mabedi:</b> Sefer bitince ruh taşı kazanırsın; kalıcı güçler ve Karanlık zorluk seviyeleri açarsın.</li>
-        <li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>
+        ${unl('altar')?`<li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>`:''}
         <li><b>Özel Yetenek:</b> Savaşta enerji %100 olunca <b>Boşluk</b> tuşuna bas veya <b>Oto-Yetenek</b>'i aç!</li>
       </ul></details>
     </section>
@@ -3561,6 +3573,7 @@ app.addEventListener('click',e=>{
   const act=a.dataset.act;
   if(S&&S.items&&['buy','buyupg','reroll','bmreroll','craft','merge'].includes(act))snap({buy:'Satın alma',buyupg:'Satın alma',reroll:'Yenileme',bmreroll:'Yenileme',craft:'Dövme',merge:'Birleştirme'}[act]);
   if(act==='title-go'){MSCR='menu';SFX.play('coin');try{MUS.set('camp')}catch(_){}renderStart();return}
+  if(act==='allopen'){META.allOpen=!META.allOpen;saveMeta();renderStart();return}
   if(act==='mset'){MSET=!MSET;renderStart();return}
   if(act==='mplay'){MSCR='race';MSET=false;SFX.play('rotate');renderStart();scrollTo(0,0);return}
   if(act==='mrank'){MSCR='rank';MSET=false;SFX.play('rotate');renderStart();scrollTo(0,0);return}
@@ -4131,14 +4144,14 @@ function end(){
   S.round++;S.gold+=gain;S.freeRR=!!META.up.reroll;S.rr=0;
   let fin=null,actUp=false;
   if(S.mode==='rank'){if(r==='win'){S.tr=(S.tr||0)+1;if(boss){S.bossKills=(S.bossKills||0)+1;S.q.push({t:'boss',o:bossLoot()});if(S.lives<S.maxLives)S.lives++}else if(S.tr%3===0)S.q.push({t:'loot',src:'elite',o:lootPick(3)});
-      S.altarDone=S.altarDone||[];const ak='r'+Math.floor(S.tr/8);if((S.tr===4||(S.endless&&S.tr%8===0))&&!S.altarDone.includes(ak)){S.altarDone.push(ak);S.altar=fateOffer()}
+      S.altarDone=S.altarDone||[];const ak='r'+Math.floor(S.tr/8);if((S.tr===4||(S.endless&&S.tr%8===0))&&!S.altarDone.includes(ak)&&unl('altar')){S.altarDone.push(ak);S.altar=fateOffer()}
       if(S.tr===10&&!S.endless)S.ask10=1}}
   else if(boss){if(r==='win'){S.bossKills=(S.bossKills||0)+1;if(S.act>=ACTS.length)fin='victory';else{S.act++;S.stage=1;actUp=true;S.map=genMap();S.pos=null;S.pick=null;S.trail=[];if(S.lives<S.maxLives)S.lives++;S.q.push({t:'boss',o:bossLoot()})}}}
   else{if(r==='win'&&B.elite)S.q.push({t:'loot',src:'elite',o:lootPick(3)});curNode();stepMap()}
   if(!fin&&S.lives<=0)fin='defeat';
   const[xg,lv]=fin?[0,0]:gainXP(xp);
   rollShop();rollBM();sel=null;armCell=null;
-  const justUnlockedBM=S.round>=4&&!S.bmUnlocked;
+  const justUnlockedBM=S.round>=4&&!S.bmUnlocked&&unl('bm');
   if(justUnlockedBM)S.bmUnlocked=true;
   S.end=fin;
   if(fin)finishRun();else save();
@@ -4201,14 +4214,14 @@ function renderEnd(){
     ${up?`<p class="newach lgup">🎉 Yeni lig: ${LEAGUES[leagueOf(S.rpNew)][2]} <b>${LEAGUES[leagueOf(S.rpNew)][0]}</b>!</p>`:''}
     <div class="endst"><span>Seviye<b>${S.lvl}</b></span><span>Zafer<b>${S.wins}</b></span><span>Boss<b>${S.bossKills||0}</b></span><span>En iyi<b>${rkMeta().best}</b></span></div>
     <div class="soulg">💠 +${S.souls||0} ruh taşı</div>
-    ${S.newAch&&S.newAch.length?`<p class="newach">🏆 Yeni başarım: ${S.newAch.join(', ')}</p>`:''}
+    ${S.newAch&&S.newAch.length?`<p class="newach">🏆 Yeni başarım: ${S.newAch.join(', ')}</p>`:''}${S.newUnl&&S.newUnl.length?`<p class="newach unl">🔓 Yeni açıldı: ${S.newUnl.join(', ')}</p>`:''}
     <div class="endb"><button class="btn gold" data-act="new">Ana menü</button><button class="btn alt" data-act="meta">🏛️ Ata Mabedi</button></div></div>`;
     if(up)setTimeout(()=>{SFX.play('fate');buzz([40,60,90])},400);return}
   $('#app').innerHTML=`<div class="endc">${sig(S.race)}<h1>${v?'Destan yazıldı':'Sefer sona erdi'}</h1>${S.mode==='daily'?`<p class="dl-end">📅 Günlük Sefer skoru: <b>${S.dsc}</b>${dMeta().best?` · En iyi: ${dMeta().best}`:''}</p>`:''}
   <p>${v?`${RACES[S.race].n} ${CLS[S.cls]?CLS[S.cls].n:''} üç bölümü aştı ve Kızıl Ejder'i devirdi. Adın ozanların dilinde!`:`Son can hakkın da tükendi. Yolun Bölüm ${S.act}: ${ACTS[S.act-1].n} topraklarında bitti.`}</p>
   <div class="endst"><span>Seviye<b>${S.lvl}</b></span><span>Zafer<b>${S.wins}</b></span><span>Boss<b>${S.bossKills||0}/3</b></span><span>Karanlık<b>${S.dark||0}</b></span></div>
   <div class="soulg">💠 +${S.souls||0} ruh taşı</div>
-  ${S.newAch&&S.newAch.length?`<p class="newach">🏆 Yeni başarım: ${S.newAch.join(', ')}</p>`:''}
+  ${S.newAch&&S.newAch.length?`<p class="newach">🏆 Yeni başarım: ${S.newAch.join(', ')}</p>`:''}${S.newUnl&&S.newUnl.length?`<p class="newach unl">🔓 Yeni açıldı: ${S.newUnl.join(', ')}</p>`:''}
   ${v&&META.darkMax>(S.dark||0)?`<p class="newach">🌑 Karanlık ${META.darkMax} açıldı!</p>`:''}
   ${S.perks.length?perksHTML('end'):''}
   <div class="endb"><button class="btn gold" data-act="new">Yeni sefer</button><button class="btn alt" data-act="meta">🏛️ Ata Mabedi</button></div></div>`;
