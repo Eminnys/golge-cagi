@@ -1164,7 +1164,6 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .ar.bb .fc{display:contents}
 .ar.bb .mg{z-index:2;align-self:start;margin:0;border:3px solid #3a2414;border-radius:10px;background-color:rgba(70,44,24,.88);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 18px rgba(0,0,0,.5)}
 .ar.bb #fc0 .mg{grid-area:bag0;justify-self:start}
-.ar.bb #fc1 .mg{background:repeating-linear-gradient(135deg,rgba(0,0,0,.07) 0 2px,transparent 2px 6px),linear-gradient(90deg,rgba(0,0,0,.3) 1px,transparent 1px) 0 0/var(--m) var(--m),linear-gradient(rgba(0,0,0,.3) 1px,transparent 1px) 0 0/var(--m) var(--m),linear-gradient(160deg,#6e4425,#4a2b15)}.ar.bb #fc1 .mg{grid-area:bag1;justify-self:end}
 .ar.bb .pan{z-index:2;align-self:end;width:clamp(170px,19vw,280px);background:linear-gradient(180deg,#e9d6ae,#c9a86e);color:#2a1808;border:2px solid #3a2414;border-radius:6px 6px 12px 12px;padding:0 10px 8px;box-shadow:0 10px 24px rgba(0,0,0,.7)}
 .ar.bb #fc0 .pan{grid-area:pan0}.ar.bb #fc1 .pan{grid-area:pan1}
 .ar.bb .pan .hd{margin:0 -10px 6px;padding:5px 10px;background:linear-gradient(180deg,#a3241c,#6e130e);border-radius:4px 4px 0 0;color:#fff2d8}
@@ -1188,6 +1187,18 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
   .ar.bb .ch{bottom:24%;width:clamp(80px,26vw,140px)}
   .ar.bb .ch.spr-ch{height:22%;bottom:22%}
   .ar.bb .ch.c0{left:4%}.ar.bb .ch.c1{right:4%}
+}
+
+@media (orientation:landscape) and (max-height:560px){
+  .ar.bb{padding:6px 10px;gap:4px 10px}
+  .ar.bb .arh{display:none}
+  .ar.bb .ctl{grid-area:top;padding:4px 6px;gap:4px}
+  .ar.bb .ctl .btn{padding:4px 8px;font-size:12px}
+  .ar.bb .ult-btn{font-size:11px!important;max-width:150px}
+  .ar.bb .pan{width:clamp(150px,22vw,220px);padding:0 8px 5px}
+  .ar.bb .pan .hd{padding:3px 8px;margin-bottom:3px}.ar.bb .pan .hd small{display:none}.ar.bb .pan .hd svg{width:22px;height:22px}
+  .ar.bb .pan .bar{height:13px}.ar.bb .pan .bar b{font-size:10px;line-height:11px}.ar.bb .pan .ebar{height:9px;margin-top:3px}.ar.bb .pan .ebar b{display:none}
+  .ar.bb .pan .bd{min-height:0;margin-top:3px;font-size:11px}.ar.bb .pan .fpk{display:none}
 }
 /* ===== ODA DÜZENİ (sahne) ===== */
 .camp.scene{max-width:1560px;gap:14px 18px;grid-template-columns:min-content min-content minmax(340px,1fr);grid-template-areas:"bag mid shop" "hero box shop";align-items:stretch;padding-top:12px}
@@ -1503,7 +1514,7 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 const $=s=>document.querySelector(s);
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
-const PW=7,PH=5,SH=2,KEY='golge-canta-v3',MUTE_KEY='golge-canta-mute';
+const PW=9,PH=7,SH=2,KEY='golge-canta-v3',MUTE_KEY='golge-canta-mute';
 
 /* 6 Kademeli Nadirlik Sistemi */
 const Q=[
@@ -1980,11 +1991,11 @@ I.dragonheart.n='Ejder Yumurtası';I.shamanmask.n='Şaman Tılsımı';I.frosthea
 for(const k in I){const b=I[k];b.k=k;b.w=b.w||1;b.h=b.h||1}
 /* ---- Çanta parçaları (keseler): taşınabilir, içindekilere bonus verir ---- */
 const BAGP={
-  bag_human:{n:'Kraliyet Heybesi',r:'human',rb:1,w:5,h:3,q:2,c:0,emo:'🎒',fx:{tag:'shield',block:2},fd:'İçindeki kalkanlar +2 blok verir.'},
-  bag_elf:{n:'Yaprak Heybesi',r:'elf',rb:1,w:5,h:3,q:2,c:0,emo:'🍃',fx:{tag:'ranged',spd:12},fd:'İçindeki menzilli silahlar %12 hızlı.'},
-  bag_dwarf:{n:'Cüce Sandığı',r:'dwarf',rb:1,w:5,h:3,q:2,c:0,emo:'🧰',fx:{tag:'weapon',dmg:1},fd:'İçindeki silahlar +1 hasar vurur.'},
-  bag_orc:{n:'Kanlı Torba',r:'orc',rb:1,w:5,h:3,q:2,c:0,emo:'🩸',fx:{tag:'weapon',dmgp:10},fd:'İçindeki silahlar %10 daha güçlü.'},
-  bag_wolf:{n:'Av Torbası',r:'wolf',rb:1,w:5,h:3,q:2,c:0,emo:'🐺',fx:{tag:'heal',hp:25},fd:'İçindeki yiyecek ve iksirler %25 fazla iyileştirir.'},
+  bag_human:{n:'Kraliyet Heybesi',r:'human',rb:1,w:5,h:4,q:2,c:0,emo:'🎒',fx:{tag:'shield',block:2},fd:'İçindeki kalkanlar +2 blok verir.'},
+  bag_elf:{n:'Yaprak Heybesi',r:'elf',rb:1,w:5,h:4,q:2,c:0,emo:'🍃',fx:{tag:'ranged',spd:12},fd:'İçindeki menzilli silahlar %12 hızlı.'},
+  bag_dwarf:{n:'Cüce Sandığı',r:'dwarf',rb:1,w:5,h:4,q:2,c:0,emo:'🧰',fx:{tag:'weapon',dmg:1},fd:'İçindeki silahlar +1 hasar vurur.'},
+  bag_orc:{n:'Kanlı Torba',r:'orc',rb:1,w:5,h:4,q:2,c:0,emo:'🩸',fx:{tag:'weapon',dmgp:10},fd:'İçindeki silahlar %10 daha güçlü.'},
+  bag_wolf:{n:'Av Torbası',r:'wolf',rb:1,w:5,h:4,q:2,c:0,emo:'🐺',fx:{tag:'heal',hp:25},fd:'İçindeki yiyecek ve iksirler %25 fazla iyileştirir.'},
   bag_all:{n:'Sınırsız Çanta',rb:1,w:7,h:5,q:1,c:0,emo:'🎒',fd:'Bugünün kuralı: çanta tamamen açık.'},
   bag_belt:{n:'Bel Kesesi',w:2,h:1,q:1,c:2,emo:'👝',fd:'Küçük ve ucuz. 2 hücre yer açar.'},
   bag_pouch:{n:'Deri Kese',w:2,h:2,q:1,c:3,emo:'👝',fd:'4 hücre yer açar.'},
@@ -2001,15 +2012,15 @@ for(const k in BAGP){const g=BAGP[k];I[k]={k,n:g.n,q:g.q,c:g.c,t:['bag'],w:g.w,h
 const isBagK=k=>!!(I[k]&&I[k].bagp);
 const bagDim=g=>{const d=BAGP[g.key];return g.rot?[d.h,d.w]:[d.w,d.h]};
 function syncBag(){if(!S||!S.bags)return;const a=[];for(const g of S.bags){const[w,h]=bagDim(g);for(let y=g.y;y<g.y+h;y++)for(let x=g.x;x<g.x+w;x++)a.push(x+','+y)}S.bag=a}
-function bagFree(x,y,w,h,exUid){if(x<0||y<0||x+w>PW||y+h>PH)return false;for(const g of S.bags){if(g.uid===exUid)continue;const[gw,gh]=bagDim(g);if(x<g.x+gw&&g.x<x+w&&y<g.y+gh&&g.y<y+h)return false}return true}
-function bagSpot(k){const d=BAGP[k];for(const rot of d.w===d.h?[0]:[0,1]){const w=rot?d.h:d.w,h=rot?d.w:d.h;
-  // önce mevcut keselere bitişik yer ara
-  let best=null;for(let y=0;y+h<=PH;y++)for(let x=0;x+w<=PW;x++)if(bagFree(x,y,w,h)){const tch=S.bags.some(g=>{const[gw,gh]=bagDim(g);return (x<=g.x+gw&&g.x<=x+w&&y<=g.y+gh&&g.y<=y+h)});if(tch)return{x,y,rot};if(!best)best={x,y,rot}}
-  if(best)return best}return null}
-const bagOfItem=o=>{if(!S||!S.bags||o.where!=='pack')return null;const[w,h]=dim(o);for(const g of S.bags){const[gw,gh]=bagDim(g);if(o.x>=g.x&&o.y>=g.y&&o.x+w<=g.x+gw&&o.y+h<=g.y+gh)return g}return null};
+function bagFree(x,y,w,h,exUid,bags=S.bags){if(x<0||y<0||x+w>PW||y+h>PH)return false;for(const g of bags){if(g.uid===exUid)continue;const[gw,gh]=bagDim(g);if(x<g.x+gw&&g.x<x+w&&y<g.y+gh&&g.y<y+h)return false}return true}
+function bagSpot(k,bags=S.bags){const d=BAGP[k];let best=null;for(const rot of d.w===d.h?[0]:[0,1]){const w=rot?d.h:d.w,h=rot?d.w:d.h;
+  for(let y=PH-h;y>=0;y--)for(let x=0;x+w<=PW;x++)if(bagFree(x,y,w,h,-1,bags)){const tch=bags.filter(g=>{const[gw,gh]=bagDim(g);return (x<=g.x+gw&&g.x<=x+w&&y<=g.y+gh&&g.y<=y+h)&&((x===g.x+gw||x+w===g.x)&&y<g.y+gh&&g.y<y+h||(y===g.y+gh||y+h===g.y)&&x<g.x+gw&&g.x<x+w)}).length;
+    const sc=tch*10+y*.5-Math.abs(x+w/2-PW/2)*.3+Math.random()*.2;if(!bags.length||tch){if(!best||sc>best.sc)best={x,y,rot,sc}}}}
+  if(best){delete best.sc;return best}return null}
+const bagOfItem=(o,bags=S&&S.bags)=>{if(!bags||o.where!=='pack')return null;const[w,h]=dim(o);for(const g of bags){const[gw,gh]=bagDim(g);if(o.x>=g.x&&o.y>=g.y&&o.x+w<=g.x+gw&&o.y+h<=g.y+gh)return g}return null};
 const bagItems=g=>{const[gw,gh]=bagDim(g);return S.items.filter(o=>{if(o.where!=='pack')return false;const[w,h]=dim(o);return o.x<g.x+gw&&g.x<o.x+w&&o.y<g.y+gh&&g.y<o.y+h})};
 function bagFxOk(fx,b,s){if(!fx)return false;switch(fx.tag){case 'cd':return !!s.cd;case 'heal':return !!(b.heal||b.once);case 'block':return !!b.block;case 'shield':return !!b.block&&b.t.includes('shield');case 'weapon':return !!b.dmg;case 'ranged':return !!b.dmg&&b.t.includes('ranged');default:return b.t.includes(fx.tag)}}
-function bagHTML(cs){if(!S||!S.bags)return '';return S.bags.map(g=>{const d=BAGP[g.key],[w,h]=bagDim(g),sl=sel&&sel.t==='bag'&&sel.uid===g.uid;return `<div class="bagp q${d.q} ${d.rb?'rb':''} ${d.fx?'bfx':''} ${sl?'sel':''}" data-bag="${g.uid}" style="left:${g.x*cs}px;top:${g.y*cs}px;width:${w*cs}px;height:${h*cs}px;--q:${Q[d.q].c}" title="${d.n}: ${d.fd}">${d.fx?`<span class="bgic">${d.emo}</span>`:''}</div>`}).join('')}
+function bagHTML(cs,bags=S&&S.bags){if(!bags)return '';return bags.map(g=>{const d=BAGP[g.key],[w,h]=bagDim(g),sl=sel&&sel.t==='bag'&&sel.uid===g.uid;return `<div class="bagp q${d.q} ${d.rb?'rb':''} ${d.fx?'bfx':''} ${sl?'sel':''}" data-bag="${g.uid}" style="left:${g.x*cs}px;top:${g.y*cs}px;width:${w*cs}px;height:${h*cs}px;--q:${Q[d.q].c}" title="${d.n}: ${d.fd}">${d.fx?`<span class="bgic">${d.emo}</span>`:''}</div>`}).join('')}
 
 
 /* ---- Örs Tarifleri: iki farklı eşya yan yana -> yeni eşya ---- */
@@ -2262,7 +2273,7 @@ function calc(list,race,M){
     }
     if(per){s.dmg+=sc(b.per.dmg,lm)*per;s.src.push(per+' komşu kalkan')}
     for(const[u,l]of UYA)if(u.ap(s,b,l))s.src.push(u.ic+' '+u.n);
-    if(!list.en&&S&&list===S.items&&S.bags){const g=bagOfItem(o),fx=g&&BAGP[g.key].fx;if(fx&&bagFxOk(fx,b,s)){for(const st of['dmg','block','spd','dmgp','hp','burn','poison'])if(fx[st])s[st]+=fx[st];s.src.push(BAGP[g.key].emo+' '+BAGP[g.key].n)}}
+    {const bgs=list.bags||(S&&list===S.items&&S.bags);const g=bgs&&bagOfItem(o,bgs),fx=g&&BAGP[g.key].fx;if(fx&&bagFxOk(fx,b,s)){for(const st of['dmg','block','spd','dmgp','hp','burn','poison'])if(fx[st])s[st]+=fx[st];s.src.push(BAGP[g.key].emo+' '+BAGP[g.key].n)}}
     if(R.rspd&&b.t.includes('ranged'))s.spd+=R.rspd;
     if(gspd&&s.cd){s.spd+=gspd;s.src.push('Zaman Kırığı')}
     if(gdmgp&&b.dmg){s.dmgp+=gdmgp;s.src.push('Kan Ayı')}
@@ -2349,9 +2360,12 @@ function bestPlace(list,k){
 }
 
 // Erken turlar daha kolay (dereceli hariç); ilk seferlerde biraz daha
-const EZ=r=>(S&&S.mode==='rank')?1:Math.min(1,.45+r*.06)*((META.runs||0)<3?.82:1);
+const EZ=r=>(S&&S.mode==='rank')?1:Math.min(1,.4+r*.06)*((META.runs||0)<3?.75:1);
 function genEnemy(round,boss,elite){
   const race=boss||rnd(Object.keys(RACES)),list=[];list.en=1;let uid=1;
+  {const rk=BAGP['bag_'+race]?'bag_'+race:'bag_all';list.bags=[rk==='bag_all'?{uid:900,key:rk,x:1,y:PH-5,rot:0}:{uid:900,key:rk,x:2,y:PH-4,rot:0}];
+   const nb=Math.min(7,Math.floor((round-1)/2.5)+(boss?2:elite?1:0)),pool=Object.keys(BAGP).filter(k=>!BAGP[k].rb&&(BAGP[k].q<3||round>=6));
+   for(let i=0;i<nb;i++){const k=rnd(pool),q=bagSpot(k,list.bags);if(q)list.bags.push({uid:901+i,key:k,...q})}}
   const li=S&&S.mode==='rank'?leagueOf(rkMeta().p):0,slv=li?Math.min(7,1+li):0;list.li=li;
   const add=k=>{
     const ex=list.find(o=>o.key===k&&(o.lv||1)<3);
@@ -2373,6 +2387,7 @@ function genEnemy(round,boss,elite){
     if(!it)break;
     if(theme&&!useBM&&Math.random()<li*.1)for(let t=0;t<5&&!theme.te(I[it.k]);t++){const j=pick(race,round,budget,false,slv);if(j)it=j}
     if(add(it.k))budget-=it.c;
+    else{const up=list.filter(o=>!I[o.key].pet&&!I[o.key].fate&&(o.lv||1)<3);const tg=up.length?rnd(up):null,lc=tg?I[tg.key].c*(tg.lv||1):99;if(tg&&budget>=lc){tg.lv=(tg.lv||1)+1;budget-=lc}else budget-=it.c}
   }
   const d=S?S.dark||0:0,cls=boss?null:rnd(CLASSES[race]).id;
   const np=Math.floor((round-1)/3)+(d>=2?1:0)+(boss||elite?1:0),perks=shuffle(PERKS.filter(p=>!p.r&&!p.pl)).slice(0,np).map(p=>p.id);
@@ -2385,6 +2400,7 @@ function genEnemy(round,boss,elite){
   if(!unl('pet')){for(let i=list.length-1;i>=0;i--)if(I[list[i].key].pet)list.splice(i,1)}
   if(unl('rune')&&round>=Math.max(3,6-li))list.forEach(o=>{const rr=runesFor(I[o.key]);if(rr.length&&Math.random()<Math.min(.7,.08+round*.015+li*.05))o.ru=rnd(rr)});
   const M=addFx(modsOf(perks,cls,ex),boss?BOSS[boss].fx:null);
+  if(GRAV)settleList(list,'pack');
   return{name:boss?BOSS[boss].n:(elite?'Elit ':'')+rnd(NAMES[race]),race,list,M,cls,perks};
 }
 
@@ -2655,7 +2671,7 @@ const BAG0=()=>{const a=[];for(let y=0;y<4;y++)for(let x=0;x<5;x++)a.push(x+','+
 let _bsRef=null,_bs=null,armCell=null;
 const bagSet=()=>{if(!S||!S.bag)return null;if(_bsRef!==S.bag||_bs.size!==S.bag.length){_bsRef=S.bag;_bs=new Set(S.bag)}return _bs};
 const cellOpen=(x,y)=>{const b=bagSet();return !b||b.has(x+','+y)};
-function rectOpen(list,where,x,y,w,h){if(where!=='pack'||list.en)return true;const b=bagSet();if(!b)return true;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(!b.has(i+','+j))return false;return true}
+function rectOpen(list,where,x,y,w,h){if(where!=='pack')return true;if(list.en){if(!list.bags)return true;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(!list.bags.some(g=>{const[gw,gh]=bagDim(g);return i>=g.x&&i<g.x+gw&&j>=g.y&&j<g.y+gh}))return false;return true}const b=bagSet();if(!b)return true;for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)if(!b.has(i+','+j))return false;return true}
 const cellCost=()=>S.freeCells>0?0:3+(S.bought||0);
 const canOpen=(x,y)=>!cellOpen(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const a=x+dx,b=y+dy;return a>=0&&b>=0&&a<PW&&b<PH&&cellOpen(a,b)});
 function lockHTML(){if(S&&S.bags)return bagHTML(C);const b=bagSet();if(!b)return '';let h='';for(let y=0;y<PH;y++)for(let x=0;x<PW;x++){const k=x+','+y;if(b.has(k))continue;const can=canOpen(x,y),arm=armCell===k,c=cellCost();
@@ -2843,7 +2859,7 @@ function toast(t){const el=$('#toast');if($('#ovl.on')){setTimeout(()=>toast(t),
 
 function shopBag(old){if(!S.bags)return;if(old&&old[5]&&old[5].lock){S.shop[5]=old[5];return}
   const ks=Object.keys(BAGP).filter(k=>!BAGP[k].rb&&(BAGP[k].q<3||S.round>=5)&&bagSpot(k));
-  if(ks.length&&Math.random()<(S.round===1?.6:S.round<=4?.3:.22)){const w=ks.map(k=>BAGP[k].q===1?(S.round<=3?3:1.5):BAGP[k].q===2?1.2:.45);let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t,k=ks[0];for(let n=0;n<ks.length;n++){r-=w[n];if(r<=0){k=ks[n];break}}S.shop[5]={k,p:BAGP[k].c,sale:false};return}
+  if(ks.length&&Math.random()<(S.round===1?.6:S.round<=4?.4:.25)){const w=ks.map(k=>BAGP[k].q===1?(S.round<=3?3:1.5):BAGP[k].q===2?1.2:.45);let t=w.reduce((a,b)=>a+b,0),r=Math.random()*t,k=ks[0];for(let n=0;n<ks.length;n++){r-=w[n];if(r<=0){k=ks[n];break}}S.shop[5]={k,p:BAGP[k].c,sale:false};return}
   const it=pick(S.race,S.round+SHOP_B[S.shopLv||1],null,false,S.shopLv||1);S.shop[5]={k:it.k,p:it.c,sale:false}}
 function rollShop(){
   const up=(S.dark||0)>=5?1:0,old=S.shop||[],rb=SHOP_B[S.shopLv||1];PICK_NOPET=old.some(x=>x&&x.lock&&I[x.k]&&I[x.k].pet);S.shop=Array.from({length:5},(_,i)=>{if(old[i]&&old[i].lock)return old[i];const it=pick(S.race,S.round+rb,null,false,S.shopLv||1);if(I[it.k].pet)PICK_NOPET=true;const sale=Math.random()<.14;return{k:it.k,p:Math.max(1,Math.ceil(((sale?Math.ceil(it.c/2):it.c)+up)*((S.shopLv||1)>=7?.85:1))),sale}});PICK_NOPET=false;shopBag(old);
@@ -2860,7 +2876,7 @@ function rollBM(){
 function newRun(race){
   const d=META.dark||0,ml=5+(META.up.life||0)-(d>=3?1:0);
   S={race,cls:pickC[race]||CLASSES[race][0].id,round:1,act:1,stage:1,lvl:1,xp:0,perks:[],q:[],dark:d,gold:12+3*(META.up.gold||0),lives:ml,maxLives:ml,wins:0,bossKills:0,uid:1,items:[],shop:[],bm:[],bmFresh:false,bmUnlocked:false,hist:[],bag:[],bags:[],freeCells:0,bought:0,freeRR:!!META.up.reroll,map:genMap(),pos:null,pick:null,trail:[]};armCell=null;
-  S.bags=[{uid:S.uid++,key:BAGP['bag_'+race]?'bag_'+race:'bag_pouch',x:0,y:0,rot:0}];if(META.up.bag)S.bags.push({uid:S.uid++,key:'bag_pouch',x:5,y:0,rot:0});if(META.up.bag>=2)S.bags.push({uid:S.uid++,key:'bag_belt',x:5,y:2,rot:0});syncBag();
+  S.bags=[{uid:S.uid++,key:BAGP['bag_'+race]?'bag_'+race:'bag_pouch',x:2,y:PH-4,rot:0}];if(META.up.bag){const q=bagSpot('bag_pouch');if(q)S.bags.push({uid:S.uid++,key:'bag_pouch',...q})}if(META.up.bag>=2){const q=bagSpot('bag_belt');if(q)S.bags.push({uid:S.uid++,key:'bag_belt',...q})}syncBag();
   for(const k of RACES[race].start){const p=findSpot(S.items,'pack',k);if(p)S.items.push({uid:S.uid++,key:k,lv:1,...p,where:'pack'})}
   rollShop();rollBM();shopTab='shop';sel=null;save();SFX.play('coin');renderCamp();
 }
@@ -3110,7 +3126,7 @@ function dailyHTML(){const D=dailyInfo(),R=DRULES[D.rule],m=dMeta(),sv=load(),li
 function newDaily(){const D=dailyInfo(),m=dMeta();if(m.d===D.d){toast(m.done?'Bugünün seferini zaten tamamladın.':'Bugünkü denemen zaten başladı.');return}
   const old=pickC[D.race];pickC[D.race]=D.cls;const dk=META.dark;META.dark=0;newRun(D.race);META.dark=dk;pickC[D.race]=old;
   S.mode='daily';S.day=D.d;S.rule=D.rule;S.cls=D.cls;S.dark=0;S.map=genMap();S.pos=null;S.pick=null;S.trail=[];
-  if(DRULES[D.rule].bag){S.bags=[{uid:S.uid++,key:'bag_all',x:0,y:0,rot:0}];syncBag()}
+  if(DRULES[D.rule].bag){S.bags=[{uid:S.uid++,key:'bag_all',x:1,y:2,rot:0}];syncBag()}
   META.daily={d:D.d,done:false,s:0,best:m.best||0};saveMeta();rollShop();save();renderCamp();toast(`📅 ${DRULES[D.rule].ic} ${DRULES[D.rule].n}: ${DRULES[D.rule].d}`)}
 
 const RUNES={
@@ -3280,7 +3296,7 @@ function renderMenu(){
   const sv=load();
   $('#app').innerHTML=`<section class="mmenu">${TTL_IMG()}${AMB()}${EMB()}
     <button class="btn alt mm-gear" data-act="mset" title="Ayarlar">⚙️</button>
-    ${MSET?`<div class="mm-set">${sfxBtnHTML()}${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button><button class="btn alt" data-act="allopen">${META.allOpen?'🔓 Tüm sistemler açık':'🔒 Sistemler kademeli açılır'}</button></div>`:''}
+    ${MSET?`<div class="mm-set">${sfxBtnHTML()}${isStandalone()?'':'<button class="btn alt" data-act="install">📲 Ana ekrana ekle</button>'}<button class="btn alt" data-act="tutor">❔ Öğretici</button><button class="btn alt" data-act="grav">${GRAV?'🪨 Yerçekimi: Açık':'🪶 Yerçekimi: Kapalı'}</button><button class="btn alt" data-act="allopen">${META.allOpen?'🔓 Tüm sistemler açık':'🔒 Sistemler kademeli açılır'}</button></div>`:''}
     <div class="mm-in"><div class="mm-logo"><h1>Gölge Çağı</h1><p>Çanta Savaşları</p></div>
     <div class="mm-btns">
       ${sv?`<button class="btn gold" data-act="resume">▶ ${sv.mode==='rank'?`Dereceliye devam · ${RACES[sv.race].n}, 🏆 ${sv.tr||0}`:sv.mode==='daily'?`Günlük Sefere devam · ${RACES[sv.race].n}`:`Sefere devam · ${RACES[sv.race].n}, Bölüm ${sv.act||1}`}</button>`:''}
@@ -3477,6 +3493,7 @@ function merchSay(bm){if(bm)return 'Pssst… bu mallar gölgelerden geldi.';if(S
 function merchFig(bm){const u=ART.npc&&ART.npc[bm?'smuggler':'merchant'];return u?`<img class="m-img" src="${u}" alt="Tüccar">`:`<div class="m-ph">${bm?'🕵️':'🧔'}</div>`}
 function renderCamp(){
   try{autoGrow()}catch(_){}
+  settleAll();
   MUS.set('camp');
   setTimeout(watchCamp,0);
   if(tutI<0&&S.round===1&&S.act===1&&!localStorage.getItem(TUT_KEY))setTimeout(()=>tutStart(),700);
@@ -3556,6 +3573,7 @@ function renderCamp(){
       <div class="merchant"><div class="sell" id="sell"><span class="sell-ic">💰</span><span>Satmak için<br>buraya sürükle</span></div><div class="m-say">${merchSay(isBM)}</div>${merchFig(isBM)}</div>
     </section>
   </main>${sel?`<div class="info-pop" role="dialog"><button class="ip-x" data-act="desel" aria-label="Kapat">✕</button>${sel.t==='bag'?(S.bags.find(g=>g.uid===sel.uid)?bagInfoHTML(S.bags.find(g=>g.uid===sel.uid)):''):infoHTML(st)}</div>`:''}${MAPO&&S.map&&S.stage<STAGES&&S.mode!=='rank'?`<div class="map-ov"><div class="map-in"><div class="map-hd"><b>Yol Haritası</b><button class="btn alt" data-act="mapx">✕</button></div>${mapHTML()}<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button></div></div>`:''}`;
+  if(FALLS.length)requestAnimationFrame(playFalls);
 
 }
 
@@ -3764,6 +3782,18 @@ window.addEventListener('pointerup',e=>{
 
 
 /* ---- Kese sürükleme: kese taşınınca içindeki eşyalar da gelir ---- */
+
+/* ---- Yerçekimi: eşyalar kesenin dibine düşer, üst üste yığılır ---- */
+let GRAV=(()=>{try{return localStorage.getItem('golge-grav')!=='0'}catch(_){return true}})();
+function settleList(list,where){const y0=new Map(list.filter(o=>o.where===where).map(o=>[o.uid,o.y]));let ch=true,g=0;
+  while(ch&&g++<80){ch=false;const its=list.filter(o=>o.where===where).sort((a,b)=>(b.y+dim(b)[1])-(a.y+dim(a)[1]));
+    for(const o of its){const[w,h]=dim(o);while(fits(list,where,o.x,o.y+1,w,h,o.uid)){o.y++;ch=true}}}
+  return list.filter(o=>o.where===where&&o.y!==y0.get(o.uid)).map(o=>[o.uid,o.y-y0.get(o.uid)])}
+let FALLS=[];
+function settleAll(){if(!GRAV||!S||!S.items)return;const m=[...settleList(S.items,'pack'),...settleList(S.items,'box')];if(m.length){FALLS=m;save()}}
+function playFalls(){const f=FALLS;FALLS=[];if(REDUCED)return;for(const[uid,dy]of f){const el=document.querySelector(`.grid [data-uid="${uid}"]`);if(!el||!el.animate)continue;const d=Math.min(520,200+dy*70);
+  el.animate([{translate:`0 ${-dy*C}px`,scale:'1 1',easing:'cubic-bezier(.55,0,1,.6)'},{translate:'0 0',scale:'1.06 .9',offset:.62,easing:'ease-out'},{translate:'0 -5px',scale:'.97 1.04',offset:.8,easing:'ease-in'},{translate:'0 0',scale:'1 1'}],{duration:d});setTimeout(()=>{try{SFX.play('drop')}catch(_){}},d*.6)}}
+function jiggle(uids){if(REDUCED)return;for(const u of uids){const el=document.querySelector(`#g-pack [data-uid="${u}"]`);if(el&&el.animate)el.animate([{rotate:'0deg'},{rotate:(Math.random()<.5?-4:4)+'deg',offset:.3},{rotate:'0deg'}],{duration:300,easing:'ease-out'})}}
 let bdrag=null;
 function bagDown(e,be){const g=S.bags.find(x=>x.uid===+be.dataset.bag);if(!g)return;const gr=$('#g-pack').getBoundingClientRect();
   const inside=S.items.filter(o=>{if(o.where!=='pack')return false;const[w,h]=dim(o),[gw,gh]=bagDim(g);return o.x>=g.x&&o.y>=g.y&&o.x+w<=g.x+gw&&o.y+h<=g.y+gh});
@@ -3783,7 +3813,7 @@ window.addEventListener('pointerup',e=>{const d=bdrag;if(!d||e.pointerId!==d.id)
     // kesenin üstüne taşan (yarısı dışarıda) eşyalar sandığa iner
     const strad=bagItems(d.g).filter(o=>!d.inside.includes(o));
     for(const o of strad){const q=findSpot(S.items,'box',o.key,o);if(!q){doUndo();toast('Kesenin kenarına taşan eşya var ve sandıkta yer yok.');return}Object.assign(o,q,{where:'box'})}
-    d.g.x=t.x;d.g.y=t.y;for(const o of d.inside){o.x+=dx;o.y+=dy}syncBag();save();SFX.play('drop');if(strad.length)toast('Kenara taşan eşya sandığa kondu')}
+    d.g.x=t.x;d.g.y=t.y;for(const o of d.inside){o.x+=dx;o.y+=dy}syncBag();save();SFX.play('drop');if(strad.length)toast('Kenara taşan eşya sandığa kondu');const ju=d.inside.map(o=>o.uid);setTimeout(()=>jiggle(ju),30)}
   else if(!t.ok){SFX.play('error');toast('Kese oraya sığmıyor')}
   renderCamp()});
 function rotateBag(g){const d=BAGP[g.key];if(d.w===d.h)return;if(bagItems(g).length){SFX.play('error');toast('Döndürmek için önce keseyi boşalt');return}
@@ -3850,6 +3880,7 @@ app.addEventListener('click',e=>{
   const act=a.dataset.act;
   if(S&&S.items&&['buy','buyupg','reroll','bmreroll','craft','merge'].includes(act))snap({buy:'Satın alma',buyupg:'Satın alma',reroll:'Yenileme',bmreroll:'Yenileme',craft:'Dövme',merge:'Birleştirme'}[act]);
   if(act==='title-go'){MSCR='menu';SFX.play('coin');try{MUS.set('camp')}catch(_){}renderStart();return}
+  if(act==='grav'){GRAV=!GRAV;try{localStorage.setItem('golge-grav',GRAV?'1':'0')}catch(_){}renderStart();return}
   if(act==='allopen'){META.allOpen=!META.allOpen;saveMeta();renderStart();return}
   if(act==='mset'){MSET=!MSET;renderStart();return}
   if(act==='mplay'){MSCR='race';MSET=false;SFX.play('rotate');renderStart();scrollTo(0,0);return}
@@ -3918,7 +3949,7 @@ window.addEventListener('resize',()=>{if(!drag&&S&&!$('#arena').classList.contai
 /* ---- Savaş Motoru ---- */
 function fighter(name,race,round,list,M={}){
   const R=RC(race),st=calc(list,race,M),max=maxHp(race,round);let hpm=1;
-  const f={
+  const f={bags:list.bags||(S&&list===S.items?S.bags:null),
     name,race,max,hp:max,block:R.sblock||0,poison:0,burn:0,freeze:0,stun:0,
     thorns:0,regen:R.sregen||0,dr:0,en:0,enRate:0,emp:0,exec:0,refl:0,dbl:0,dodge:0,rageAt:.5,rage:!!R.rage,revive:0,fatDelay:0,items:[]
   };
@@ -4111,14 +4142,14 @@ function step(dt){
 }
 
 function fcHTML(si,m){
-  const f=B.f[si],R=RC(f.race);
+  const f=B.f[si],R=RC(f.race),bx=(()=>{let a=[PW,PH,0,0];const ext=(x,y,w,h)=>{a[0]=Math.min(a[0],x);a[1]=Math.min(a[1],y);a[2]=Math.max(a[2],x+w);a[3]=Math.max(a[3],y+h)};(f.bags||[]).forEach(g=>{const[w,h]=bagDim(g);ext(g.x,g.y,w,h)});f.items.forEach(o=>{const[w,h]=dim(o);ext(o.x,o.y,w,h)});return a[2]>a[0]?a:[0,0,PW,PH]})();
   return `<div class="fc" id="fc${si}">
     <div class="pan"><div class="hd">${sig(f.race)}<div><b>${esc(f.name)}</b><small>${f.boss?R.t:R.n+(f.cls?' · '+CLS[f.cls].n:'')} · ${R.ult.n}</small></div></div>
     ${f.perks&&f.perks.length?`<div class="fpk">${f.perks.map(id=>`<span title="${PERK[id].n}: ${PERK[id].d}">${art('perks',id,PERK[id].ic)}</span>`).join('')}</div>`:''}
     <div class="bar"><i></i><b></b></div>
     <div class="ebar" id="eb${si}"><i></i><b></b></div>
     <div class="bd"><span class="bk"></span><span class="ps"></span><span class="br"></span><span class="frz"></span><span class="th"></span><span class="st"></span><span class="rg"></span><span class="bf"></span></div></div>
-    <div class="mg" style="width:${PW*m}px;height:${PH*m}px">${si===0&&S&&S.bags&&!B.fast?bagHTML(m).replace(/data-bag="\d+"/g,''):''}${f.items.map(o=>{const b=I[o.key],[w,h]=dim(o),lv=o.lv||1;return `<div class="mi q${b.q} lv${lv} ${tyOf(b)}" data-i="${o.idx}" style="left:${o.x*m}px;top:${o.y*m}px;width:${w*m}px;height:${h*m}px;--q:${Q[b.q].c};--qg:${Q[b.q].g}" title="${b.n} ${lvTxt(lv)}"><div class="fr"></div>${o.s&&o.s.cd?'<i class="cdf"></i>':''}${lv>1?`<span class="lv-badge lv-${lv}">${lvTxt(lv)}</span>`:''}<div class="ico" style="width:${b.w*m}px;height:${b.h*m}px;transform:translate(-50%,-50%) rotate(${o.rot?90:0}deg)">${oicon(o,1)}</div></div>`}).join('')}</div>
+    <div class="mg" style="width:${(bx[2]-bx[0])*m}px;height:${(bx[3]-bx[1])*m}px"><div class="mgi" style="position:absolute;left:${-bx[0]*m}px;top:${-bx[1]*m}px;width:${PW*m}px;height:${PH*m}px">${f.bags&&!B.fast?bagHTML(m,f.bags).replace(/data-bag="\d+"/g,''):''}${f.items.map(o=>{const b=I[o.key],[w,h]=dim(o),lv=o.lv||1;return `<div class="mi q${b.q} lv${lv} ${tyOf(b)}" data-i="${o.idx}" style="left:${o.x*m}px;top:${o.y*m}px;width:${w*m}px;height:${h*m}px;--q:${Q[b.q].c};--qg:${Q[b.q].g}" title="${b.n} ${lvTxt(lv)}"><div class="fr"></div>${o.s&&o.s.cd?'<i class="cdf"></i>':''}${lv>1?`<span class="lv-badge lv-${lv}">${lvTxt(lv)}</span>`:''}<div class="ico" style="width:${b.w*m}px;height:${b.h*m}px;transform:translate(-50%,-50%) rotate(${o.rot?90:0}deg)">${oicon(o,1)}</div></div>`}).join('')}</div></div>
   </div>`;
 }
 
@@ -4318,7 +4349,7 @@ function bossIntro(){const st=$('#stage');if(!st||!B||!B.boss||REDUCED||speed>=3
 function startBattle(){
   S.undo=null;const boss=S.mode==='rank'?rankBoss():S.stage>=STAGES?ACTS[S.act-1].boss:null,nd=boss?null:curNode(),elite=!!(nd&&nd.t==='elite'),en=genEnemy(S.round,boss,elite),PM=pmods(true);S.buff=0;S.curse=0;save();
   B={boss,elite,f:[fighter('Sen',S.race,S.round,S.items,PM),fighter(en.name,en.race,S.round,en.list,en.M)],t:0,tick:0,fat:0,over:false,done:false,fast:false,log:[],lv:0,lr:-1,fx:[],vfx:[],fl:[],sh:new Set(),uf:new Set(),ev:[]};
-  const m=Math.max(14,Math.min(64,Math.floor(innerWidth*.4/PW),Math.floor(innerHeight*.5/PH)));
+  const m=Math.max(14,Math.min(60,Math.floor(innerWidth*.36/7),Math.floor((innerHeight-(innerHeight<=560?190:300))/5)));
   document.documentElement.style.setProperty('--m',m+'px');
   MUS.set(boss?'boss':'battle');
   document.body.classList.add('in-battle');
