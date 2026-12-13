@@ -1139,6 +1139,97 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .card .rec-tag{background:#1f7a43!important;color:#eafff0!important}
 .newach.unl{color:#9fe8ff;border-color:#3a8aa8}
 .snd.mini .sfx-btn{min-width:40px;padding:6px 9px!important;font-size:16px}
+
+/* ===== ODA DÜZENİ (sahne) ===== */
+.camp.scene{max-width:1560px;gap:14px 18px;grid-template-columns:min-content min-content minmax(340px,1fr);grid-template-areas:"bag mid shop" "hero box shop";align-items:stretch;padding-top:12px}
+.scene .bag{grid-area:bag;align-self:start}.scene .hero{grid-area:hero}.scene .mid{grid-area:mid}.scene .boxw{grid-area:box}.scene .shopw{grid-area:shop}
+.camp.scene::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(60% 50% at 50% 12%,rgba(255,190,110,.16),transparent 70%),
+  radial-gradient(40% 40% at 85% 75%,rgba(255,160,70,.10),transparent 70%),
+  repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 2px,transparent 2px 120px),
+  linear-gradient(180deg,#3b2717 0%,#2a1b10 62%,#1d130b 62.2%,#24180e 100%)}
+.camp.scene.has-room::before{background:var(--room) center/cover no-repeat,#1d130b}
+/* orta: büyük Savaşa Çık levhası */
+.scene .mid{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding-top:6px}
+.scene .startb{font-size:22px;padding:18px 30px;min-width:min(320px,100%);border-radius:16px;letter-spacing:.5px;animation:startPulse 2.4s ease-in-out infinite}
+@keyframes startPulse{50%{box-shadow:0 0 0 2px rgba(255,200,120,.35),0 0 28px rgba(255,120,60,.45)}}
+.scene .mid .bookrow{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.scene .mid .bookrow .btn{padding:8px 12px;font-size:14px}
+.scene .mid .go:not(.startb){width:100%}
+/* kahraman */
+.scene .hero{display:flex;gap:12px;align-items:flex-end}
+.hero-fig{width:150px;height:143px;flex:none;position:relative;filter:drop-shadow(0 8px 6px rgba(0,0,0,.6))}
+.hero-fig::after{content:'';position:absolute;left:18%;right:18%;bottom:2px;height:12px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.55),transparent 70%);z-index:-1}
+.hfs{position:absolute;inset:0;background-size:600% 400%;background-repeat:no-repeat;animation:hfIdle .9s steps(6) infinite}
+@keyframes hfIdle{from{background-position:0% 0%}to{background-position:120% 0%}}
+.hero-fig .pose{position:absolute;inset:0}
+.hero-card{flex:1;min-width:0;background:linear-gradient(180deg,rgba(43,28,17,.94),rgba(26,16,9,.96));border:2px solid #4a3220;border-radius:14px;padding:10px 12px;display:grid;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.hc-top{display:flex;align-items:center;gap:8px}.hc-top>div{display:grid}.hc-top b{font:800 16px 'Cinzel',serif;color:#f6e6c6}.hc-top small{color:#bfa47c}
+.hc-top svg,.hc-top img{width:34px;height:34px}
+.hc-lv{margin-left:auto;font-weight:800;color:var(--gold);border:1px solid #6b4c2a;border-radius:8px;padding:2px 8px}
+.hero-card .sum{margin:0}
+.hc-more summary{cursor:pointer;color:#cdb38a;font-size:13px;font-weight:700}.hc-more[open]{display:grid;gap:8px}
+/* sandık */
+.scene .boxw{display:flex;gap:12px;align-items:flex-end;background:none;border:none;box-shadow:none;padding:0}
+.scene .boxw::before{display:none}
+.scene .crate{position:relative;padding:12px;border-radius:12px;border:3px solid #2a1a0d;background:repeating-linear-gradient(0deg,#6b4527 0 22px,#5a3820 22px 24px,#6b4527 24px 46px),#5b3a21;box-shadow:inset 0 0 0 3px rgba(20,12,6,.5),inset 0 0 30px rgba(0,0,0,.45),0 10px 20px rgba(0,0,0,.6)}
+.scene .crate .lbl{margin-bottom:6px}
+.scene .crate #g-box{background:rgba(20,12,6,.45);border-radius:8px}
+.scene .sell{margin:0 auto 10px 0;display:grid;place-items:center;gap:4px;width:110px;min-height:110px;flex:none;border-radius:14px;border:3px solid #3a2a1a;background:linear-gradient(180deg,#4b3624,#2a1c11);font-size:13px;line-height:1.15}
+.scene .sell .sell-ic{font-size:34px}
+/* tüccar & raflar */
+.scene .shopw{position:relative;align-content:start;background:linear-gradient(180deg,rgba(52,35,22,.92),rgba(30,19,11,.95));padding:14px 14px 0}
+.scene .shd-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-left:auto}
+.scene .shop{--rowh:150px;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:var(--rowh);gap:0 10px;padding:0 6px;
+  background:repeating-linear-gradient(180deg,transparent 0 calc(var(--rowh) - 16px),#7a5030 calc(var(--rowh) - 16px),#5a3820 calc(var(--rowh) - 8px),rgba(0,0,0,.45) calc(var(--rowh) - 8px),transparent calc(var(--rowh) - 2px) var(--rowh))}
+.scene .shop .card{height:calc(var(--rowh) - 16px);background-image:none!important;background:none!important;border:none!important;border-radius:10px;box-shadow:none;align-content:end;padding:22px 2px 4px;animation:none}
+.scene .shop .card .pic{height:70px;position:relative}
+.scene .shop .card::after,.scene .shopw::after{display:none}
+.scene .shop .card .pic::before{content:'';position:absolute;left:22%;right:22%;bottom:-4px;height:16px;border-radius:50%;background:radial-gradient(var(--q),transparent 70%);opacity:.55}
+.scene .shop .card.q4 .pic::before,.scene .shop .card.q5 .pic::before,.scene .shop .card.q6 .pic::before{opacity:.9;animation:pedGlow 1.8s ease-in-out infinite alternate}
+@keyframes pedGlow{to{transform:scale(1.25);opacity:1}}
+.scene .shop .card .nm{font-size:12.5px;text-shadow:0 1px 3px #000}
+.scene .shop .card .pr{justify-self:center;background:linear-gradient(180deg,#e9cf8f,#b8904e);color:#2a1808;border:1.5px solid #4a3010;border-radius:6px;padding:1px 9px;font-size:14px;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.scene .shop .card .pr s{color:#6b4a22}
+.scene .shop .card:hover{transform:translateY(-3px)}
+.scene .shop .card.sel{outline:2px solid var(--gold);outline-offset:-2px;background:rgba(232,189,88,.08)!important}
+.scene .shop .card.recglow{box-shadow:none!important;outline:2px solid #46d27a;outline-offset:-2px;animation:recO 1.6s ease-in-out infinite}
+@keyframes recO{50%{outline-color:#9dffc4;background:rgba(70,210,122,.08)}}
+.scene .shop .card.sold{opacity:.35}
+.scene .merchant{display:flex;align-items:flex-end;gap:10px;justify-content:flex-end;margin-top:6px;min-height:120px}
+.m-img{height:190px;width:auto;margin-bottom:-2px;filter:drop-shadow(0 8px 8px rgba(0,0,0,.6))}
+.m-ph{font-size:84px;line-height:1;filter:drop-shadow(0 6px 6px rgba(0,0,0,.6));margin-bottom:6px}
+.m-say{max-width:220px;background:#f1e2bf;color:#2b1a0b;border-radius:12px;padding:8px 12px;font-size:13.5px;font-weight:600;position:relative;margin-bottom:60px;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.m-say::after{content:'';position:absolute;right:-8px;bottom:12px;border:8px solid transparent;border-left-color:#f1e2bf;border-right:0}
+.scene .shop .card .syn-ic{display:none}
+.scene .shop .card .race-tag{display:none}.scene .shop .card.rc .nm{color:var(--rcol)}
+.scene .mid .bookrow{display:grid;grid-template-columns:repeat(3,auto)}
+.map-in .wmap>.lbl,.map-in .wmap h3{display:none}
+/* bilgi baloncuğu */
+.info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
+.info-pop .info{margin:0}
+@keyframes ipIn{from{opacity:0;transform:translate(-50%,16px)}}
+.ip-x{position:sticky;float:right;top:6px;margin:6px 6px 0 0;z-index:2;border:none;background:#2b1a0e;color:#f2e3c2;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer}
+/* harita penceresi */
+.map-ov{position:fixed;inset:0;z-index:55;background:rgba(8,5,3,.72);display:grid;place-items:center;padding:14px;animation:ipFade .2s}
+@keyframes ipFade{from{opacity:0}}
+.map-in{width:min(780px,96vw);display:grid;gap:12px;background:linear-gradient(180deg,#2c1d12,#1a110a);border:2px solid #6b4a2a;border-radius:16px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.85)}
+.map-hd{display:flex;justify-content:space-between;align-items:center}.map-hd b{font:800 20px 'Cinzel',serif;color:#f4e2bd}
+.map-in .go{font-size:19px;padding:14px}
+.help-ul ul{display:grid;gap:8px;padding-left:18px}
+/* telefon / dar ekran */
+@media (max-width:1100px),(orientation:portrait){
+  .camp.scene{grid-template-columns:minmax(0,1fr);grid-template-areas:"mid" "bag" "shop" "box" "hero";padding-top:8px}
+  .scene .bag{justify-self:center}
+  .scene .startb{font-size:20px;padding:14px 20px;width:100%}
+  .scene .shop{--rowh:138px}
+  .scene .shop .card .pic{height:58px}
+  .scene .merchant{min-height:96px}.m-img{height:130px}.m-ph{font-size:64px}.m-say{margin-bottom:40px;font-size:12.5px}
+  .scene .boxw{justify-content:center}
+  .scene .sell{width:92px;min-height:92px}
+  .hero-fig{width:118px;height:113px}
+}
+@media (max-width:440px){.scene .shop .card .nm{font-size:11.5px}.scene .shop{gap:0 4px;padding:0}.scene .crate{padding:8px}}
 /* ===== Dereceli ekranı ===== */
 .rkscr{position:relative;min-height:100vh;padding:max(12px,env(safe-area-inset-top)) 16px 40px;max-width:760px;margin:0 auto;color:#f3e4c4}
 .rkscr h2{font-family:'Cinzel',Georgia,serif;text-align:center;font-size:30px;margin:4px 0 14px;color:#ffd98a;text-shadow:0 2px 8px #000}
@@ -2630,7 +2721,7 @@ function newRun(race){
   for(const k of RACES[race].start){const p=findSpot(S.items,'pack',k);if(p)S.items.push({uid:S.uid++,key:k,lv:1,...p,where:'pack'})}
   rollShop();rollBM();shopTab='shop';sel=null;save();SFX.play('coin');renderCamp();
 }
-function sizeCells(){C=Math.max(40,Math.min(60,Math.floor((Math.min(innerWidth,560)-56)/PW)));document.documentElement.style.setProperty('--c',C+'px')}
+function sizeCells(){C=Math.max(40,Math.min(60,Math.floor((Math.min(innerWidth,560)-56)/PW)));if(innerWidth>1100&&innerWidth>innerHeight)C=Math.max(40,Math.min(60,Math.floor((innerWidth-470)/(2*PW+1.6)),Math.floor((innerHeight-250)/(PH+SH+1.2))));document.documentElement.style.setProperty('--c',C+'px')}
 
 /* ---- Birleştirme / Yükseltme Yardımcıları ---- */
 const findTwin=o=>S.items.find(x=>x.uid!==o.uid&&x.key===o.key&&(x.lv||1)===(o.lv||1)&&(o.lv||1)<4);
@@ -2784,9 +2875,9 @@ const TUT=[
   {s:'#g-pack',t:'Sefer Çantası',x:'Çantadaki eşyalar savaşta <b>kendi kendine</b> çalışır: kılıçlar vurur, kalkanlar blok verir. Sen sadece çantayı akıllıca dizersin.',b:'İleri'},
   {s:'.shop',t:'Tüccar',x:'Bir eşyaya dokun, aşağıdaki <b>Satın al</b> düğmesine bas. Kartın altındaki simgeler hangi uyuma katkı verdiğini gösterir.',w:()=>itSig()!==tutN0},
   {s:'#g-pack',t:'Yerleştir',x:'Eşyaları <b>sürükleyerek</b> taşı. Bazı eşyalar <b>yan yana</b> durunca komşusunu güçlendirir; aralarında altın bir ışık çizgisi belirir. Aynı eşyadan ikisini üst üste bırakırsan birleşip güçlenir.',b:'Anladım'},
-  {s:'.uy-bar',t:'Uyumlar',x:'Aynı türden eşyaları topladıkça bonuslar açılır. Build adın da buna göre değişir.',b:'İleri'},
-  {s:'.wmap,.rankp',t:'Yol',x:'Seferde her durakta yolunu sen seçersin: ⚔️ savaş, 💀 elit, ❓ olay, 💰 hazine, 🔥 kamp ateşi. Dereceli modda ise rakipler sırayla gelir; her zafer bir 🏆 kupa. Sonda hep boss bekler.',b:'İleri'},
-  {s:'[data-act=fight]',t:'Savaşa!',x:'Hazırsan bu düğmeye bas. Savaşta enerji dolunca özel yeteneğini kullanabilirsin.',w:()=>document.body.classList.contains('in-battle')||!!$('#res .res')||(S&&S.hist&&S.hist.length>0)},
+  {s:'.hero-card',t:'Uyumlar',x:'Kahramanının gücü burada. Aynı türden eşyaları topladıkça <b>uyum</b> bonusları açılır; ayrıntılar alttaki küçük menüde.',b:'İleri'},
+  {s:'.startb,.rankp',t:'Yol',x:'<b>Savaşa Çık</b>\'a basınca yol haritası açılır; her durakta yolunu sen seçersin: ⚔️ savaş, 💀 elit, ❓ olay, 💰 hazine, 🔥 kamp ateşi. Dereceli modda ise rakipler sırayla gelir; her zafer bir 🏆 kupa. Sonda hep boss bekler.',b:'İleri'},
+  {s:'.startb',t:'Savaşa!',x:'Hazırsan bu düğmeye bas. Savaşta enerji dolunca özel yeteneğini kullanabilirsin.',w:()=>document.body.classList.contains('in-battle')||!!$('#res .res')||(S&&S.hist&&S.hist.length>0)},
   {s:'[data-act=kodeks]',t:'Tebrikler!',x:'İlk savaşını geride bıraktın. Keşfettiğin her eşya, rakip ve uyum <b>Kodeks</b>\'e yazılır; koleksiyonu tamamladıkça 💠 ruh taşı kazanırsın. İyi seferler!',b:'Bitir',fin:1}
 ];
 const itSig=()=>S?S.items.map(o=>o.key+(o.lv||1)).sort().join():'';
@@ -3221,6 +3312,26 @@ function watchCamp(){
   campIO=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('offs',!e.isIntersecting)),{rootMargin:'40px'});
   document.querySelectorAll('.camp>section,.camp>div,.shop,.wmap').forEach(el=>campIO.observe(el));
 }
+
+let MAPO=false;
+const HELP_UL=()=>`<ul>
+        <li><b>Örs & Birleştirme:</b> Aynı eşyadan 2 taneyi üst üste sürükleyerek <b>+1, +2, +3</b> seviyesine yükselt! Tüccardaki eşya sende varsa direkt <b>Satın Al & Yükselt</b> yapabilirsin.</li>
+        <li><b>Karaborsa:</b> ${unl('bm')?'4. turdan itibaren açılır':'2 sefer bitirince, ardından 4. turdan itibaren açılır'}; yüksek nadirlikte <b>Mitik</b> ve <b>Lanetli</b> eşyalar sunar.</li>
+        <li><b>Örs Tarifleri:</b> Farklı iki eşyayı (örn. Kısa Kılıç + Bileği Taşı) çantaya koy; yeşil ⚒ çıkınca eşyaya dokunup <b>Döv</b>'e bas. Dükkânda yeşil parlayan eşyalar elindeki bir eşyayla tarif oluşturur. Yeni ve çok daha güçlü bir eşya doğar.</li>
+        <li><b>Yol haritası:</b> Her bölüm dallanan bir haritadır. Her durakta yolunu sen seçersin: savaş, elit düşman, bilinmez olaylar, kamp ateşi ya da hazine. Haritanın sonunda boss bekler; boss'u yenemezsen geçemezsin.</li>
+        <li><b>Uyumlar:</b> Aynı türden eşyalar (mitik, menzilli, kalkan, zehirli…) çantada birbirini besler. 2 ve 4 eşyada güçlü bonuslar açılır; dükkân kartlarındaki simgeler hangi uyuma katkı yaptığını gösterir.</li>
+        <li><b>Boss:</b> Üçüncü boss Kızıl Ejder'i yenen destanı tamamlar.</li>
+        <li><b>Seviye & Yetenekler:</b> Her savaş deneyim kazandırır. Seviye atlayınca yetenek kartı seçersin; sınıfın ve kartların seni farklı bir kahramana dönüştürür.</li>
+        <li><b>Çanta:</b> Çantan küçük başlar. ＋ işaretli kilitli hücreye iki kez dokunarak altınla genişlet.</li>
+        <li><b>Yolculuk olayları:</b> Savaşlar arasında tüccarlar, lanetli sandıklar, zar masaları çıkar. Seçimlerin risklidir.</li>
+        <li><b>Ata Mabedi:</b> Sefer bitince ruh taşı kazanırsın; kalıcı güçler ve Karanlık zorluk seviyeleri açarsın.</li>
+        ${unl('altar')?`<li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>`:''}
+        <li><b>Özel Yetenek:</b> Savaşta enerji %100 olunca <b>Boşluk</b> tuşuna bas veya <b>Oto-Yetenek</b>'i aç!</li>
+      </ul>`;
+function heroFig(){const r=S.race;if(SPR[r]&&!ART.chars[r])return `<div class="hfs" style="background-image:url(${small(SPR[r].src)})"></div>`;return charSVG(r)}
+const MSAY=['Hoş geldin yolcu! Bir göz at.','Taze mallar, uygun fiyat!','Yeşil parlayan eşya tarifine uyar.','Aynısından ikinci al, birleştir!','Paran yetmiyorsa yenile, belki şans döner.'];
+function merchSay(bm){if(bm)return 'Pssst… bu mallar gölgelerden geldi.';if(S.round===1)return MSAY[0];return MSAY[(S.round+(S.shopLv||1))%MSAY.length]}
+function merchFig(bm){const u=ART.npc&&ART.npc[bm?'smuggler':'merchant'];return u?`<img class="m-img" src="${u}" alt="Tüccar">`:`<div class="m-ph">${bm?'🕵️':'🧔'}</div>`}
 function renderCamp(){
   try{autoGrow()}catch(_){}
   MUS.set('camp');
@@ -3250,17 +3361,31 @@ function renderCamp(){
     <span class="snd mini"><button class="btn alt sfx-btn" data-act="mute" title="Ses">${SFX.isMuted()?'🔇':'🔊'}</button><button class="btn alt sfx-btn" data-act="music" title="Müzik">${MUS.isOff()?'🎵̸':'🎵'}</button></span><button class="btn alt menu-btn" data-gomenu="ask" title="Ana menü">🏠 Menü</button>
     ${actBarHTML()}
   </header>
-  <main class="camp">
+  <main class="camp scene ${isBM?'bm-on':''}">
     <section class="bag">${rivetsHTML}
-      <div class="lbl"><b>Sefer Çantası</b><small>savaşa giren eşyalar</small></div>
+      <div class="lbl"><b>🎒 Sefer Çantası</b><small>savaşa giren eşyalar</small></div>
       <div class="grid" id="g-pack" style="width:${PW*C}px;height:${PH*C}px">${lockHTML()}${items('pack')}${linksSVG()}</div>
       ${S.round<=3?`<div class="bag-hint">Sürükle: Taşı · Üstüne Bırak: Birleştir / Yer Değiştir · R veya Sağ Tık: Döndür${bagSet()?` · <b>＋</b> işaretli kilitli hücreye iki kez dokunarak çantanı genişlet (${cellCost()?cellCost()+' altın':'bedava'})`:''}</div>`:''}
-      <div class="sum">${summary(st)}</div>
-      ${soyHTML()}
-      ${uyumHTML()}${questHTML()}
-      ${perksHTML()}
     </section>
-    ${infoHTML(st)}
+    <section class="hero">
+      <div class="hero-fig" style="--rc:${R.col}">${heroFig()}</div>
+      <div class="hero-card">
+        <div class="hc-top">${sig(S.race)}<div><b>${R.n}</b><small>${CLS[S.cls]?CLS[S.cls].n:R.t}</small></div><span class="hc-lv">Sv.${S.lvl}</span></div>
+        <div class="sum">${summary(st)}</div>
+        <details class="hc-more"><summary>Uyumlar · ırk bonusu · yetenekler</summary>${uyumHTML()}${soyHTML()}${questHTML()}${perksHTML()}</details>
+      </div>
+    </section>
+    <section class="mid">
+      ${S.mode==='rank'?rankHTML():''}
+      ${S.mode==='rank'?`<button class="btn go startb" data-act="fight">⚔️ Savaşa Çık</button>`:S.stage>=STAGES?`<button class="btn go bossgo startb" data-act="fight">☠ ${BOSS[ACTS[S.act-1].boss].n} ile Savaş</button>`:`<button class="btn go startb" data-act="${S.map?'mapo':'fight'}">⚔️ Savaşa Çık</button>`}
+      ${S.altar?'<button class="btn gold go altar-go" data-act="altar">✦ Kader Sunağı seni bekliyor</button>':''}
+      ${S.q.length?`<button class="btn gold go" data-act="queue">✦ Bekleyen seçim (${S.q.length})</button>`:''}
+      <div class="bookrow"><button class="btn alt" data-act="book">📜 Tarifler</button><button class="btn alt" data-act="kodeks">📖 Kodeks</button><button class="btn alt" data-act="help">❔ Nasıl oynanır</button></div>
+    </section>
+    <section class="boxw">
+      <div class="crate"><div class="lbl"><b>📦 Sandık</b><small>savaşa girmez</small></div>
+      <div class="grid" id="g-box" style="width:${PW*C}px;height:${SH*C}px">${items('box')}</div></div>
+    </section>
     <section class="shopw ${isBM?'bm-mode':''}">
       <div class="shd">
         <div class="shop-tabs">
@@ -3270,9 +3395,7 @@ function renderCamp(){
             :unl('bm')?`<button class="tab-btn locked" disabled title="4. Turda açılır">🔒 Karaborsa (4. Turda)</button>`:''
           }
         </div>
-        ${S.undo?`<button class="btn alt undo-btn" data-act="undo" title="Son işlemi geri al">↶ ${S.undo.label}</button>`:''}
-        ${!isBM?`<button class="btn shoplv" data-act="shopup" ${(S.shopLv||1)>=SHOP_MAX||S.gold<SHOP_C[S.shopLv||1]?'disabled':''} title="Tüccar seviyesi yükseldikçe daha nadir eşyalar ve yoldaşlar gelir. Sv.6: her turun ilk yenilemesi bedava. Sv.7: tüm fiyatlar %15 indirimli.">🏪 Sv.${S.shopLv||1}${(S.shopLv||1)<SHOP_MAX?` ↑ ${SHOP_C[S.shopLv||1]} ${COIN}`:' · Maks'}</button>`:''}
-        <button class="btn ${isBM?'bm-btn':'alt'}" data-act="${isBM?'bmreroll':'reroll'}" ${S.gold<rerollCost?'disabled':''}>Yenile · ${rerollCost} ${COIN}</button>
+        <span class="shd-r">${S.undo?`<button class="btn alt undo-btn" data-act="undo" title="Son işlemi geri al">↶ ${S.undo.label}</button>`:''}${!isBM?`<button class="btn shoplv" data-act="shopup" ${(S.shopLv||1)>=SHOP_MAX||S.gold<SHOP_C[S.shopLv||1]?'disabled':''} title="Tüccar seviyesi yükseldikçe daha nadir eşyalar ve yoldaşlar gelir. Sv.6: her turun ilk yenilemesi bedava. Sv.7: tüm fiyatlar %15 indirimli.">🏪 Sv.${S.shopLv||1}${(S.shopLv||1)<SHOP_MAX?` ↑ ${SHOP_C[S.shopLv||1]} ${COIN}`:' · Maks'}</button>`:''}<button class="btn ${isBM?'bm-btn':'alt'}" data-act="${isBM?'bmreroll':'reroll'}" ${S.gold<rerollCost?'disabled':''}>Yenile · ${rerollCost} ${COIN}</button></span>
       </div>
       ${isBM?`<div class="bm-banner">☠️ <b>Karaborsa:</b> Gölgelerden gelen Destansı, Efsanevi, Mitik ve Lanetli kaçak mallar.</div>`:''}
       <div class="shop">${stock.map((sh,i)=>{
@@ -3287,32 +3410,9 @@ function renderCamp(){
           ${b.r?`<span class="race-tag" style="--rc:${RACES[b.r].col}">${RACES[b.r].n}</span>`:''}
         </button>`;
       }).join('')}</div>
-      ${S.altar?'<button class="btn gold go altar-go" data-act="altar">✦ Kader Sunağı seni bekliyor</button>':''}
-      ${S.q.length?`<button class="btn gold go" data-act="queue">✦ Bekleyen seçim (${S.q.length})</button>`:''}
-      ${S.map&&S.stage<=STAGES?mapHTML():''}${S.mode==='rank'?rankHTML():''}
-      ${S.mode==='rank'?'':S.stage>=STAGES?`<button class="btn go bossgo" data-act="fight">☠ ${BOSS[ACTS[S.act-1].boss].n} ile Savaş</button><p class="bossinfo">${sig(ACTS[S.act-1].boss)}<span><b>${BOSS[ACTS[S.act-1].boss].n}</b> · ${BOSS[ACTS[S.act-1].boss].p} Özel yetenek: ${ultIc(ACTS[S.act-1].boss,'ulti')} <i>${BOSS[ACTS[S.act-1].boss].ult.n}</i> — ${BOSS[ACTS[S.act-1].boss].ult.d}</span></p>`:`<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button>`}
-      <div class="bookrow"><button class="btn alt" data-act="book">📜 Tarif Kitabı · ${RECIPES.filter(recOK).filter(r=>DISC.has(r.r)).length}/${RECIPES.filter(recOK).length}</button><button class="btn alt" data-act="kodeks">📖 Kodeks · ${kxCounts().i}/${kxCounts().it}</button></div>
-      <details class="help"><summary>Nasıl oynanır?</summary><ul>
-        <li><b>Örs & Birleştirme:</b> Aynı eşyadan 2 taneyi üst üste sürükleyerek <b>+1, +2, +3</b> seviyesine yükselt! Tüccardaki eşya sende varsa direkt <b>Satın Al & Yükselt</b> yapabilirsin.</li>
-        <li><b>Karaborsa:</b> ${unl('bm')?'4. turdan itibaren açılır':'2 sefer bitirince, ardından 4. turdan itibaren açılır'}; yüksek nadirlikte <b>Mitik</b> ve <b>Lanetli</b> eşyalar sunar.</li>
-        <li><b>Örs Tarifleri:</b> Farklı iki eşyayı (örn. Kısa Kılıç + Bileği Taşı) çantaya koy; yeşil ⚒ çıkınca eşyaya dokunup <b>Döv</b>'e bas. Dükkânda yeşil parlayan eşyalar elindeki bir eşyayla tarif oluşturur. Yeni ve çok daha güçlü bir eşya doğar.</li>
-        <li><b>Yol haritası:</b> Her bölüm dallanan bir haritadır. Her durakta yolunu sen seçersin: savaş, elit düşman, bilinmez olaylar, kamp ateşi ya da hazine. Haritanın sonunda boss bekler; boss'u yenemezsen geçemezsin.</li>
-        <li><b>Uyumlar:</b> Aynı türden eşyalar (mitik, menzilli, kalkan, zehirli…) çantada birbirini besler. 2 ve 4 eşyada güçlü bonuslar açılır; dükkân kartlarındaki simgeler hangi uyuma katkı yaptığını gösterir.</li>
-        <li><b>Boss:</b> Üçüncü boss Kızıl Ejder'i yenen destanı tamamlar.</li>
-        <li><b>Seviye & Yetenekler:</b> Her savaş deneyim kazandırır. Seviye atlayınca yetenek kartı seçersin; sınıfın ve kartların seni farklı bir kahramana dönüştürür.</li>
-        <li><b>Çanta:</b> Çantan küçük başlar. ＋ işaretli kilitli hücreye iki kez dokunarak altınla genişlet.</li>
-        <li><b>Yolculuk olayları:</b> Savaşlar arasında tüccarlar, lanetli sandıklar, zar masaları çıkar. Seçimlerin risklidir.</li>
-        <li><b>Ata Mabedi:</b> Sefer bitince ruh taşı kazanırsın; kalıcı güçler ve Karanlık zorluk seviyeleri açarsın.</li>
-        ${unl('altar')?`<li><b>Kader Sunağı:</b> Her bölümün 4. savaşından önce belirir. Seçtiğin kader eşyası oyunun kurallarını değiştirir: tüm çantayı hızlandırmak, infaz, çift vuruş, dev can...</li>`:''}
-        <li><b>Özel Yetenek:</b> Savaşta enerji %100 olunca <b>Boşluk</b> tuşuna bas veya <b>Oto-Yetenek</b>'i aç!</li>
-      </ul></details>
+      <div class="merchant"><div class="sell" id="sell"><span class="sell-ic">💰</span><span>Satmak için<br>buraya sürükle</span></div><div class="m-say">${merchSay(isBM)}</div>${merchFig(isBM)}</div>
     </section>
-    <section class="boxw">${rivetsHTML}
-      <div class="lbl"><b>Demir Sandık</b><small>savaşa girmez</small></div>
-      <div class="grid" id="g-box" style="width:${PW*C}px;height:${SH*C}px">${items('box')}</div>
-      <div class="sell" id="sell">Satmak için eşyayı buraya sürükle</div>
-    </section>
-  </main>`;
+  </main>${sel?`<div class="info-pop" role="dialog"><button class="ip-x" data-act="desel" aria-label="Kapat">✕</button>${infoHTML(st)}</div>`:''}${MAPO&&S.map&&S.stage<STAGES&&S.mode!=='rank'?`<div class="map-ov"><div class="map-in"><div class="map-hd"><b>Yol Haritası</b><button class="btn alt" data-act="mapx">✕</button></div>${mapHTML()}<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button></div></div>`:''}`;
 
 }
 
@@ -3598,12 +3698,12 @@ app.addEventListener('click',e=>{
     if(!sh||S.gold<sh.p)return;
     if(act==='buyupg'){
       const target=findLv1(sh.k);if(!target)return;
-      S.gold-=sh.p;list[sel.i]=null;performMerge(target,null);return;
+      S.gold-=sh.p;list[sel.i]=null;performMerge(target,null);sel=null;renderCamp();return;
     }
     const p=findSpot(S.items,'pack',sh.k);const where=p?'pack':'box';const q=p||findSpot(S.items,'box',sh.k);
     if(!q){SFX.play('error');toast('Çantada da sandıkta da yer yok. Önce bir şey sat.');return}
     const cardEl=document.querySelector(`[data-${isBM?'bm':'shop'}="${sel.i}"] .pic`),from=cardEl&&cardEl.getBoundingClientRect();
-    const o={uid:S.uid++,key:sh.k,lv:1,...q,where};S.items.push(o);S.gold-=sh.p;list[sel.i]=null;sel={t:'it',uid:o.uid};
+    const o={uid:S.uid++,key:sh.k,lv:1,...q,where};S.items.push(o);S.gold-=sh.p;list[sel.i]=null;sel=null;sparkUid=o.uid;setTimeout(()=>{sparkUid=-1},700);
     save();SFX.play('coin');renderCamp();flyItem(from,o.uid);toast(`${I[sh.k].n} ${where==='pack'?'çantaya':'sandığa'} kondu`);if(I[sh.k].pet)petWarn();
   }
   else if(act==='merge'){
@@ -3620,8 +3720,12 @@ app.addEventListener('click',e=>{
   else if(act==='sell')sell(S.items.find(x=>x.uid===sel.uid));
   else if(act==='craft')performCraft(+a.dataset.ri,+a.dataset.a,+a.dataset.b);
   else if(act==='book')showBook();
+  else if(act==='mapo'){MAPO=true;renderCamp()}
+  else if(act==='mapx'){MAPO=false;renderCamp()}
+  else if(act==='desel'){sel=null;renderCamp()}
+  else if(act==='help'){const el=ovl();el.innerHTML=`<div class="book"><div class="book-hd"><h2>Nasıl oynanır?</h2><button class="btn alt" data-close>Kapat</button></div><div class="help-ul">${HELP_UL()}</div></div>`;el.classList.add('on');el.scrollTop=0;document.body.style.overflow='hidden';document.body.classList.add('ovl-open')}
   else if(act==='altar')showAltar();
-  else if(act==='fight')goNode();
+  else if(act==='fight'){MAPO=false;goNode()}
   else if(act==='shopup'){const l=S.shopLv||1,c=SHOP_C[l];if(l>=SHOP_MAX||S.gold<c)return;snap('Tüccar yatırımı');S.gold-=c;S.shopLv=l+1;rollShop();shopFood();save();SFX.play('craft');buzz([20,30]);renderCamp();toast(`🏪 Tüccar ${S.shopLv}. seviyeye yükseldi! Artık daha nadir mallar geliyor.${S.shopLv===3?' Nadir yoldaşlar da görünmeye başladı.':S.shopLv===6?' Artık her turun ilk yenilemesi bedava!':S.shopLv===7?' Usta Tüccar: tüm fiyatlar %15 indirimli!':''}`)}
   else if(act==='feed'){const o=sel&&S.items.find(x=>x.uid===sel.uid);if(o)feedBest(o)}
   else if(act==='ench'){if(sel&&sel.t==='it')showRunes(sel.uid)}
