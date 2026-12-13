@@ -1289,7 +1289,7 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
   .hero-card>.sum{display:none}.hc-more summary{font-size:11px}
   .scene .shopw{padding:6px 8px 0;gap:4px}
   .scene .shd .tab-btn,.scene .shd .btn{font-size:12px;padding:5px 8px}
-  .scene .shop{--rowh:96px}
+  .scene .shop{--rowh:96px;--plk:13px}
   .scene .shop .card{padding:6px 2px 2px;gap:1px}
   .scene .shop .card .pic{height:40px}.scene .shop .card .pic img,.scene .shop .card .pic svg{height:38px;max-height:38px}
   .scene .shop .card .nm{font-size:10.5px}.scene .shop .card .pr{font-size:11.5px;padding:0 6px}
@@ -1319,6 +1319,17 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 /* savaşta oyuncu keseleri */
 .mg .bagp{cursor:default;border-width:1.5px}.mg .bagp::after{background-size:var(--m) var(--m)}
 .mg:has(.bagp){background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+
+/* ---- Gerçek çizimler: oda, raf, tüccar ---- */
+.camp.scene::before{background:linear-gradient(180deg,rgba(15,9,5,.25),rgba(15,9,5,.45)),url(assets/bg/room_h.webp) center/cover no-repeat,#1d130b!important}
+@media (orientation:portrait){.camp.scene::before{background:linear-gradient(180deg,rgba(15,9,5,.3),rgba(15,9,5,.5)),url(assets/bg/room_v.webp) center/cover no-repeat,#1d130b!important}}
+.scene .shopw:not(.bm-mode){background:linear-gradient(180deg,rgba(30,19,11,.55),rgba(20,12,7,.35));border-color:rgba(90,62,38,.55);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.scene .shop{position:relative;background:none!important}
+.scene .shop .card{z-index:1}
+.scene .shop .shelf{position:absolute;z-index:0;left:-10px;right:-10px;aspect-ratio:900/138;top:calc(var(--rowh)*(var(--r) + 1) - var(--plk,22px));background:url(assets/bg/shelf.webp) center/100% 100% no-repeat;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+.scene .shop .card .pic::before{display:none}
+.m-img{transform-origin:50% 100%;animation:mBreath 3.2s ease-in-out infinite}
+@keyframes mBreath{50%{transform:scale(1.012,.99) translateY(1px)}}
 /* bilgi baloncuğu */
 .info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
 .info-pop .info{margin:0}
@@ -1719,7 +1730,7 @@ const SOY={
 /* ---- GÖRSEL YUVALARI ----
    Hazırlanan görseller assets/ klasörüne konup buraya yazılınca kod çizimleri yerine onlar kullanılır.
    Örnek: ART.items.longbow='assets/items/longbow.png'; ART.chars.elf='assets/chars/elf.png'; ART.portraits.elf='assets/portraits/elf.png' */
-const ART={items:{},chars:{},portraits:{},perks:{},cls:{},events:{},meta:{},bg:{},ult:{}};
+const ART={items:{},chars:{},portraits:{},perks:{},cls:{},events:{},meta:{},bg:{},ult:{},npc:{merchant:'assets/npc/merchant.webp'}};
 /*ART:perks*/['g_hp','g_dmg','g_spd','g_crit','g_block','g_heal','g_regen','g_thorn','g_start','g_ls','g_poison','g_burn','g_dodge','g_dr','g_en','g_enr','g_ult','g_first','g_exec','g_refl','g_dbl','g_rev','g_gold','g_int','g_xp','h_banner','h_treasury','h_oath','h_blade','e_eagle','e_wind','e_grove','e_star','d_stone','d_smith','d_anvil','d_mount','o_thirst','o_fury','o_cry','o_tribe'].forEach(k=>ART.perks[k]=`assets/perks/${k}.webp`);
 /*ART:cls*/['barbarian','shaman','warlord','alpha','moonshaman','shadowhunter'].forEach(k=>ART.cls[k]=`assets/cls/${k}.webp`);
 /*ART:meta*/['perk'].forEach(k=>ART.meta[k]=`assets/meta/${k}.webp`);
@@ -3569,7 +3580,7 @@ function renderCamp(){
           ${uyumOf(b).length?`<span class="syn-ic">${uyumOf(b).map(u=>{const x=uyumCount(S.items).find(y=>y.u===u);const nu=x.n+1===u.th[0]||x.n+1===u.th[1];return `<i class="${x.n>0?'on':''} ${nu?'up':''}" style="--uc:${u.c}" title="${u.n} (${x.n}/${x.l?u.th[1]:u.th[0]})${nu?' · bu eşyayla yeni seviye açılır!':''}">${u.ic}</i>`}).join('')}</span>`:''}
           ${b.r?`<span class="race-tag" style="--rc:${RACES[b.r].col}">${RACES[b.r].n}</span>`:''}
         </button>`;
-      }).join('')}</div>
+      }).join('')}${[0,1].map(r=>`<i class="shelf" style="--r:${r}"></i>`).join('')}</div>
       <div class="merchant"><div class="sell" id="sell"><span class="sell-ic">💰</span><span>Satmak için<br>buraya sürükle</span></div><div class="m-say">${merchSay(isBM)}</div>${merchFig(isBM)}</div>
     </section>
   </main>${sel?`<div class="info-pop" role="dialog"><button class="ip-x" data-act="desel" aria-label="Kapat">✕</button>${sel.t==='bag'?(S.bags.find(g=>g.uid===sel.uid)?bagInfoHTML(S.bags.find(g=>g.uid===sel.uid)):''):infoHTML(st)}</div>`:''}${MAPO&&S.map&&S.stage<STAGES&&S.mode!=='rank'?`<div class="map-ov"><div class="map-in"><div class="map-hd"><b>Yol Haritası</b><button class="btn alt" data-act="mapx">✕</button></div>${mapHTML()}<button class="btn go ${curNode()&&curNode().t==='elite'?'elitego':''}" data-act="fight">${goLabel(curNode())}</button></div></div>`:''}`;
