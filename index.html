@@ -1140,6 +1140,54 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .newach.unl{color:#9fe8ff;border-color:#3a8aa8}
 .snd.mini .sfx-btn{min-width:40px;padding:6px 9px!important;font-size:16px}
 
+
+/* ===== SAVAŞ: iki çanta karşılıklı (bb) ===== */
+#arena.on{overflow:hidden!important}
+.ar.bb{position:relative;max-width:none;margin:0;padding:10px 14px;height:100vh;height:100dvh;box-sizing:border-box;display:grid;gap:8px 14px;
+  grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;
+  grid-template-areas:"bag0 top top bag1" "bag0 mid mid bag1" "ch0 pan0 pan1 ch1"}
+.ar.bb .stage{position:absolute!important;inset:0;height:auto!important;margin:0;border:none;border-radius:0;z-index:0}
+.ar.bb .stage .shud,.ar.bb .chn{display:none}
+.ar.bb .ch{bottom:3%;width:clamp(90px,13vw,210px)}
+.ar.bb .ch.spr-ch{height:48%;bottom:3%}
+.ar.bb .ch.c0{left:3%}.ar.bb .ch.c1{right:3%;left:auto}
+.ar.bb .arh{grid-area:top;z-index:2;margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.ar.bb .arh h2{font-size:clamp(14px,1.6vw,20px);background:rgba(20,12,7,.75);padding:4px 12px;border-radius:10px;border:1px solid #6b4a2a}
+.ar.bb .arh small,.ar.bb .arh .snd{display:none}
+.ar.bb .ctl{grid-area:mid;z-index:2;margin:0;align-self:start;justify-self:center;width:max-content;max-width:100%;justify-content:center;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;background:linear-gradient(180deg,rgba(60,40,24,.92),rgba(34,22,13,.92));border:2px solid #7a5532;border-radius:14px;padding:8px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.ar.bb .ctl .spd{display:flex;gap:4px}
+.ar.bb .ctl .btn{min-width:0;padding:6px 10px;font-size:14px}
+.ar.bb .ctl .t{display:none}
+.ar.bb .ult-btn{font-size:13px!important;line-height:1.15;max-width:220px}
+.ar.bb .ult-btn img,.ar.bb .ult-btn svg{width:22px;height:22px;vertical-align:middle}
+.ar.bb .fs{display:contents}
+.ar.bb .fc{display:contents}
+.ar.bb .mg{z-index:2;align-self:start;margin:0;border:3px solid #3a2414;border-radius:10px;background-color:rgba(70,44,24,.88);box-shadow:0 10px 22px rgba(0,0,0,.6),inset 0 0 18px rgba(0,0,0,.5)}
+.ar.bb #fc0 .mg{grid-area:bag0;justify-self:start}.ar.bb #fc1 .mg{grid-area:bag1;justify-self:end}
+.ar.bb .pan{z-index:2;align-self:end;width:clamp(170px,19vw,280px);background:linear-gradient(180deg,#e9d6ae,#c9a86e);color:#2a1808;border:2px solid #3a2414;border-radius:6px 6px 12px 12px;padding:0 10px 8px;box-shadow:0 10px 24px rgba(0,0,0,.7)}
+.ar.bb #fc0 .pan{grid-area:pan0}.ar.bb #fc1 .pan{grid-area:pan1}
+.ar.bb .pan .hd{margin:0 -10px 6px;padding:5px 10px;background:linear-gradient(180deg,#a3241c,#6e130e);border-radius:4px 4px 0 0;color:#fff2d8}
+.ar.bb .pan .hd svg{width:30px;height:30px}
+.ar.bb .pan .hd b{font-size:15px;color:#fff2d8}.ar.bb .pan .hd small{font-size:11px;color:#f3cfa6}
+.ar.bb .pan .bar{height:16px;margin-top:4px;border-color:#3a2414}.ar.bb .pan .bar b{line-height:14px;font-size:12px;color:#fff}
+.ar.bb .pan .ebar{border-color:#3a2414}
+.ar.bb .pan .bd{margin:6px 0 0;min-height:22px}
+.ar.bb .pan .fpk{margin-top:4px}
+.ar.bb .log{display:none}
+.ar.bb #res{position:absolute;inset:0;z-index:20;display:grid;place-items:center;pointer-events:none}
+.ar.bb #res>*{pointer-events:auto;max-width:min(560px,92vw);max-height:92dvh;overflow:auto}
+.ar.bb #res:empty{display:none}
+/* dikey telefon: üstte çantalar, altta panel */
+@media (orientation:portrait){
+  .ar.bb{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;
+    grid-template-areas:"top top" "bag0 bag1" "mid mid" "ch ch" "pan0 pan1";padding:8px}
+  .ar.bb .mg{justify-self:center!important}
+  .ar.bb .ctl{flex-direction:row;flex-wrap:wrap;justify-content:center}
+  .ar.bb .pan{width:auto}
+  .ar.bb .ch{bottom:24%;width:clamp(80px,26vw,140px)}
+  .ar.bb .ch.spr-ch{height:22%;bottom:22%}
+  .ar.bb .ch.c0{left:4%}.ar.bb .ch.c1{right:4%}
+}
 /* ===== ODA DÜZENİ (sahne) ===== */
 .camp.scene{max-width:1560px;gap:14px 18px;grid-template-columns:min-content min-content minmax(340px,1fr);grid-template-areas:"bag mid shop" "hero box shop";align-items:stretch;padding-top:12px}
 .scene .bag{grid-area:bag;align-self:start}.scene .hero{grid-area:hero}.scene .mid{grid-area:mid}.scene .boxw{grid-area:box}.scene .shopw{grid-area:shop}
@@ -1205,6 +1253,40 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .scene .shop .card .race-tag{display:none}.scene .shop .card.rc .nm{color:var(--rcol)}
 .scene .mid .bookrow{display:grid;grid-template-columns:repeat(3,auto)}
 .map-in .wmap>.lbl,.map-in .wmap h3{display:none}
+
+/* yatay telefon: kısa ekran, sıkıştırılmış oda */
+@media (orientation:landscape) and (max-height:560px) and (min-width:700px){
+  body:not(.in-battle) .hud{padding:4px 10px!important;gap:8px!important;min-height:0}
+  .hud .stat small,.hud .who small,.hud .hist{display:none}
+  .hud .who svg,.hud .who img{width:28px;height:28px}
+  .hud .stat b,.hud .who b{font-size:14px}
+  .hud .lvst{min-width:70px}
+  body:not(.in-battle) .hud .actbar{display:none!important}
+  .hud{flex-wrap:nowrap!important}
+  .camp.scene{gap:6px 10px;padding:6px 8px 10px;grid-template-columns:min-content min-content minmax(250px,1fr)}
+  .scene .bag,.scene .crate{padding:6px 8px}
+  .scene .bag .lbl,.scene .crate .lbl{margin-bottom:2px!important}.scene .bag .lbl b,.scene .crate .lbl b{font-size:13px!important}
+  .scene .bag .lbl small,.scene .crate .lbl small,.scene .bag-hint{display:none}
+  .scene .startb{font-size:16px;padding:10px 14px;min-width:0;width:100%}
+  .scene .mid{gap:6px;padding-top:0}
+  .scene .mid .bookrow .btn{padding:5px 8px;font-size:12px}
+  .scene .hero{gap:6px}
+  .hero-fig{width:70px;height:67px}
+  .hero-card{padding:6px 8px;gap:4px}
+  .hc-top b{font-size:13px}.hc-top svg,.hc-top img{width:24px;height:24px}
+  .hero-card>.sum{display:none}.hc-more summary{font-size:11px}
+  .scene .shopw{padding:6px 8px 0;gap:4px}
+  .scene .shd .tab-btn,.scene .shd .btn{font-size:12px;padding:5px 8px}
+  .scene .shop{--rowh:96px}
+  .scene .shop .card{padding:6px 2px 2px;gap:1px}
+  .scene .shop .card .pic{height:40px}.scene .shop .card .pic img,.scene .shop .card .pic svg{height:38px;max-height:38px}
+  .scene .shop .card .nm{font-size:10.5px}.scene .shop .card .pr{font-size:11.5px;padding:0 6px}
+  .scene .shop .card .ctags>span{font-size:8px;padding:1px 3px}
+  .scene .merchant{min-height:0;margin-top:2px}
+  .scene .m-say{display:none}.m-img{height:84px}.m-ph{font-size:46px}
+  .scene .sell{width:74px;min-height:66px;font-size:10px;margin-bottom:4px}.scene .sell .sell-ic{font-size:22px}
+  .info-pop{max-height:86vh;width:min(520px,70vw)}
+}
 /* bilgi baloncuğu */
 .info-pop{position:fixed;z-index:60;left:50%;bottom:14px;transform:translateX(-50%);width:min(580px,95vw);max-height:62vh;overflow:auto;border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.8);animation:ipIn .18s ease-out}
 .info-pop .info{margin:0}
@@ -1218,7 +1300,7 @@ body.ovl-open .camp *,body.ovl-open .camp *::before,body.ovl-open .camp *::after
 .map-in .go{font-size:19px;padding:14px}
 .help-ul ul{display:grid;gap:8px;padding-left:18px}
 /* telefon / dar ekran */
-@media (max-width:1100px),(orientation:portrait){
+@media (max-width:699px),(orientation:portrait){
   .camp.scene{grid-template-columns:minmax(0,1fr);grid-template-areas:"mid" "bag" "shop" "box" "hero";padding-top:8px}
   .scene .bag{justify-self:center}
   .scene .startb{font-size:20px;padding:14px 20px;width:100%}
@@ -2721,7 +2803,7 @@ function newRun(race){
   for(const k of RACES[race].start){const p=findSpot(S.items,'pack',k);if(p)S.items.push({uid:S.uid++,key:k,lv:1,...p,where:'pack'})}
   rollShop();rollBM();shopTab='shop';sel=null;save();SFX.play('coin');renderCamp();
 }
-function sizeCells(){C=Math.max(40,Math.min(60,Math.floor((Math.min(innerWidth,560)-56)/PW)));if(innerWidth>1100&&innerWidth>innerHeight)C=Math.max(40,Math.min(60,Math.floor((innerWidth-470)/(2*PW+1.6)),Math.floor((innerHeight-250)/(PH+SH+1.2))));document.documentElement.style.setProperty('--c',C+'px')}
+function sizeCells(){C=Math.max(40,Math.min(60,Math.floor((Math.min(innerWidth,560)-56)/PW)));if(innerWidth>=700&&innerWidth>innerHeight){const sh=innerHeight<=560;C=Math.max(22,Math.min(60,Math.floor((innerWidth-(sh?330:470))/(2*PW+1.6)),Math.floor((innerHeight-(sh?118:250))/(PH+SH+(sh?1.6:1.2)))))}document.documentElement.style.setProperty('--c',C+'px')}
 
 /* ---- Birleştirme / Yükseltme Yardımcıları ---- */
 const findTwin=o=>S.items.find(x=>x.uid!==o.uid&&x.key===o.key&&(x.lv||1)===(o.lv||1)&&(o.lv||1)<4);
@@ -3933,11 +4015,11 @@ function step(dt){
 function fcHTML(si,m){
   const f=B.f[si],R=RC(f.race);
   return `<div class="fc" id="fc${si}">
-    <div class="hd">${sig(f.race)}<div><b>${esc(f.name)}</b><small>${f.boss?R.t:R.n+(f.cls?' · '+CLS[f.cls].n:'')} · ${R.ult.n}</small></div></div>
+    <div class="pan"><div class="hd">${sig(f.race)}<div><b>${esc(f.name)}</b><small>${f.boss?R.t:R.n+(f.cls?' · '+CLS[f.cls].n:'')} · ${R.ult.n}</small></div></div>
     ${f.perks&&f.perks.length?`<div class="fpk">${f.perks.map(id=>`<span title="${PERK[id].n}: ${PERK[id].d}">${art('perks',id,PERK[id].ic)}</span>`).join('')}</div>`:''}
     <div class="bar"><i></i><b></b></div>
     <div class="ebar" id="eb${si}"><i></i><b></b></div>
-    <div class="bd"><span class="bk"></span><span class="ps"></span><span class="br"></span><span class="frz"></span><span class="th"></span><span class="st"></span><span class="rg"></span><span class="bf"></span></div>
+    <div class="bd"><span class="bk"></span><span class="ps"></span><span class="br"></span><span class="frz"></span><span class="th"></span><span class="st"></span><span class="rg"></span><span class="bf"></span></div></div>
     <div class="mg" style="width:${PW*m}px;height:${PH*m}px">${f.items.map(o=>{const b=I[o.key],[w,h]=dim(o),lv=o.lv||1;return `<div class="mi q${b.q} lv${lv} ${tyOf(b)}" data-i="${o.idx}" style="left:${o.x*m}px;top:${o.y*m}px;width:${w*m}px;height:${h*m}px;--q:${Q[b.q].c};--qg:${Q[b.q].g}" title="${b.n} ${lvTxt(lv)}"><div class="fr"></div>${o.s&&o.s.cd?'<i class="cdf"></i>':''}${lv>1?`<span class="lv-badge lv-${lv}">${lvTxt(lv)}</span>`:''}<div class="ico" style="width:${b.w*m}px;height:${b.h*m}px;transform:translate(-50%,-50%) rotate(${o.rot?90:0}deg)">${oicon(o,1)}</div></div>`}).join('')}</div>
   </div>`;
 }
@@ -3987,7 +4069,7 @@ function saDraw(si){const a=SA[si];if(!a)return;const row=SROW[a.anim]*100/3,v=`
     if(soft&&nf!==a.f){const x=Math.min(1,Math.max(0,(a.t-.3)/.7));op=x*x*(3-2*x)}const v2=`${nf*20}% ${row}%`;if(a.v2!==v2){a.v2=v2;a.el2.style.backgroundPosition=v2}const o=op.toFixed(2);if(a.o2!==o){a.o2=o;a.el2.style.opacity=o}}}
 // kare ağırlıkları: hazırlık yavaş, vuruş hızlı, darbe anında kısa duraklama
 const SFW={idle:[1,1,1,1,1,1],attack:[1.35,1.15,.62,.58,1.55,1.1],hurt:[.7,.85,1.05,1.2,1.25,1.3],victory:[1,1,1.1,1.2,1.2,1.1]};
-function saPlay(si,anim,{loop=false,holdAt=-1}={}){const a=SA[si];if(!a||(a.holdAt>=0&&anim!=='victory'))return;if(a.anim==='attack'&&anim==='hurt'&&a.f<3)return;Object.assign(a,{anim,f:0,t:0,loop,holdAt});saDraw(si)}
+function saPlay(si,anim,{loop=false,holdAt=-1}={}){const a=SA[si];if(!a||(a.holdAt>=0&&anim!=='victory'))return;if((anim==='attack'||anim==='hurt')&&holdAt<0)return;if(a.anim==='attack'&&anim==='hurt'&&a.f<3)return;Object.assign(a,{anim,f:0,t:0,loop,holdAt});saDraw(si)}
 function saStep(dt){for(const si of[0,1]){const a=SA[si];if(!a)continue;const k=a.anim==='idle'||a.anim==='victory'?1:Math.min(2.2,Math.max(1,speed*.75));a.t+=dt*SFPS[a.anim]*k/((SFW[a.anim]||SFW.idle)[a.f]||1);
   while(a.t>=1){a.t-=1;if(a.holdAt>=0&&a.f>=a.holdAt){a.f=a.holdAt;break}a.f++;if(a.f>5){if(a.loop)a.f=0;else{a.anim='idle';a.f=0;a.loop=true}}}saDraw(si)}}
 
@@ -4088,7 +4170,7 @@ function proj(from,to,dur,cb){const st=$('#stage');if(!st){cb();return}const[x0,
 function ghost(si){if(!SOFT||GFX.lvl!=='high'&&speed>=3)return;const p=poseEl(si),chi=p&&p.parentElement;if(!chi)return;const src=p.querySelector('.sprw')||p.querySelector('svg,img');if(!src)return;
   const g=document.createElement('div');g.className='aimg';g.style.transform=getComputedStyle(p).transform;g.appendChild(src.cloneNode(true));chi.insertBefore(g,p);
   const a=anim(g,[{opacity:.42,filter:'brightness(1.8) saturate(.3)'},{opacity:0,filter:'brightness(1.8) saturate(.3)'}],{duration:220,easing:'ease-out'});if(a)a.onfinish=()=>g.remove();else g.remove()}
-function impact(e,t){
+function impact(e,t){if(!B)return;
   if(!$('#stage'))return;const tp=poseEl(t),[x,y]=pt(t);
   if(e.miss){anim(tp,[{transform:'translateX(0) rotate(0)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translateX(-28px) rotate(-5deg)',opacity:.5,offset:.4,easing:'cubic-bezier(.5,0,.3,1)'},{transform:'translateX(2px) rotate(.5deg)',opacity:1,offset:.85},{transform:'translateX(0) rotate(0)',opacity:1}],{duration:380});stageNum(t,'Kaçtı','m');return}
   if(e.dmg>0){
@@ -4108,7 +4190,7 @@ function doEv(e){
     const a=poseEl(e.si),t=e.si^1;saPlay(e.si,'attack');
     if(e.rng){anim(a,[{transform:'translateX(0) rotate(0) scale(1,1)',easing:'cubic-bezier(.3,0,.6,1)'},{transform:'translateX(-5px) rotate(-1deg) scale(.97,1.03)',offset:.3,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:'translateX(-13px) rotate(-3deg) scale(1.03,.97)',offset:.5,easing:'cubic-bezier(.4,0,.2,1)'},{transform:'translateX(0) rotate(0) scale(1,1)'}],{duration:d*.75});proj(e.si,t,d*.55,()=>impact(e,t))}
     else{
-      anim(a,[{transform:'translateX(0) rotate(0) scale(1,1)',easing:'cubic-bezier(.3,0,.5,1)'},{transform:'translateX(-9px) rotate(-3deg) scale(.96,1.04)',offset:.2,easing:'cubic-bezier(.6,0,.85,.4)'},{transform:'translateX(54px) rotate(5deg) scale(1.06,.95)',offset:.42,easing:'cubic-bezier(.2,.6,.3,1)'},{transform:'translateX(46px) rotate(2deg) scale(1,1)',offset:.56,easing:'cubic-bezier(.4,0,.2,1)'},{transform:'translateX(-3px) rotate(-.5deg) scale(1.01,.99)',offset:.88},{transform:'translateX(0) rotate(0) scale(1,1)'}],{duration:d});setTimeout(()=>ghost(e.si),d*.3);setTimeout(()=>ghost(e.si),d*.37);
+      anim(a,[{transform:'translateX(0) rotate(0) scale(1,1)',easing:'cubic-bezier(.3,0,.5,1)'},{transform:'translateX(-9px) rotate(-3deg) scale(.96,1.04)',offset:.2,easing:'cubic-bezier(.6,0,.85,.4)'},{transform:'translateX(80px) rotate(4deg) scale(1.05,.96)',offset:.42,easing:'cubic-bezier(.2,.6,.3,1)'},{transform:'translateX(70px) rotate(2deg) scale(1,1)',offset:.56,easing:'cubic-bezier(.4,0,.2,1)'},{transform:'translateX(-3px) rotate(-.5deg) scale(1.01,.99)',offset:.88},{transform:'translateX(0) rotate(0) scale(1,1)'}],{duration:d});setTimeout(()=>ghost(e.si),d*.3);setTimeout(()=>ghost(e.si),d*.37);
       const arm=a&&a.querySelector('.arm');anim(arm,[{transform:'rotate(0)'},{transform:'rotate(-65deg)',offset:.28},{transform:'rotate(75deg)',offset:.5},{transform:'rotate(0)'}],{duration:d});
       setTimeout(()=>impact(e,t),d*.45);
     }
@@ -4138,7 +4220,7 @@ function bossIntro(){const st=$('#stage');if(!st||!B||!B.boss||REDUCED||speed>=3
 function startBattle(){
   S.undo=null;const boss=S.mode==='rank'?rankBoss():S.stage>=STAGES?ACTS[S.act-1].boss:null,nd=boss?null:curNode(),elite=!!(nd&&nd.t==='elite'),en=genEnemy(S.round,boss,elite),PM=pmods(true);S.buff=0;S.curse=0;save();
   B={boss,elite,f:[fighter('Sen',S.race,S.round,S.items,PM),fighter(en.name,en.race,S.round,en.list,en.M)],t:0,tick:0,fat:0,over:false,done:false,fast:false,log:[],lv:0,lr:-1,fx:[],vfx:[],fl:[],sh:new Set(),uf:new Set(),ev:[]};
-  const m=Math.max(16,Math.min(30,Math.floor((Math.min(innerWidth,980)-70)/(PW*2))));
+  const m=Math.max(14,Math.min(64,Math.floor(innerWidth*.4/PW),Math.floor(innerHeight*.5/PH)));
   document.documentElement.style.setProperty('--m',m+'px');
   MUS.set(boss?'boss':'battle');
   document.body.classList.add('in-battle');
@@ -4147,15 +4229,14 @@ function startBattle(){
   B.f[0].cls=S.cls;B.f[0].perks=S.perks.slice();B.f[1].cls=en.cls;B.f[1].perks=en.perks;
   const R=RACES[S.race];
   const ar=$('#arena');
-  ar.innerHTML=`<div class="ar">
+  ar.innerHTML=`<div class="ar bb">
     <div class="arh"><h2>${boss?`☠ Bölüm ${S.act} Boss'u`:`${elite?'💀 Elit Düşman · ':''}Bölüm ${S.act} · Durak ${S.stage}/${STAGES}`}</h2><small>${R.n} ve ${RC(en.race).n}</small>${sfxBtnHTML()}</div>
     ${stageHTML()}
     <div class="fs">${fcHTML(0,m)}${fcHTML(1,m)}</div>
     <div class="ctl" id="ctl">
       <button class="btn ult-btn" id="ultBtn" data-b="ult" disabled title="${R.ult.d}">${ultIc(S.race)} ${R.ult.n} (Boşluk)</button>
-      <button class="btn alt ${autoUlt?'on':''}" id="autoUltBtn" data-b="autoult">Oto-Yetenek</button>
-      ${[1,2,4].map(v=>`<button class="btn alt ${speed===v?'on':''}" data-sp="${v}">${v}×</button>`).join('')}
-      <button class="btn alt" data-b="skip">Sonuca atla</button>
+      <button class="btn alt ${autoUlt?'on':''}" id="autoUltBtn" data-b="autoult" title="Özel yeteneği otomatik kullan">Oto</button>
+      <span class="spd">${[1,2,4].map(v=>`<button class="btn alt ${speed===v?'on':''}" data-sp="${v}">${v}×</button>`).join('')}<button class="btn alt" data-b="skip" title="Sonuca atla">⏭</button></span>
       <span class="t" id="bt">0.0 sn</span>
     </div>
     <div class="log" id="log" aria-live="off"></div>
